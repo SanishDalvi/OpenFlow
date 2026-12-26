@@ -13,6 +13,7 @@
     "typecheck": "node node_modules/typescript7/bin/tsc --noEmit",
     "pretest:filters": "npm run catalog",
     "test:filters": "playwright test",
+    "test:js-assessment": "node --test tests/js-assessment.test.mjs",
     "bench:catalog": "node scripts/catalog-lookup-benchmark.mjs",
     "audit:prefetch": "node scripts/prefetch-audit.mjs",
     "perf:baseline": "node scripts/perf-baseline.mjs"
