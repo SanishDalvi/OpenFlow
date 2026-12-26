@@ -90,6 +90,8 @@ jobs:
         run: npm ci
       - id: guest
         run: node --test tests/guest-progress.test.mjs
+      - id: js_assessment
+        run: npm run test:js-assessment
       - id: types
         run: npm run typecheck
       - id: build
@@ -110,6 +112,7 @@ jobs:
             echo '| Catalog, solutions and reviewer tests | ${{ steps.content.outcome }} |'
             echo '| Dependencies | ${{ steps.dependencies.outcome }} |'
             echo '| Guest progress | ${{ steps.guest.outcome }} |'
+            echo '| JavaScript assessment runner | ${{ steps.js_assessment.outcome }} |'
             echo '| TypeScript | ${{ steps.types.outcome }} |'
             echo '| Production build | ${{ steps.build.outcome }} |'
             echo '| Chromium setup | ${{ steps.chromium.outcome }} |'
