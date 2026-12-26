@@ -18,6 +18,7 @@
  */
 
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -42,16 +43,21 @@ export const EXIT_CODES = Object.freeze({
 });
 
 const CHILD_HARNESS = `
+import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
-const [solutionPath, examplesJson] = process.argv.slice(1);
+const [solutionPath, examplesJson, resultPath] = process.argv.slice(1);
 const examples = JSON.parse(examplesJson);
+
+function writeResult(payload) {
+  fs.writeFileSync(resultPath, JSON.stringify(payload), 'utf8');
+}
 
 let mod;
 try {
   mod = await import(pathToFileURL(solutionPath).href);
 } catch (err) {
-  process.stdout.write(JSON.stringify({ kind: 'runtime_error', message: String(err?.stack || err) }));
+  writeResult({ kind: 'runtime_error', message: String(err?.stack || err) });
   process.exit(0);
 }
 
@@ -65,7 +71,7 @@ const fn =
         : null;
 
 if (!fn) {
-  process.stdout.write(JSON.stringify({ kind: 'missing_export', message: 'Solution must export a function named solve (or a default function).' }));
+  writeResult({ kind: 'missing_export', message: 'Solution must export a function named solve (or a default function).' });
   process.exit(0);
 }
 
@@ -75,13 +81,20 @@ for (let i = 0; i < examples.length; i++) {
   try {
     const clonedArgs = structuredClone(args);
     const actual = await fn(...clonedArgs);
-    outcomes.push({ index: i, ok: true, actual });
+    // Snapshot and verify serializability per example so mutated shared arrays or
+    // unserializable values (BigInt, cyclic objects) stay isolated to this example.
+    const serialized = JSON.stringify(actual);
+    if (serialized === undefined) {
+      outcomes.push({ index: i, ok: false, error: 'Returned value is undefined (expected a JSON-serializable value).' });
+    } else {
+      outcomes.push({ index: i, ok: true, actual: JSON.parse(serialized) });
+    }
   } catch (err) {
     outcomes.push({ index: i, ok: false, error: String(err?.stack || err) });
   }
 }
 
-process.stdout.write(JSON.stringify({ kind: 'ok', outcomes }));
+writeResult({ kind: 'ok', outcomes });
 `;
 
 export function parseArgs(argv) {
@@ -154,22 +167,43 @@ export function runAssessment({ exerciseId, solutionPath, timeoutMs = DEFAULT_TI
     };
   }
 
-  const child = spawnSync(
-    process.execPath,
-    ['--input-type=module', '-e', CHILD_HARNESS, resolvedSolution, JSON.stringify(exercise.examples)],
-    {
-      encoding: 'utf8',
-      timeout: timeoutMs,
-      killSignal: 'SIGKILL',
+  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'openflow-js-assess-'));
+  const resultPath = path.join(tempDir, 'result.json');
+  let child;
+  let rawResult = '';
+  try {
+    child = spawnSync(
+      process.execPath,
+      ['--input-type=module', '-e', CHILD_HARNESS, resolvedSolution, JSON.stringify(exercise.examples), resultPath],
+      {
+        encoding: 'utf8',
+        timeout: timeoutMs,
+        killSignal: 'SIGKILL',
+      }
+    );
+    if (fs.existsSync(resultPath)) {
+      rawResult = fs.readFileSync(resultPath, 'utf8');
     }
-  );
+  } finally {
+    fs.rmSync(tempDir, { recursive: true, force: true });
+  }
 
-  if (child.error?.code === 'ETIMEDOUT' || child.signal === 'SIGKILL' || child.signal === 'SIGTERM') {
+  if (child.error?.code === 'ETIMEDOUT') {
     return {
       exitCode: EXIT_CODES.TIMEOUT,
       exerciseId: exercise.id,
       sourcePath: exercise.sourcePath,
       error: `Execution timed out after ${timeoutMs}ms.`,
+      results: [],
+    };
+  }
+
+  if (child.signal) {
+    return {
+      exitCode: EXIT_CODES.RUNTIME_ERROR,
+      exerciseId: exercise.id,
+      sourcePath: exercise.sourcePath,
+      error: (child.stderr || `Child terminated by signal ${child.signal}.`).trim(),
       results: [],
     };
   }
@@ -187,13 +221,13 @@ export function runAssessment({ exerciseId, solutionPath, timeoutMs = DEFAULT_TI
 
   let payload;
   try {
-    payload = JSON.parse(child.stdout || '{}');
+    payload = JSON.parse(rawResult || '{}');
   } catch {
     return {
       exitCode: EXIT_CODES.RUNTIME_ERROR,
       exerciseId: exercise.id,
       sourcePath: exercise.sourcePath,
-      error: `Could not parse runner output. Avoid printing unrelated data to stdout.\n${child.stdout}`.trim(),
+      error: 'Could not read assessment result payload.',
       results: [],
     };
   }
