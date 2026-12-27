@@ -20,6 +20,10 @@ test("dashboard uses account answers, not this browser's guest progress; retries
   });
   await page.goto("/overview?signed-in");
   await expect(page.locator("main").getByRole("alert").filter({ hasText: "Could not load your saved progress" })).toBeVisible();
+  const mission = page.getByRole("region", { name: "Personalised daily mission" });
+  await expect(mission.getByText("Saved progress is unavailable. Retry progress above to continue your mission.")).toBeVisible();
+  await expect(mission.getByText("Loading mission…")).toHaveCount(0);
+  await expect(mission.getByRole("button", { name: "Start mission" })).toHaveCount(0);
   const stats = page.getByRole("region", { name: "Practice snapshot" });
   await expect(stats.getByRole("progressbar")).toHaveCount(0);
   fail = false;
@@ -27,6 +31,8 @@ test("dashboard uses account answers, not this browser's guest progress; retries
   await expect(page.getByText("Account progress", { exact: true })).toBeVisible();
   await expect(stats.getByRole("progressbar", { name: "Exercises solved" })).toHaveAttribute("value", "1");
   await expect(stats.getByText("1 attempted · Includes self-assessed drills")).toBeVisible();
-  await expect(page.getByRole("button", { name: "Start mission" })).toBeVisible();
+  await expect(mission.getByRole("button", { name: "Start mission" })).toBeVisible();
+  await expect(mission.getByText("Saved progress is unavailable.", { exact: false })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Retry progress" })).toHaveCount(0);
   expect(await page.evaluate(id => localStorage.getItem("openflow.practice.v2.answer:" + id), drill.id)).toBe("true");
 });

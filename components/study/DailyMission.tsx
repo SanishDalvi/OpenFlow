@@ -80,8 +80,8 @@ function useMission() {
     busy: store.busy, error: error || store.error };
 }
 
-type Props = { answers: PracticeAnswers; ready: boolean; compact?: boolean; fromOverview?: boolean };
-export default function DailyMission({ answers, ready, compact, fromOverview }: Props) {
+type Props = { answers: PracticeAnswers; ready: boolean; compact?: boolean; fromOverview?: boolean; progressUnavailable?: boolean };
+export default function DailyMission({ answers, ready, compact, fromOverview, progressUnavailable }: Props) {
   const router = useRouter();
   const { learner, day, history, session, save, busy, error, ready: loaded } = useMission();
   const [limit, setLimit] = useState(3);
@@ -126,7 +126,8 @@ export default function DailyMission({ answers, ready, compact, fromOverview }: 
   return <section className="feedback" aria-labelledby="daily-mission-title">
     <h2 id="daily-mission-title">Personalised daily mission</h2>
     {error && <p role="alert">{error}</p>}
-    {failed ? <p>Could not load reviews. Reload to retry or continue practising separately.</p>
+    {progressUnavailable ? <p role="status">Saved progress is unavailable. Retry progress above to continue your mission.</p>
+    : failed ? <p>Could not load reviews. Reload to retry or continue practising separately.</p>
     : !ready || !loaded || (!session && !due) ? <p role="status">Loading mission…</p> : <>
       <p>{done} / {ids.length} today · Missions completed in the last 7 days · {history.length} {learner && "(UTC)"}</p>
       {!compact && !session && <label>Exercises per session{" "}

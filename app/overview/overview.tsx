@@ -69,7 +69,7 @@ export default function Overview() {
 
       <div className={styles.columns}>
         <div className={styles.today}>
-          <DailyMission answers={answers} ready={dataReady} fromOverview />
+          <DailyMission answers={answers} ready={dataReady} fromOverview progressUnavailable={Boolean(warning)} />
         </div>
         <section className={styles.tracks} aria-labelledby="track-progress">
           <h2 id="track-progress">Your learning tracks</h2>
