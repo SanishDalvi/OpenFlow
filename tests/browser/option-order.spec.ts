@@ -97,7 +97,9 @@ test("mock and retry order survive reload without replacing canonical answers or
   await expect(retryItem.locator("label")).toHaveText(retryOrder);
   await page.reload();
   await expect(retryItem.locator("label")).toHaveText(retryOrder);
-  await retryItem.getByRole("radio", { name: missed.options[missed.answer], exact: true }).check();
+  // Correct retries retire the radio immediately; assert the resulting queue, not checked state.
+  await retryItem.getByRole("radio", { name: missed.options[missed.answer], exact: true }).click();
   await expect(page.getByText("4 questions left in the queue.")).toBeVisible();
+  expect(await page.evaluate(id => JSON.parse(sessionStorage.getItem("openflow.mock.v1.retry")!).answers[id], missed.id)).toBe(missed.answer);
   await expect(page.getByRole("heading", { name: "Your score · 1 / 6" })).toBeVisible();
 });
