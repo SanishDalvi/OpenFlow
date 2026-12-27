@@ -7,6 +7,7 @@ import { MissionFooter } from "@/components/study/DailyMission";
 import { Suspense, useEffect, useState } from "react";
 import { isDrill, type SqlExercise, type Question } from "@/lib/catalog";
 import { useProgress } from "@/lib/progress";
+import { orderedOptions, practiceOptionSeed } from "@/lib/option-order";
 
 function SqlPractice({ q }: { q: SqlExercise }) {
   return (
@@ -50,6 +51,10 @@ export default function Exercise({ q, next }: { q: Question; next?: string }) {
   const [choice, setChoice] = useState<number | null>(null);
   const [copyState, setCopyState] = useState<"idle" | "copied" | "error">("idle");
   const [mission, setMission] = useState(false);
+  const [optionSeed, setOptionSeed] = useState<number>();
+  useEffect(() => {
+    if (!isDrill(q)) setOptionSeed(practiceOptionSeed(q.id));
+  }, [q]);
   useEffect(() => setMission(new URLSearchParams(window.location.search).has("mission")), []);
   const saved = reviewDue || (mission && (!submitted || warning) && !isDrill(q)) ? undefined : answers[q.id];
   const badges = usePracticeBadges(q.id, answers, ready, warning);
@@ -161,10 +166,10 @@ export default function Exercise({ q, next }: { q: Question; next?: string }) {
           {reviewDue && <p>Due for review · Try answering from memory.</p>}
           <fieldset
             className="options"
-            disabled={!ready || saved !== undefined}
+            disabled={!ready || optionSeed === undefined || saved !== undefined}
           >
             <legend>Choose one answer</legend>
-            {q.options.map((option, i) => {
+            {optionSeed === undefined ? <p>Loading choices…</p> : orderedOptions(q.options, optionSeed, q.id).map(({ text: option, index: i }) => {
               let state = "";
               if (saved !== undefined) {
                 if (i === q.answer) state = " correct";
@@ -173,7 +178,7 @@ export default function Exercise({ q, next }: { q: Question; next?: string }) {
                 state = " selected";
               }
               return (
-                <label className={`option${state}`} key={option}>
+                <label className={`option${state}`} key={i}>
                   <input
                     type="radio"
                     name="answer"
@@ -187,7 +192,7 @@ export default function Exercise({ q, next }: { q: Question; next?: string }) {
           </fieldset>
           {saved === undefined ? (
             <button
-              disabled={!ready || choice === null}
+              disabled={!ready || optionSeed === undefined || choice === null}
               onClick={() => {
                 if (choice === null) return;
                 setSubmitted(true);
@@ -215,6 +220,7 @@ export default function Exercise({ q, next }: { q: Question; next?: string }) {
                 onClick={() => {
                   setSubmitted(false);
                   setChoice(null);
+                  setOptionSeed(practiceOptionSeed(q.id, true));
                   if (!mission) record(q.id);
                 }}
               >

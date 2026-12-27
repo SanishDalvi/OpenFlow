@@ -15,7 +15,7 @@ test("a missed quiz can be classified, retried, resolved and deleted", async ({ 
   const q = quizzes[0];
   const button = (name: string) => page.getByRole("button", { name, exact: true });
   await page.goto("/practice/" + q.id);
-  await page.getByRole("radio").nth((q.answer + 1) % q.options.length).check();
+  await page.getByRole("radio", { name: q.options[(q.answer + 1) % q.options.length], exact: true }).check();
   await button("Check answer").click();
   await page.getByRole("link", { name: "Mistake notebook" }).click();
   await expect(page.getByText("1 open")).toBeVisible();
@@ -26,7 +26,7 @@ test("a missed quiz can be classified, retried, resolved and deleted", async ({ 
   await expect(page.getByText("1 saved")).toBeVisible();
   await page.getByRole("link", { name: q.title, exact: true }).click();
   await button("Try again").click();
-  await page.getByRole("radio").nth(q.answer).check();
+  await page.getByRole("radio", { name: q.options[q.answer], exact: true }).check();
   await button("Check answer").click();
   await expect(page.getByRole("heading", { name: "Correct", exact: true })).toBeVisible();
   await page.goto("/study");

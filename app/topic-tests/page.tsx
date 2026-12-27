@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Countdown, useTabAttempt } from "@/components/TimedAttempt";
 import { useAccount } from "@/lib/account";
+import { orderedOptions } from "@/lib/option-order";
 import { byId, levels, topicOf } from "./pool";
 import { change, grade, groupsFor, restore, start, type Difficulty, type Session } from "./engine";
 import styles from "./test.module.css";
@@ -148,7 +149,7 @@ function Test({ storageKey }: { storageKey: string }) {
         <h1 className={styles.title}>Question {index + 1} of {ids.length}</h1>
         <fieldset key={q.id} className={styles.choices}>
           <legend>{q.prompt}</legend>
-          {q.options.map((option, i) => <label key={i}>
+          {orderedOptions(q.options, session.optionSeed, q.id).map(({ text: option, index: i }) => <label key={i}>
             <input type="radio" name="choice" checked={answers[index] === i} onChange={() => act({ type: "pick", choice: i })} />
             {option}
           </label>)}

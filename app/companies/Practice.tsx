@@ -6,11 +6,12 @@ import { Countdown, useTabAttempt } from "@/components/TimedAttempt";
 import { useAccount } from "@/lib/account";
 import { getExerciseById, isDrill } from "@/lib/catalog";
 import { useProgress } from "@/lib/progress";
+import { newOptionSeed, orderedOptions, validOptionSeed } from "@/lib/option-order";
 import type { Guide } from "./guides";
 import styles from "./companies.module.css";
 
 const duration = 6 * 60_000;
-type Round = { end: number; picks: (number | null)[]; submitted: boolean; expired?: boolean };
+type Round = { end: number; picks: (number | null)[]; submitted: boolean; expired?: boolean; optionSeed?: number };
 
 function closeIfExpired(round: Round, now: number): Round {
   if (round.submitted || round.expired || now < round.end) return round;
@@ -20,7 +21,7 @@ function closeIfExpired(round: Round, now: number): Round {
 function restore(raw: string, guide: Guide, now: number): Round | null {
   try {
     const s = JSON.parse(raw);
-    if (!s || !Number.isSafeInteger(s.end) || s.end <= 0 || s.end > now + duration ||
+    if (!s || !validOptionSeed(s.optionSeed) || !Number.isSafeInteger(s.end) || s.end <= 0 || s.end > now + duration ||
       typeof s.submitted !== "boolean" || (s.expired !== undefined && typeof s.expired !== "boolean") ||
       (s.submitted && s.expired) || !Array.isArray(s.picks) ||
       s.picks.length !== guide.questions.length ||
@@ -68,7 +69,7 @@ function TimedRound({ storageKey, guide }: { storageKey: string; guide: Guide })
 
   function begin() {
     const time = Date.now();
-    setRound({ end: time + duration, picks: guide.questions.map(() => null), submitted: false });
+    setRound({ end: time + duration, picks: guide.questions.map(() => null), submitted: false, optionSeed: newOptionSeed() });
   }
   function update(index?: number, choice?: number) {
     const time = Date.now();
@@ -96,7 +97,7 @@ function TimedRound({ storageKey, guide }: { storageKey: string; guide: Guide })
           <p>{explanation}</p>
         </article> : <fieldset key={prompt}>
           <legend>{i + 1}. {prompt}</legend>
-          {options.map((label, j) => <label key={label}>
+          {orderedOptions(options, round.optionSeed, String(i)).map(({ text: label, index: j }) => <label key={j}>
             <input type="radio" name={"item-" + i} checked={pick === j} onChange={() => update(i, j)} />{label}
           </label>)}
           {pick !== null && <button className="secondary" onClick={() => update(i)}>Clear choice</button>}

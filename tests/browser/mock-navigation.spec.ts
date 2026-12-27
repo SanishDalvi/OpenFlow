@@ -28,8 +28,10 @@ test("mock question navigation jumps to questions and tracks answered state", as
   expect(top).toBeGreaterThanOrEqual(0);
 
   // Answering flips the nav and option active indicators, timer untouched.
-  const firstOption = page.locator(".mock-item").first().locator(".option").first();
-  await firstOption.locator('input[type="radio"]').check();
+  const firstId = await page.evaluate(() => JSON.parse(sessionStorage.getItem("openflow.mock.v1")!).ids[0]);
+  const q = aptitude.find(item => item.id === firstId)!;
+  const firstOption = page.locator(".mock-item").first().locator(".option").filter({ has: page.getByRole("radio", { name: q.options[q.answer], exact: true }) });
+  await firstOption.getByRole("radio", { name: q.options[q.answer], exact: true }).check();
   await expect(firstOption).toHaveClass(/is-selected/);
   await expect(nav.getByRole("link", { name: /^1\s*, answered$/ })).toHaveClass(/is-answered/);
   await expect(nav.getByRole("link", { name: /2\s*, not answered/ })).not.toHaveClass(/is-answered/);

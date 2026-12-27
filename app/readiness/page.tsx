@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Countdown, useTabAttempt } from "@/components/TimedAttempt";
 import { useAccount } from "@/lib/account";
+import { orderedOptions } from "@/lib/option-order";
 import { sections } from "./questions";
 import { minutes, questions, report, restore, start, transition, type Action, type Attempt } from "./engine";
 import Roadmap from "../roadmap/Roadmap";
@@ -125,7 +126,7 @@ function Diagnostic({ storageKey }: { storageKey: string }) {
           <h1 className={styles.title}>{q.topic.name}</h1>
           <fieldset key={index}>
             <legend>{q.prompt}</legend>
-            {q.options.map((option, i) => <label key={option}>
+            {orderedOptions(q.options, attempt.optionSeed, String(index)).map(({ text: option, index: i }) => <label key={i}>
               <input type="radio" name="answer" checked={attempt.answers[index] === i}
                 onChange={() => act({ type: "pick", value: i })} />{option}
             </label>)}

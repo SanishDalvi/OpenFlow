@@ -54,7 +54,7 @@ Create one JSON object in `content/<track>/<topic>/<id>.json`. For example, see 
 
 For a [SQLite drill](content/cs-fundamentals/sql/sql-lab-scores.json), use topic `SQL` and include a title, prompt, level, explanation, `schema`, `sampleRows`, `expectedColumns`, `expectedRows` and `referenceSql`. Omit quiz options, answer index and Python code. Specify a deterministic sort order, including ties. Content tests run the setup and reference query in a fresh SQLite database and compare columns and ordered rows. The account catalogue sync registers these IDs as self-solved drills.
 
-Use content you have permission to publish under the repository license. Keep distractors plausible and check the answer independently. The quiz grader and mock use the same bank.
+Use content you have permission to publish under the repository license. Keep distractors plausible and check the answer independently. The quiz grader and mock use the same bank. Options are shuffled for display only: avoid position-dependent wording (such as first/last option, A/B/C/D references, or all/none of the above). Preserve existing canonical option order and answer indices. Browser tests should select answers by exact option text rather than display position.
 
 ### Add or port a question
 

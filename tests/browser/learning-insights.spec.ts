@@ -50,7 +50,7 @@ test("a due quiz leads a fixed mobile mission that resumes and finishes once", a
     }
     const advance = page.getByRole("button", { name: index === 2 ? "Finish mission" : "Next in mission" });
     await expect(advance).toBeDisabled();
-    await page.getByRole("radio").nth(quiz.answer).check();
+    await page.getByRole("radio", { name: quiz.options[quiz.answer], exact: true }).check();
     await page.getByRole("button", { name: "Check answer" }).click();
     await advance.click();
   }

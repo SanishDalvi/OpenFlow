@@ -99,7 +99,7 @@ test("account mission order survives a fresh browser without guest storage", asy
   await page.getByRole("region", { name: "Personalised daily mission" }).getByRole("combobox").selectOption("5");
   await page.getByRole("button", { name: "Start mission" }).click();
   await expect(page).toHaveURL(/mission=/);
-  await page.getByRole("radio").nth(quizzes[0].answer).check();
+  await page.getByRole("radio", { name: quizzes[0].options[quizzes[0].answer], exact: true }).check();
   await page.getByRole("button", { name: "Check answer" }).click();
   await page.getByRole("button", { name: "Next in mission" }).click();
   await expect(page).not.toHaveURL(new RegExp("/practice/" + id + "[?]"));

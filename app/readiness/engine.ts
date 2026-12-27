@@ -1,3 +1,4 @@
+import { newOptionSeed, validOptionSeed } from "../../lib/option-order";
 import { sections } from "./questions";
 
 export const questions = sections.flatMap(section => section.topics.flatMap(topic =>
@@ -10,11 +11,12 @@ export type Attempt = {
   end: number;
   index: number;
   answers: (number | null)[];
+  optionSeed?: number;
   status: "active" | "submitted" | "expired";
 };
 
 export function start(now: number): Attempt {
-  return { end: now + duration, index: 0, answers: questions.map(() => null), status: "active" };
+  return { end: now + duration, index: 0, answers: questions.map(() => null), status: "active", optionSeed: newOptionSeed() };
 }
 
 export type Action = { type: "pick"; value: number | null } | { type: "go"; index: number }
@@ -41,7 +43,7 @@ function validChoice(value: unknown, index: number) {
 export function restore(raw: string, now: number): Attempt | null {
   try {
     const s = JSON.parse(raw);
-    if (!s || !Number.isSafeInteger(s.end) || s.end <= 0 || s.end > now + duration ||
+    if (!s || !validOptionSeed(s.optionSeed) || !Number.isSafeInteger(s.end) || s.end <= 0 || s.end > now + duration ||
       !Number.isInteger(s.index) || !questions[s.index] ||
       !["active", "submitted", "expired"].includes(s.status) ||
       !Array.isArray(s.answers) || s.answers.length !== questions.length ||

@@ -11,5 +11,5 @@
     "The row is temporarily locked"
   ],
   "answer": 1,
-  "explanation": "Step by step: T1 reads row R and sees balance=100. Under PostgreSQL READ COMMITTED, each statement takes a fresh snapshot, so T1's first read returns 100. T2 then commits a change setting balance=200. When T1 reads row R again as a separate statement within the same transaction, READ COMMITTED evaluates against the latest committed snapshot and returns 200. That connects to answer 1."
+  "explanation": "Step by step: T1 reads row R and sees balance=100. Under PostgreSQL READ COMMITTED, each statement takes a fresh snapshot, so T1's first read returns 100. T2 then commits a change setting balance=200. When T1 reads row R again as a separate statement within the same transaction, READ COMMITTED evaluates against the latest committed snapshot and returns 200."
 }

@@ -15,6 +15,9 @@ test("diagnostic form, scoring, recovery and deadline", () => {
   }
   const saved = transition(blank, { type: "pick", value: 1 }, 200);
   expect(restore(JSON.stringify(saved), 300)).toEqual(saved);
+  expect(restore(JSON.stringify({ ...saved, optionSeed: -1 }), 300)).toBeNull();
+  const { optionSeed, ...legacy } = saved;
+  expect(restore(JSON.stringify(legacy), 300)).toEqual(legacy);
   expect(restore("broken", 300)).toBeNull();
   expect(restore(JSON.stringify({ ...saved, answers: Array(30).fill(4) }), 300)).toBeNull();
   expect(transition(saved, { type: "pick", value: 2 }, saved.end)).toEqual({ ...saved, status: "expired" });
@@ -26,13 +29,20 @@ test("navigate, restore, review skipped questions and retake on a phone", async 
   await page.getByRole("link", { name: "Readiness", exact: true }).click();
   const button = (name: string) => page.getByRole("button", { name, exact: true });
   await button("Start assessment").click();
-  await page.getByRole("radio").nth(1).check();
+  const first = page.getByRole("radio", { name: questions[0].options[1], exact: true });
+  await expect(first).toBeVisible();
+  const firstOrder = await page.locator("fieldset label").allTextContents();
+  await first.check();
   await button("Next").click();
-  await page.getByRole("radio").first().check();
+  const second = page.getByRole("radio", { name: questions[1].options[0], exact: true });
+  await second.check();
+  const secondOrder = await page.locator("fieldset label").allTextContents();
   await page.reload();
-  await expect(page.getByRole("radio").first()).toBeChecked();
+  await expect(second).toBeChecked();
+  await expect(page.locator("fieldset label")).toHaveText(secondOrder);
   await button("Question 1, answered").click();
-  await expect(page.getByRole("radio").nth(1)).toBeChecked();
+  await expect(first).toBeChecked();
+  await expect(page.locator("fieldset label")).toHaveText(firstOrder);
   await button("Review and submit").click();
   await expect(page.getByText(/28 unanswered/)).toBeVisible();
   await button("Keep working").click();
@@ -68,7 +78,7 @@ test("blocked storage still allows an in-memory attempt", async ({ page }) => {
   await page.goto("/readiness");
   await page.getByRole("button", { name: "Start assessment" }).click();
   await expect(page.getByText(/Storage unavailable/)).toBeVisible();
-  await page.getByRole("radio").first().check();
+  await page.getByRole("radio", { name: questions[0].options[0], exact: true }).check();
   await expect(page.getByText("1 of 30 answered")).toBeVisible();
 });
 
@@ -76,7 +86,7 @@ test("the running timer locks answers at the deadline", async ({ page }) => {
   await page.clock.install();
   await page.goto("/readiness");
   await page.getByRole("button", { name: "Start assessment" }).click();
-  await page.getByRole("radio").nth(1).check();
+  await page.getByRole("radio", { name: questions[0].options[1], exact: true }).check();
   await page.clock.fastForward(35 * 60_000 + 1000);
   await expect(page.getByText(/Time expired/)).toBeVisible();
   await expect(page.getByText("1 correct · 0 incorrect · 29 skipped")).toBeVisible();
@@ -97,14 +107,14 @@ test("a temporary storage failure retries the latest answer on focus", async ({ 
       save.call(this, key, value);
     };
   });
-  await page.getByRole("radio").first().check();
+  await page.getByRole("radio", { name: questions[0].options[0], exact: true }).check();
   await expect(page.getByText(/Storage unavailable/)).toBeVisible();
-  await page.getByRole("radio").nth(1).check();
+  await page.getByRole("radio", { name: questions[0].options[1], exact: true }).check();
   await page.evaluate(() => {
     document.body.dataset.recovered = "true";
     window.dispatchEvent(new Event("focus"));
   });
   await expect(page.getByText(/Storage unavailable/)).toHaveCount(0);
   await page.reload();
-  await expect(page.getByRole("radio").nth(1)).toBeChecked();
+  await expect(page.getByRole("radio", { name: questions[0].options[1], exact: true })).toBeChecked();
 });

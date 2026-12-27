@@ -84,7 +84,7 @@ test("exports accurate guest progress without changing saved answers", async ({
 
   await page.goto(`/practice/${correctQuiz.id}`);
 
-  await page.locator('input[name="answer"]').nth(correctQuiz.answer).check();
+  await page.getByRole("radio", { name: correctQuiz.options[correctQuiz.answer], exact: true }).check();
   await page.getByRole("button", { name: "Check answer" }).click();
   await expect(
     page.getByRole("heading", { name: "Correct", exact: true })
@@ -92,7 +92,7 @@ test("exports accurate guest progress without changing saved answers", async ({
 
   await page.goto(`/practice/${missedQuiz.id}`);
 
-  await page.locator('input[name="answer"]').nth(wrongAnswer).check();
+  await page.getByRole("radio", { name: missedQuiz.options[wrongAnswer], exact: true }).check();
   await page.getByRole("button", { name: "Check answer" }).click();
   await expect(
     page.getByRole("heading", { name: "Review this question" })
