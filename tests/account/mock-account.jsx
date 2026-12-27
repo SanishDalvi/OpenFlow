@@ -56,6 +56,13 @@ function from(table) {
   if (table === "practice_answers" && (location.pathname.startsWith("/practice/") || location.pathname === "/overview")) {
     return {
       upsert: row => fixtureReview({ upsert: row }),
+      delete: () => ({ eq(column, learner) {
+        if (column !== "learner_id" || learner !== "learner-1") throw new Error("Missing learner scope");
+        return { eq(field, id) {
+          if (field !== "exercise_id") throw new Error("Missing exercise scope");
+          return fixtureReview({ delete: { learner_id: learner, exercise_id: id } });
+        } };
+      } }),
       select: () => ({ eq(column, learner) {
         if (column !== "learner_id" || learner !== "learner-1") throw new Error("Missing learner scope");
         return fixtureReview({ answers: true });
