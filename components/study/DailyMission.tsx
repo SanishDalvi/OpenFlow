@@ -15,7 +15,7 @@ const storageKey = "openflow.daily-mission.v1";
 const known = new Set(catalog.map(q => q.id));
 type Session = { day: string; ids: string[]; done: number; history: string[] };
 const today = (learner?: string) => learner ? accountToday() : localDateString();
-const route = (s: Session) => "/practice/" + s.ids[s.done] + "?mission=" + s.day;
+const route = (s: Session, fromOverview = false) => "/practice/" + s.ids[s.done] + "?mission=" + s.day + (fromOverview ? "&from=overview" : "");
 
 function parse(value: unknown): Session | undefined {
   const s = value as Session;
@@ -80,8 +80,8 @@ function useMission() {
     busy: store.busy, error: error || store.error };
 }
 
-type Props = { answers: PracticeAnswers; ready: boolean; compact?: boolean };
-export default function DailyMission({ answers, ready, compact }: Props) {
+type Props = { answers: PracticeAnswers; ready: boolean; compact?: boolean; fromOverview?: boolean; progressUnavailable?: boolean };
+export default function DailyMission({ answers, ready, compact, fromOverview, progressUnavailable }: Props) {
   const router = useRouter();
   const { learner, day, history, session, save, busy, error, ready: loaded } = useMission();
   const [limit, setLimit] = useState(3);
@@ -118,12 +118,16 @@ export default function DailyMission({ answers, ready, compact }: Props) {
   const done = session?.done ?? 0;
   async function start() {
     const next = { day, ids, done, history };
-    if (session || await save(next)) router.push(route(next));
+    if (session || await save(next)) router.push(route(next, fromOverview));
   }
+  const action = !ids.length ? <p>All caught up. Return when another review is due.</p>
+        : done === ids.length ? <p>Mission complete. <Link href="/mistakes">Review your mistakes</Link></p>
+        : <button disabled={busy} onClick={start}>{session ? "Resume mission" : "Start mission"}</button>;
   return <section className="feedback" aria-labelledby="daily-mission-title">
     <h2 id="daily-mission-title">Personalised daily mission</h2>
     {error && <p role="alert">{error}</p>}
-    {failed ? <p>Could not load reviews. Reload to retry or continue practising separately.</p>
+    {progressUnavailable ? <p role="status">Saved progress is unavailable. Retry progress above to continue your mission.</p>
+    : failed ? <p>Could not load reviews. Reload to retry or continue practising separately.</p>
     : !ready || !loaded || (!session && !due) ? <p role="status">Loading mission…</p> : <>
       <p>{done} / {ids.length} today · Missions completed in the last 7 days · {history.length} {learner && "(UTC)"}</p>
       {!compact && !session && <label>Exercises per session{" "}
@@ -131,39 +135,40 @@ export default function DailyMission({ answers, ready, compact }: Props) {
           {[3,5,10].map(n => <option key={n} value={n}>{n} exercises</option>)}
         </select>
       </label>}
+      {fromOverview && action}
       {!compact && <ol className={styles.mission}>{ids.map((id, i) => {
         const q = getExerciseById(id)!;
         return <li key={id}><Link prefetch={false} href={"/practice/" + id}>{q.title}</Link>
           <small>{q.track} · {i < done ? "Finished" : session ? (i === done ? "Up next" : "Queued")
             : due?.includes(id) ? "Due for review" : answers[id] !== undefined ? "Revisit missed quiz" : "New exercise"}</small></li>;
       })}</ol>}
-      {!ids.length ? <p>All caught up. Return when another review is due.</p>
-        : done === ids.length ? <p>Mission complete. <Link href="/mistakes">Review your mistakes</Link></p>
-        : <button disabled={busy} onClick={start}>{session ? "Resume mission" : "Start mission"}</button>}
+      {!fromOverview && action}
       {compact && <> <Link href="/study#daily-mission-title">{session ? "View mission" : "Choose session size"}</Link></>}
     </>}
   </section>;
 }
 
 export function MissionFooter({ id, attempted, children }: { id: string; attempted: boolean; children: ReactNode }) {
-  const day = useSearchParams().get("mission");
-  return day ? <Advance id={id} attempted={attempted} day={day} /> : children;
+  const params = useSearchParams();
+  const day = params.get("mission");
+  return day ? <Advance id={id} attempted={attempted} day={day} fromOverview={params.get("from") === "overview"} /> : children;
 }
 
-function Advance({ id, attempted, day }: { id: string; attempted: boolean; day: string }) {
+function Advance({ id, attempted, day, fromOverview }: { id: string; attempted: boolean; day: string; fromOverview: boolean }) {
+  const returnPath = (fromOverview ? "/overview" : "/study") + "#daily-mission-title";
   const router = useRouter();
   const { session, save, history, ready, error, busy } = useMission();
   if (!ready || !session || session.day !== day || session.ids[session.done] !== id)
-    return <><span role="status">{error || (!ready ? "Loading mission…" : "This step is no longer active.")}</span> <Link href="/study#daily-mission-title">Return to mission</Link></>;
+    return <><span role="status">{error || (!ready ? "Loading mission…" : "This step is no longer active.")}</span> <Link href={returnPath}>Return to mission</Link></>;
   const next = { ...session, done: session.done + 1, history };
   const finished = next.done === next.ids.length;
   if (finished) next.history = [...new Set([...history, day])];
   return <div>
-    <p>Mission exercise {next.done} of {next.ids.length} · <Link href="/study#daily-mission-title">Pause mission</Link></p>
+    <p>Mission exercise {next.done} of {next.ids.length} · <Link href={returnPath}>Pause mission</Link></p>
     {!attempted && <p>Submit an answer or mark the exercise solved to continue.</p>}
     {error && <p role="alert">{error}</p>}
     <button disabled={!attempted || busy} onClick={async () => {
-      if (await save(next)) router.push(finished ? "/study#daily-mission-title" : route(next));
+      if (await save(next)) router.push(finished ? returnPath : route(next, fromOverview));
     }}>{finished ? "Finish mission" : "Next in mission"}</button>
   </div>;
 }

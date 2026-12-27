@@ -6,7 +6,7 @@
 
 OpenFlow is a free, open-source practice platform for campus placements and technical interviews. Solve a coding problem in your own editor, review a worked answer or take an eight-minute mock. You can start without an account or API key.
 
-[**Start practising**](https://open-flow-sable.vercel.app/dashboard) · [Take a mock](https://open-flow-sable.vercel.app/mock) · [Study tools](https://open-flow-sable.vercel.app/study) · [Run locally](#run-locally) · [Contribute](#contribute)
+[**Start practising**](https://open-flow-sable.vercel.app/dashboard) · [Your dashboard](https://open-flow-sable.vercel.app/overview) · [Take a mock](https://open-flow-sable.vercel.app/mock) · [Study tools](https://open-flow-sable.vercel.app/study) · [Run locally](#run-locally) · [Contribute](#contribute)
 
 ## Choose a learning track
 
@@ -19,6 +19,8 @@ The [learning hub](https://open-flow-sable.vercel.app/tracks) shows live exercis
 | [CS fundamentals](content/cs-fundamentals/) | Check your understanding of databases, operating systems, networking, OOP and Git. | [Keep unmatched applicants in a SQL join](https://open-flow-sable.vercel.app/practice/sql-join) |
 
 ## Plan a practice session
+
+Your [learner dashboard](https://open-flow-sable.vercel.app/overview) brings together the daily mission, saved practice answers, track progress and study shortcuts. Quiz accuracy reflects the latest saved answers and appears after five quizzes; coding and SQL drills are self-assessed. Guests can use the same dashboard without signing in.
 
 - **Practising SQL?** Search the library for `SQL` and open *Rank labs by average score* or *Find workshops without confirmed bookings*. Copy the schema and sample rows into a fresh SQLite database, run your own query there and compare the columns and ordered rows. Reveal the reference query to check your approach. Only the self-solved mark is saved. These drills stay out of timed mocks.
 - **Have eight minutes?** [Start a mock](https://open-flow-sable.vercel.app/mock) with three aptitude and three CS questions. Review your score and each explanation when you finish or time runs out.

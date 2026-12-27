@@ -125,7 +125,7 @@ export default function AccountPage() {
   return <main className="wrap narrow"><h1>{user ? "Your account" : "Sign in to OpenFlow"}</h1>
     {loading ? <p>Checking session…</p> : !auth ? <p>Account sign-in is awaiting setup. <Link href="/dashboard">Continue with guest practice</Link>.</p> : user ? <>
       <p>Signed in as <strong>{user.email ?? user.user_metadata.user_name}</strong>.</p>
-      <p><Link href="/dashboard">Open my dashboard →</Link></p>
+      <p><Link href="/overview">Open my dashboard →</Link></p>
       <button disabled={busy} onClick={() => provider("logout")}>Sign out of this browser</button>
     </> : <><p>Save your exercises across devices and pick up where you left off.</p>
       {providers.length > 0 && <div className="signin" role="group" aria-label="Social sign-in">
