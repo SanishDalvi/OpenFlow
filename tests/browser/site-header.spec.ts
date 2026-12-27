@@ -2,6 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 
 const headerLinks = [
   { name: "OpenFlow", href: "/" },
+  { name: "Dashboard", href: "/overview" },
   { name: "Learn", href: "/tracks" },
   { name: "Practice", href: "/dashboard" },
   { name: "Mock", href: "/mock" },

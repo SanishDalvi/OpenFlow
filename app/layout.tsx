@@ -26,6 +26,7 @@ export default function RootLayout({
               OpenFlow
             </Link>
             <div className="top-links">
+              <Link href="/overview" prefetch={false}>Dashboard</Link>
               <Link href="/tracks">Learn</Link>
               <Link href="/dashboard">Practice</Link>
               <Link href="/mock">Mock</Link>

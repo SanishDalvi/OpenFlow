@@ -53,7 +53,7 @@ function from(table) {
     return builder;
   }
   if (table === "study_items") return studyQuery();
-  if (table === "practice_answers" && location.pathname.startsWith("/practice/")) {
+  if (table === "practice_answers" && (location.pathname.startsWith("/practice/") || location.pathname === "/overview")) {
     return {
       upsert: row => fixtureReview({ upsert: row }),
       select: () => ({ eq(column, learner) {
