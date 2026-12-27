@@ -1,0 +1,15 @@
+{
+  "id": "exactly-one-skill",
+  "track": "Aptitude",
+  "topic": "Logical reasoning",
+  "title": "Count applicants with exactly one skill",
+  "prompt": "A recruiter is screening applicants for a data internship. Of the applicants, 46 know Python, 35 know SQL and 14 know both. Each skill total includes the 14 who know both. How many applicants know exactly one of these two skills?",
+  "options": [
+    "32",
+    "53",
+    "67",
+    "81"
+  ],
+  "answer": 1,
+  "explanation": "Python only: 46 - 14 = 32. SQL only: 35 - 14 = 21. These groups do not overlap, so 32 + 21 = 53 applicants know exactly one skill. Counting only the 32 Python-only applicants misses the SQL-only group. Including the 14 who know both gives 67 applicants with at least one skill. Adding 46 + 35 = 81 counts each of those 14 twice."
+}
