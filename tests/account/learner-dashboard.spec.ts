@@ -19,7 +19,7 @@ test("dashboard uses account answers, not this browser's guest progress; retries
     return route.fulfill({ json: { data: [] } });
   });
   await page.goto("/overview?signed-in");
-  await expect(page.getByRole("alert")).toContainText("Could not load your saved progress");
+  await expect(page.locator("main").getByRole("alert").filter({ hasText: "Could not load your saved progress" })).toBeVisible();
   const stats = page.getByRole("region", { name: "Practice snapshot" });
   await expect(stats.getByRole("progressbar")).toHaveCount(0);
   fail = false;

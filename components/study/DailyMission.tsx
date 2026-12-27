@@ -120,6 +120,9 @@ export default function DailyMission({ answers, ready, compact, fromOverview }: 
     const next = { day, ids, done, history };
     if (session || await save(next)) router.push(route(next, fromOverview));
   }
+  const action = !ids.length ? <p>All caught up. Return when another review is due.</p>
+        : done === ids.length ? <p>Mission complete. <Link href="/mistakes">Review your mistakes</Link></p>
+        : <button disabled={busy} onClick={start}>{session ? "Resume mission" : "Start mission"}</button>;
   return <section className="feedback" aria-labelledby="daily-mission-title">
     <h2 id="daily-mission-title">Personalised daily mission</h2>
     {error && <p role="alert">{error}</p>}
@@ -131,15 +134,14 @@ export default function DailyMission({ answers, ready, compact, fromOverview }: 
           {[3,5,10].map(n => <option key={n} value={n}>{n} exercises</option>)}
         </select>
       </label>}
+      {fromOverview && action}
       {!compact && <ol className={styles.mission}>{ids.map((id, i) => {
         const q = getExerciseById(id)!;
         return <li key={id}><Link prefetch={false} href={"/practice/" + id}>{q.title}</Link>
           <small>{q.track} · {i < done ? "Finished" : session ? (i === done ? "Up next" : "Queued")
             : due?.includes(id) ? "Due for review" : answers[id] !== undefined ? "Revisit missed quiz" : "New exercise"}</small></li>;
       })}</ol>}
-      {!ids.length ? <p>All caught up. Return when another review is due.</p>
-        : done === ids.length ? <p>Mission complete. <Link href="/mistakes">Review your mistakes</Link></p>
-        : <button disabled={busy} onClick={start}>{session ? "Resume mission" : "Start mission"}</button>}
+      {!fromOverview && action}
       {compact && <> <Link href="/study#daily-mission-title">{session ? "View mission" : "Choose session size"}</Link></>}
     </>}
   </section>;

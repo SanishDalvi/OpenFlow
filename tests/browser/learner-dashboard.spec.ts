@@ -17,7 +17,7 @@ test("dashboard shows real guest progress and preserves practice filters", async
   const stats = page.getByRole("region", { name: "Practice snapshot" });
   await expect(stats.getByRole("progressbar", { name: "Exercises solved" })).toHaveAttribute("value", "1");
   await expect(stats.getByText("2 attempted · Includes self-assessed drills")).toBeVisible();
-  await expect(stats.getByText("1 of 5 quiz answers needed")).toBeVisible();
+  await expect(stats.getByText("Answer at least 5 quizzes (1 recorded)")).toBeVisible();
   const quizTrack = page.getByRole("region", { name: "Your learning tracks" }).getByRole("article").filter({ has: page.getByRole("heading", { name: quiz.track, exact: true }) });
   await expect(quizTrack.getByRole("link", { name: "Review " + quiz.title })).toHaveAttribute("href", "/practice/" + quiz.id);
   await stats.getByRole("link", { name: "Review missed quizzes" }).click();

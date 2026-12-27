@@ -58,6 +58,7 @@
   .tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 400px) {
-  .metrics, .tools { grid-template-columns: 1fr; }
-  .metric { padding: 1rem; }
+  .metrics { gap: .65rem; }
+  .tools { grid-template-columns: 1fr; }
+  .metric { padding: .8rem; }
 }

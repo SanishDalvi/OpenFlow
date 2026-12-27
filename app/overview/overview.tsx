@@ -56,7 +56,7 @@ export default function Overview() {
           <h2>Latest quiz accuracy</h2>
           <strong>{dataReady && summary.quizAccuracy !== null ? summary.quizAccuracy + "%" : "—"}</strong>
           <p>{!dataReady ? "Based on saved quiz answers" : summary.quizAccuracy === null
-            ? summary.quizCount + " of 5 quiz answers needed"
+            ? "Answer at least 5 quizzes (" + summary.quizCount + " recorded)"
             : "Based on " + summary.quizCount + " latest saved quiz answers"}</p>
         </article>
         <article className={styles.metric}>
