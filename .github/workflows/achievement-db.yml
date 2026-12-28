@@ -3,26 +3,16 @@ on:
   push:
     paths:
       - 'supabase/migrations/**'
-      - 'supabase/tests/achievement_evidence.sql'
-      - 'supabase/tests/study_items.sql'
-      - 'supabase/tests/practice_reviews.sql'
-      - 'supabase/tests/practice_answer_validation.sql'
-      - 'supabase/tests/practice_answer_api.py'
-      - 'supabase/tests/catalog_release_check.sql'
-      - 'supabase/tests/practice_answer_catalog_sync.py'
+      - 'supabase/tests/**'
+      - 'scripts/run-db-tests.sh'
       - 'scripts/build_practice_answer_catalog.py'
       - 'content/**'
       - '.github/workflows/achievement-db.yml'
   pull_request:
     paths:
       - 'supabase/migrations/**'
-      - 'supabase/tests/achievement_evidence.sql'
-      - 'supabase/tests/study_items.sql'
-      - 'supabase/tests/practice_reviews.sql'
-      - 'supabase/tests/practice_answer_validation.sql'
-      - 'supabase/tests/practice_answer_api.py'
-      - 'supabase/tests/catalog_release_check.sql'
-      - 'supabase/tests/practice_answer_catalog_sync.py'
+      - 'supabase/tests/**'
+      - 'scripts/run-db-tests.sh'
       - 'scripts/build_practice_answer_catalog.py'
       - 'content/**'
       - '.github/workflows/achievement-db.yml'
@@ -70,21 +60,24 @@ jobs:
           $$;
           grant usage on schema auth to authenticated;
           SQL
-          psql -X -v ON_ERROR_STOP=1 -f supabase/migrations/202612090001_practice_answers.sql
-          psql -X -v ON_ERROR_STOP=1 -f supabase/migrations/202612180001_achievement_evidence.sql
-          psql -X -v ON_ERROR_STOP=1 -f supabase/migrations/202612180002_study_items.sql
-          psql -X -v ON_ERROR_STOP=1 -f supabase/migrations/202612200001_practice_reviews.sql
-          psql -X -v ON_ERROR_STOP=1 -f supabase/tests/practice_answer_validation.sql
-          psql -X -v ON_ERROR_STOP=1 -f supabase/migrations/202612240001_practice_answer_validation.sql
+          export LC_ALL=C
+          for migration in supabase/migrations/*.sql; do
+            # The legacy-progress upgrade test intentionally applies the validation
+            # migration inside a rolled-back transaction before the real migration.
+            if [[ "$migration" == "supabase/migrations/202612240001_practice_answer_validation.sql" ]]; then
+              psql -X -v ON_ERROR_STOP=1 -f supabase/tests/practice_answer_validation.sql
+            fi
+            echo "Applying $migration"
+            psql -X -v ON_ERROR_STOP=1 -f "$migration"
+          done
           python3 scripts/build_practice_answer_catalog.py > "$RUNNER_TEMP/practice-answer-catalog.sql"
           psql -X -v ON_ERROR_STOP=1 -f "$RUNNER_TEMP/practice-answer-catalog.sql"
           psql -X -v ON_ERROR_STOP=1 -f "$RUNNER_TEMP/practice-answer-catalog.sql"
           python3 -m supabase.tests.practice_answer_catalog_sync
-          psql -X -v ON_ERROR_STOP=1 -f supabase/migrations/20261228044224_practice_catalog_release_check.sql
-          psql -X -v ON_ERROR_STOP=1 -f supabase/tests/catalog_release_check.sql
-          psql -X -v ON_ERROR_STOP=1 -f supabase/tests/achievement_evidence.sql
-          psql -X -v ON_ERROR_STOP=1 -f supabase/tests/study_items.sql
-          psql -X -v ON_ERROR_STOP=1 -f supabase/tests/practice_reviews.sql
+      - name: Run post-migration SQL tests
+        env:
+          OPENFLOW_DISPOSABLE_DB: '1'
+        run: bash scripts/run-db-tests.sh psql
       - name: Verify direct practice answer API writes
         env:
           PGRST_DB_URI: postgresql://openflow_api_authenticator:ephemeral_api_test_only@127.0.0.1:55432/postgres

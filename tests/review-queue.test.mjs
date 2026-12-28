@@ -100,3 +100,9 @@ test("removeReviewEntry rejects stale entries when replaced in another tab", () 
   assert.equal(res.stale, true);
   assert.deepEqual(res.entries, current);
 });
+
+test("removeReviewEntry removes a matching entry without changing another entry", () => {
+  const expected = { id: "pair-budget", dueDate: "2026-12-15", streak: 2 };
+  const other = { id: "other", dueDate: "2026-12-20", streak: 0 };
+  assert.deepEqual(removeReviewEntry([expected, other], expected), { entries: [other], stale: false });
+});

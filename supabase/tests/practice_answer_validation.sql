@@ -1,5 +1,5 @@
--- Disposable database only. Run after the first four migrations, BEFORE
--- practice_answer_validation. Apply the new migration within this rollback.
+-- Disposable database only. Run after all preceding migrations, BEFORE
+-- practice_answer_validation. Apply the validation migration within this rollback.
 begin;
 insert into auth.users(id) values
   ('f0510000-0000-4000-8000-000000000001'),
