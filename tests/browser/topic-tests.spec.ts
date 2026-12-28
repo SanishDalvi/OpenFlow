@@ -25,6 +25,9 @@ test("topic sampling is bounded, distinct and respects difficulty", () => {
 test("late answers and corrupt sessions cannot change grading", () => {
   const s = start("Easy", [], 2, 1, 100)!;
   expect(restore(JSON.stringify(s), 200)).toEqual(s);
+  expect(restore(JSON.stringify({ ...s, optionSeed: 2 ** 32 }), 200)).toBeNull();
+  const { optionSeed, ...legacy } = s;
+  expect(restore(JSON.stringify(legacy), 200)).toEqual(legacy);
   const size = byId.get(s.ids[0])!.options.length;
   for (const choice of [-1, size, 0.5, NaN, Infinity]) {
     expect(change(s, { type: "pick", choice }, 200)).toBe(s);
@@ -54,12 +57,18 @@ test("mobile builder, cross-topic minimum, refresh and answer review", async ({ 
   await page.getByLabel("Minutes").fill("3");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await button("Start timed test").click();
-  await page.getByRole("radio").first().check();
+  await expect(page.getByRole("radio").first()).toBeVisible();
+  const prompt = await page.locator("fieldset legend").innerText();
+  const item = pool.find(q => q.prompt === prompt)!;
+  const wrong = page.getByRole("radio", { name: item.options[(item.answer + 1) % item.options.length], exact: true });
+  const order = await page.locator("fieldset label").allTextContents();
+  await wrong.check();
   await button("Next").click();
   await page.reload();
   await expect(page.getByRole("heading", { name: "Question 2 of 2" })).toBeVisible();
   await button("Previous").click();
-  await expect(page.getByRole("radio").first()).toBeChecked();
+  await expect(wrong).toBeChecked();
+  await expect(page.locator("fieldset label")).toHaveText(order);
   await button("Review and submit").click();
   await button("Keep working").click();
   await button("Review and submit").click();
@@ -91,6 +100,9 @@ test("a blocked tab can still run a test in memory", async ({ page }) => {
   await page.goto("/topic-tests");
   await page.getByRole("button", { name: "Start timed test" }).click();
   await expect(page.getByText(/Tab storage unavailable/)).toBeVisible();
-  await page.getByRole("radio").first().check();
+  await expect(page.getByRole("radio").first()).toBeVisible();
+  const prompt = await page.locator("fieldset legend").innerText();
+  const item = pool.find(q => q.prompt === prompt)!;
+  await page.getByRole("radio", { name: item.options[0], exact: true }).check();
   await expect(page.getByText("1 of 5 answered")).toBeVisible();
 });

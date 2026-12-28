@@ -35,7 +35,7 @@ test("new learner can build a roadmap and resume its next unfinished task from h
   const guide = page.getByRole("region", { name: "Plan your placement preparation" });
   await guide.getByRole("link", { name: /Find your starting point/ }).click();
   await page.getByRole("button", { name: "Start assessment" }).click();
-  await page.getByRole("radio").first().check();
+  await page.getByRole("radio", { name: questions[0].options[0], exact: true }).check();
   await page.getByRole("button", { name: "Review and submit" }).click();
   await page.getByRole("button", { name: "Confirm submission" }).click();
   await page.getByRole("button", { name: "Create roadmap" }).click();

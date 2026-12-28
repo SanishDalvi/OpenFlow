@@ -38,7 +38,7 @@ test("save from the report, reopen in another tab and confirm replacements", asy
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("/readiness");
   await page.getByRole("button", { name: "Start assessment" }).click();
-  await page.getByRole("radio").first().check();
+  await page.getByRole("radio", { name: questions[0].options[0], exact: true }).check();
   await page.getByRole("button", { name: "Review and submit" }).click();
   await page.getByRole("button", { name: "Confirm submission" }).click();
   await page.getByRole("button", { name: "30 days", exact: true }).click();

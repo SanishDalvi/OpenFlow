@@ -25,8 +25,10 @@ test("mobile guide navigation, refresh, scoring and independent rounds", async (
   await expect(page.locator('main a[href^="/practice/"]')).toHaveCount(6);
   await page.getByRole("button", { name: "Start practice round" }).click();
   await page.getByRole("radio", { name: "480", exact: true }).check();
+  const order = await page.locator("fieldset label").allTextContents();
   await page.reload();
   await expect(page.getByRole("radio", { name: "480", exact: true })).toBeChecked();
+  await expect(page.locator("fieldset label")).toHaveText(order);
   await page.getByRole("radio", { name: "6 minutes" }).check();
   await page.getByRole("button", { name: "Submit round" }).click();
   await expect(page.getByText("Submitted · 1 / 4 correct · 2 skipped")).toBeVisible();
@@ -43,7 +45,8 @@ test("round expires and stays locked after refresh", async ({ page }) => {
   await page.clock.install();
   await page.goto("/companies/accenture");
   await page.getByRole("button", { name: "Start practice round" }).click();
-  await page.getByRole("radio").first().check();
+  const options = guides.find(g => g.slug === "accenture")!.questions[0][1];
+  await page.locator("fieldset").first().getByRole("radio", { name: options[0], exact: true }).check();
   await page.getByRole("button", { name: "Clear choice" }).click();
   const beforeExpiry = await page.evaluate(() => Date.now());
   await page.clock.fastForward(361_000);

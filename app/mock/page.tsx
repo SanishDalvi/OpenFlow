@@ -4,12 +4,14 @@ import { useCallback, useEffect, useState } from "react";
 import { quizzes, type Quiz } from "@/lib/catalog";
 
 import { useAccount } from "@/lib/account";
+import { newOptionSeed, orderedOptions, validOptionSeed } from "@/lib/option-order";
 const duration = 8 * 60 * 1000;
 type Session = {
   ids: string[];
   end: number;
   answers: Record<string, number>;
   finished: boolean;
+  optionSeed?: number;
 };
 
 /**
@@ -23,6 +25,7 @@ type Retry = {
   originScore: number;
   originTotal: number;
   originEnd: number;
+  optionSeed?: number;
 };
 
 function draw(pool: Quiz[]) {
@@ -46,7 +49,7 @@ function restore(key: string): Session | null {
     !s.ids.every((id: unknown) => quizzes.some((q) => q.id === id)) ||
     s.ids.filter((id: unknown) => quizzes.some(q => q.id === id && q.track === "Aptitude")).length !== 3 ||
     !Number.isSafeInteger(s.end) || s.end <= 0 || s.end > Date.now() + duration ||
-    typeof s.finished !== "boolean" ||
+    typeof s.finished !== "boolean" || !validOptionSeed(s.optionSeed) ||
     !s.answers ||
     typeof s.answers !== "object" ||
     Array.isArray(s.answers)
@@ -73,7 +76,7 @@ function restoreRetry(key: string, session: Session): Retry | null {
   if (!raw) return null;
   const r = JSON.parse(raw);
   if (
-    !r || !Array.isArray(r.ids) ||
+    !r || !Array.isArray(r.ids) || !validOptionSeed(r.optionSeed) ||
     r.originEnd !== session.end || r.originTotal !== session.ids.length ||
     !r.answers || typeof r.answers !== "object" || Array.isArray(r.answers)
   ) return null;
@@ -100,7 +103,7 @@ function restoreRetry(key: string, session: Session): Retry | null {
     if (!pending.has(id)) return null;
     ids.push(id);
   }
-  return { ids, answers, originScore: score, originTotal: session.ids.length, originEnd: session.end };
+  return { ids, answers, originScore: score, originTotal: session.ids.length, originEnd: session.end, optionSeed: r.optionSeed };
 }
 
 function remaining(end: number) {
@@ -203,6 +206,7 @@ function MockSession({ storageKey: key }: { storageKey: string }) {
       end: time + duration,
       answers: {},
       finished: false,
+      optionSeed: newOptionSeed(),
     });
   }
   function choose(id: string, value: number) {
@@ -242,6 +246,7 @@ function MockSession({ storageKey: key }: { storageKey: string }) {
       originScore: score,
       originTotal: questions.length,
       originEnd: session.end,
+      optionSeed: newOptionSeed(),
     });
   }
 
@@ -309,8 +314,8 @@ function MockSession({ storageKey: key }: { storageKey: string }) {
                 ) : (
                   <fieldset>
                     <legend>Choose one answer</legend>
-                    {q.options.map((option, i) => (
-                      <label key={option} className="option">
+                    {orderedOptions(q.options, retry.optionSeed, q.id).map(({ text: option, index: i }) => (
+                      <label key={i} className="option">
                         <input
                           type="radio"
                           name={`retry-${q.id}`}
@@ -430,9 +435,9 @@ function MockSession({ storageKey: key }: { storageKey: string }) {
               {active ? (
                 <fieldset>
                   <legend>Choose one answer</legend>
-                  {q.options.map((option, i) => (
+                  {orderedOptions(q.options, session.optionSeed, q.id).map(({ text: option, index: i }) => (
                     <label
-                      key={option}
+                      key={i}
                       className={
                         session.answers[q.id] === i ? "option is-selected" : "option"
                       }

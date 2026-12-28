@@ -49,10 +49,10 @@ test("mobile learner can correct an answer, see badges and filter the collection
   await page.setViewportSize({ width: 375, height: 812 });
   const q = quizzes[0];
   await page.goto("/practice/" + q.id);
-  await page.getByRole("radio").nth((q.answer + 1) % q.options.length).check();
+  await page.getByRole("radio", { name: q.options[(q.answer + 1) % q.options.length], exact: true }).check();
   await page.getByRole("button", { name: "Check answer" }).click();
   await page.getByRole("button", { name: "Try again" }).click();
-  await page.getByRole("radio").nth(q.answer).check();
+  await page.getByRole("radio", { name: q.options[q.answer], exact: true }).check();
   await page.getByRole("button", { name: "Check answer" }).click();
   await expect(page.getByText(/Badge earned.*Second look/)).toBeVisible();
   await page.getByRole("link", { name: "View badges" }).click();
@@ -77,7 +77,7 @@ test("blocked badge storage does not interfere with normal practice saves", asyn
   });
   const q = quizzes[0];
   await page.goto("/practice/" + q.id);
-  await page.getByRole("radio").nth(q.answer).check();
+  await page.getByRole("radio", { name: q.options[q.answer], exact: true }).check();
   await page.getByRole("button", { name: "Check answer" }).click();
   await expect(page.getByText(/Badge history could not be saved/)).toBeVisible();
   await page.reload();
@@ -98,7 +98,7 @@ test("a failed practice write earns no badge or activity day", async ({ page }) 
   });
   const q = quizzes[0];
   await page.goto("/practice/" + q.id);
-  await page.getByRole("radio").nth(q.answer).check();
+  await page.getByRole("radio", { name: q.options[q.answer], exact: true }).check();
   await page.getByRole("button", { name: "Check answer" }).click();
   await expect(page.getByText(/Progress is available for this page only/)).toBeVisible();
   await expect(page.getByText(/Badge earned/)).toHaveCount(0);

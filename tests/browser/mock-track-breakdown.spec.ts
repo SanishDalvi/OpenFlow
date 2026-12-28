@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { quizzes } from "../../lib/catalog";
 
 test.describe("Mock per-track breakdown", () => {
   test("hides breakdown during active mock and shows exact mixed counts after submit, reload, and retry", async ({ page }) => {
@@ -29,14 +30,17 @@ test.describe("Mock per-track breakdown", () => {
     const fieldsets = page.locator("fieldset");
     await expect(fieldsets).toHaveCount(6);
 
+    const items = ["average-after-addition","gcd-two-integers","die-event-probability","http-401-vs-403","oop-dispatch","db-atomicity"].map(id => quizzes.find(q => q.id === id)!);
+    await expect(fieldsets.nth(0).locator("label")).toHaveText(items[0].options);
+
     // Aptitude: 1 correct (index 1), 1 incorrect (index 0 instead of 1), 1 unanswered
-    await fieldsets.nth(0).locator("input[type='radio']").nth(1).check();
-    await fieldsets.nth(1).locator("input[type='radio']").nth(0).check();
+    await fieldsets.nth(0).getByRole("radio", { name: items[0].options[1], exact: true }).check();
+    await fieldsets.nth(1).getByRole("radio", { name: items[1].options[0], exact: true }).check();
 
     // CS fundamentals: 2 correct (0, 1), 1 incorrect (0 instead of 2), 0 unanswered
-    await fieldsets.nth(3).locator("input[type='radio']").nth(0).check();
-    await fieldsets.nth(4).locator("input[type='radio']").nth(1).check();
-    await fieldsets.nth(5).locator("input[type='radio']").nth(0).check();
+    await fieldsets.nth(3).getByRole("radio", { name: items[3].options[0], exact: true }).check();
+    await fieldsets.nth(4).getByRole("radio", { name: items[4].options[1], exact: true }).check();
+    await fieldsets.nth(5).getByRole("radio", { name: items[5].options[0], exact: true }).check();
 
     await page.getByRole("button", { name: "Finish and review" }).click();
 

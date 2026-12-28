@@ -1,8 +1,10 @@
+import { newOptionSeed, validOptionSeed } from "../../lib/option-order";
 import { byId, pool, topicOf, type Item, type Level } from "./pool";
 
 export type Difficulty = Level | "Mixed";
 export type Session = {
   ids: string[]; answers: (number | null)[]; index: number;
+  optionSeed?: number;
   end: number; minutes: number; status: "active" | "submitted" | "expired";
 };
 
@@ -43,7 +45,7 @@ export function start(level: Difficulty, topics: string[], count: number, minute
       if (ids.length === count) break;
     }
   }
-  return { ids, minutes, end: now + minutes * 60_000, index: 0, answers: ids.map(() => null), status: "active" };
+  return { ids, minutes, end: now + minutes * 60_000, index: 0, answers: ids.map(() => null), status: "active", optionSeed: newOptionSeed() };
 }
 
 type Action = { type: "pick"; choice: number | null } | { type: "go"; index: number }
@@ -71,7 +73,7 @@ export function change(s: Session, action: Action, now: number): Session {
 export function restore(raw: string, now: number): Session | null {
   try {
     const s = JSON.parse(raw);
-    if (!s || !Number.isInteger(s.minutes) || s.minutes < 1 || s.minutes > 120 ||
+    if (!s || !validOptionSeed(s.optionSeed) || !Number.isInteger(s.minutes) || s.minutes < 1 || s.minutes > 120 ||
         !Number.isSafeInteger(s.end) || s.end <= 0 || s.end > now + s.minutes * 60_000 ||
         !["active", "submitted", "expired"].includes(s.status) ||
         !Array.isArray(s.ids) || !s.ids.length || s.ids.length > pool.length ||

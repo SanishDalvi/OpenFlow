@@ -7,6 +7,7 @@ import { MissionFooter } from "@/components/study/DailyMission";
 import { Suspense, useEffect, useState } from "react";
 import { isDrill, type SqlExercise, type Question } from "@/lib/catalog";
 import { useProgress } from "@/lib/progress";
+import { orderedOptions, practiceOptionSeed } from "@/lib/option-order";
 
 function SqlPractice({ q }: { q: SqlExercise }) {
   return (
@@ -50,9 +51,21 @@ export default function Exercise({ q, next }: { q: Question; next?: string }) {
   const [choice, setChoice] = useState<number | null>(null);
   const [copyState, setCopyState] = useState<"idle" | "copied" | "error">("idle");
   const [mission, setMission] = useState(false);
+  const [optionSeed, setOptionSeed] = useState<number>();
+  const [retryRequested, setRetryRequested] = useState(false);
+  useEffect(() => {
+    if (!isDrill(q)) setOptionSeed(practiceOptionSeed(q.id));
+  }, [q]);
   useEffect(() => setMission(new URLSearchParams(window.location.search).has("mission")), []);
   const saved = reviewDue || (mission && (!submitted || warning) && !isDrill(q)) ? undefined : answers[q.id];
   const badges = usePracticeBadges(q.id, answers, ready, warning);
+  // A signed-in clear is asynchronous and may fail. Never reshuffle the
+  // displayed feedback until the previous answer is actually hidden.
+  useEffect(() => {
+    if (!retryRequested || !ready) return;
+    if (saved === undefined) setOptionSeed(practiceOptionSeed(q.id, true));
+    setRetryRequested(false);
+  }, [retryRequested, ready, saved, q.id]);
 
   async function copySolution(code: string) {
     if (!navigator.clipboard?.writeText) {
@@ -161,10 +174,10 @@ export default function Exercise({ q, next }: { q: Question; next?: string }) {
           {reviewDue && <p>Due for review · Try answering from memory.</p>}
           <fieldset
             className="options"
-            disabled={!ready || saved !== undefined}
+            disabled={!ready || retryRequested || optionSeed === undefined || saved !== undefined}
           >
             <legend>Choose one answer</legend>
-            {q.options.map((option, i) => {
+            {optionSeed === undefined ? <p>Loading choices…</p> : orderedOptions(q.options, optionSeed, q.id).map(({ text: option, index: i }) => {
               let state = "";
               if (saved !== undefined) {
                 if (i === q.answer) state = " correct";
@@ -173,7 +186,7 @@ export default function Exercise({ q, next }: { q: Question; next?: string }) {
                 state = " selected";
               }
               return (
-                <label className={`option${state}`} key={option}>
+                <label className={`option${state}`} key={i}>
                   <input
                     type="radio"
                     name="answer"
@@ -187,7 +200,7 @@ export default function Exercise({ q, next }: { q: Question; next?: string }) {
           </fieldset>
           {saved === undefined ? (
             <button
-              disabled={!ready || choice === null}
+              disabled={!ready || retryRequested || optionSeed === undefined || choice === null}
               onClick={() => {
                 if (choice === null) return;
                 setSubmitted(true);
@@ -210,11 +223,12 @@ export default function Exercise({ q, next }: { q: Question; next?: string }) {
               <p>{q.explanation}</p>
               {reviewDate && <p>Next review · <Link href="/study">{reviewDate}</Link>{accountReview && " (UTC)"}</p>}
               <button
-                disabled={!ready}
+                disabled={!ready || retryRequested}
                 className="secondary"
                 onClick={() => {
                   setSubmitted(false);
                   setChoice(null);
+                  setRetryRequested(true);
                   if (!mission) record(q.id);
                 }}
               >

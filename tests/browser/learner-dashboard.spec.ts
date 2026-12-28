@@ -49,7 +49,7 @@ test("dashboard mission can be paused, resumed, advanced and finished on dashboa
     }
     const advance = page.getByRole("button", { name: index === due.length - 1 ? "Finish mission" : "Next in mission" });
     await expect(advance).toBeDisabled();
-    await page.getByRole("radio").nth(item.answer).check();
+    await page.getByRole("radio", { name: item.options[item.answer], exact: true }).check();
     await page.getByRole("button", { name: "Check answer" }).click();
     await expect(advance).toBeEnabled();
     await advance.click();
