@@ -58,6 +58,15 @@ def run():
     else:
         raise RuntimeError("Local PostgREST did not become available")
 
+    # The read-only release gate is called anonymously by the production build.
+    path = "/rpc/practice_catalog_release_ready"
+    assert request("POST", path, body={"expected_catalog": {"pair-budget": "drill", "sql-null": "quiz"}}) == (200, True)
+    assert request("POST", path, body={"expected_catalog": {"not-in-catalogue": "quiz"}}) == (200, False)
+    assert request("POST", path, body={"expected_catalog": {"pair-budget": "quiz"}}) == (200, False)
+    assert request("POST", path, body={"expected_catalog": {}}) == (200, False)
+    expect_status(request("POST", path, me, {"expected_catalog": {"pair-budget": "drill"}}), {403, 404})
+    expect_status(request("GET", "/practice_answer_catalog"), {404})
+
     def save(learner, token, exercise_id, answer):
         return request("POST", "/practice_answers?on_conflict=learner_id,exercise_id", token,
                        {"learner_id": learner, "exercise_id": exercise_id, "answer": answer},

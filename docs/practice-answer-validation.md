@@ -40,7 +40,48 @@ SQLSTATE 23514. The client already filters unexpected legacy answers.
 This validates ID and type, not correctness of a learner's self-reported
 drill completion or the quiz review's `p_correct` flag.
 
+## Production release gate
+
+After applying `20261228044224_practice_catalog_release_check.sql` to the
+deployment database, production builds check the complete generated catalogue
+against its live validation registry. The check passes only if every published
+ID has the matching answer kind. Extra historical IDs are intentionally allowed.
+The anonymous RPC returns a Boolean, has no write access, and does not expose
+learner data or permit direct access to the private catalogue. Keep
+`openflow_internal` and `openflow_release` outside the exposed API schemas.
+
+The official Vercel project should set `OPENFLOW_REQUIRE_CATALOG_SYNC=1` in
+**Production only**. Account-enabled Vercel production builds also check
+automatically. Local and preview builds do not contact production; a maintainer
+can explicitly run the read-only check:
+
+```sh
+# Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
+# to the selected deployment; never use a service-role or secret key.
+OPENFLOW_REQUIRE_CATALOG_SYNC=1 npm run check:catalog-release
+```
+
+For a new content release:
+
+1. Check out the exact trusted commit approved for production.
+2. Generate and review its additive registry SQL as described above.
+3. Apply that SQL to the appropriate database as an administrator.
+4. Run the read-only release check and deploy (or retry the blocked deployment).
+
+If an automatic Vercel build runs before step 3, it deliberately fails instead
+of publishing exercises that cannot save progress. The previous successful
+production deployment remains available. After the sync, redeploy the same
+trusted commit. A missing migration, wrong answer kind, missing URL/key,
+network failure or unexpected response also blocks the build. Fix the cause
+rather than bypassing the guard. No production credentials or database
+mutation are required in CI or contributor PRs.
+
 ## Verify and roll back
+
+The required database-access check also runs the catalogue release checks
+against the actual disposable Supabase migrations. The release-gate migration
+only adds a read-only RPC; do not remove it while the production build guard
+is enabled.
 
 The database workflow creates a disposable PostgreSQL database and a
 test-only signed-JWT PostgREST API. It exercises the migration inside a
