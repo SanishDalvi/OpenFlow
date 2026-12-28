@@ -52,6 +52,8 @@ jobs:
           test "$applied" -eq "$expected"
       - name: Run row-level security tests
         run: docker exec -i supabase_db_openflow psql -U postgres -d postgres -X -v ON_ERROR_STOP=1 < supabase/tests/owner_access.sql
+      - name: Verify catalogue release guard and private registry access
+        run: docker exec -i supabase_db_openflow psql -U postgres -d postgres -X -v ON_ERROR_STOP=1 < supabase/tests/catalog_release_check.sql
       - name: Show database logs
         if: failure()
         run: docker logs --tail 200 supabase_db_openflow
@@ -92,6 +94,8 @@ jobs:
         run: node --test tests/guest-progress.test.mjs
       - id: js_assessment
         run: npm run test:js-assessment
+      - id: catalog_release
+        run: node --test tests/catalog-release-check.test.mjs
       - id: types
         run: npm run typecheck
       - id: build
@@ -113,6 +117,7 @@ jobs:
             echo '| Dependencies | ${{ steps.dependencies.outcome }} |'
             echo '| Guest progress | ${{ steps.guest.outcome }} |'
             echo '| JavaScript assessment runner | ${{ steps.js_assessment.outcome }} |'
+            echo '| Production catalogue guard | ${{ steps.catalog_release.outcome }} |'
             echo '| TypeScript | ${{ steps.types.outcome }} |'
             echo '| Production build | ${{ steps.build.outcome }} |'
             echo '| Chromium setup | ${{ steps.chromium.outcome }} |'
