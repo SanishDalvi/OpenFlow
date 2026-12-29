@@ -1,0 +1,17 @@
+{
+  "id": "concept-doubling",
+  "track": "DSA",
+  "topic": "Algorithm analysis",
+  "title": "Loop doubling",
+  "prompt": "Start with i = 1. While i < 50, double i. How often does the loop body run?",
+  "options": [
+    "5",
+    "7",
+    "25",
+    "6"
+  ],
+  "answer": 3,
+  "explanation": "The successive results are 2, 4, 8, 16, 32 and 64. The sixth update stops the loop.",
+  "level": "Medium",
+  "visibility": "assessment"
+}

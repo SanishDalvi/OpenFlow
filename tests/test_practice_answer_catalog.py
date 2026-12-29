@@ -18,6 +18,7 @@ class PracticeAnswerCatalogTest(unittest.TestCase):
         self.assertEqual(rows["sql-empty-workshops"], "drill")
         self.assertEqual(rows["sql-lab-scores"], "drill")
         self.assertEqual(rows["sql-join"], "quiz")
+        self.assertEqual(rows["concept-index"], "assessment")
 
     def test_seed_ids_are_retained_with_same_kind(self):
         current = dict(catalog_rows())
@@ -30,7 +31,7 @@ class PracticeAnswerCatalogTest(unittest.TestCase):
         rows = catalog_rows()
         sql = render_sync(rows)
         self.assertEqual(sql, render_sync(catalog_rows()))
-        self.assertEqual(re.findall(r"^  \('([a-z0-9-]+)', '(drill|quiz)'\)[,;]$", sql, re.M), rows)
+        self.assertEqual(re.findall(r"^  \('([a-z0-9-]+)', '(drill|quiz|assessment)'\)[,;]$", sql, re.M), rows)
         self.assertIn("on conflict (exercise_id) do nothing", sql)
         self.assertIn("incoming.answer_kind <> saved.answer_kind", sql)
 
@@ -38,7 +39,8 @@ class PracticeAnswerCatalogTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             content = Path(tmp) / "content"
             shutil.copytree(CONTENT, content)
-            sample = next((content / "dsa").glob("*/*.json"))
+            sample = next(path for path in (content / "dsa").glob("*/*.json")
+                          if json.loads(path.read_bytes()).get("visibility") == "practice")
             record = json.loads(sample.read_text())
             record["id"] = "new-test-drill"
             sample.with_name("new-test-drill.json").write_text(json.dumps(record))
@@ -49,7 +51,8 @@ class PracticeAnswerCatalogTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             content = Path(tmp) / "content"
             shutil.copytree(CONTENT, content)
-            sample = next((content / "dsa").glob("*/*.json"))
+            sample = next(path for path in (content / "dsa").glob("*/*.json")
+                          if json.loads(path.read_bytes()).get("visibility") == "practice")
             altered = json.loads(sample.read_text())
             altered["id"] = "bad'quote"
             sample.write_text(json.dumps(altered))
@@ -60,7 +63,8 @@ class PracticeAnswerCatalogTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             content = Path(tmp) / "content"
             shutil.copytree(CONTENT, content)
-            sample = next((content / "dsa").glob("*/*.json"))
+            sample = next(path for path in (content / "dsa").glob("*/*.json")
+                          if json.loads(path.read_bytes()).get("visibility") == "practice")
             destination = content / "dsa" / "duplicate-fixture"
             destination.mkdir()
             shutil.copy(sample, destination / sample.name)

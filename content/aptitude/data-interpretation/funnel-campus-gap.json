@@ -11,5 +11,7 @@
     "50 points"
   ],
   "answer": 2,
-  "explanation": "North shortlisted 48 ÷ 120 = 40%. South shortlisted 48 ÷ 80 = 60%. Subtract the rates: 60 − 40 = 20 percentage points."
+  "explanation": "North shortlisted 48 ÷ 120 = 40%. South shortlisted 48 ÷ 80 = 60%. Subtract the rates: 60 − 40 = 20 percentage points.",
+  "level": "Medium",
+  "visibility": "practice"
 }

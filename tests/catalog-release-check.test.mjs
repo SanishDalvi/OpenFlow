@@ -5,7 +5,8 @@ import { buildExpectedCatalog, requiresCatalogCheck, verifyCatalogRelease } from
 const quiz = { id: "quiz-one", options: ["a", "b", "c", "d"], answer: 0 };
 const drill = { id: "drill-one", code: "def solve(): pass" };
 const sql = { id: "sql-one", referenceSql: "select 1" };
-const expected = { "quiz-one": "quiz", "drill-one": "drill", "sql-one": "drill" };
+const assessment = { ...quiz, id: "assessment-one", visibility: "assessment" };
+const expected = { "quiz-one": "quiz", "drill-one": "drill", "sql-one": "drill", "assessment-one": "assessment" };
 const env = {
   VERCEL_ENV: "production",
   NEXT_PUBLIC_SUPABASE_URL: "https://example.supabase.co",
@@ -14,8 +15,9 @@ const env = {
 const mock = value => async () => Response.json(value);
 
 test("checks all generated banks and recognizes SQL drill and quiz kinds", () => {
-  assert.deepEqual(buildExpectedCatalog([[quiz], [drill], [sql]]), expected);
+  assert.deepEqual(buildExpectedCatalog([[quiz], [drill], [sql], [assessment]]), expected);
   assert.throws(() => buildExpectedCatalog([[quiz], [quiz]]), /duplicate/);
+  assert.throws(() => buildExpectedCatalog([[{ ...drill, visibility: "assessment" }]]), /visibility/);
   assert.throws(() => buildExpectedCatalog([[]]), /bank/);
   assert.throws(() => buildExpectedCatalog([[{ id: "bad-kind" }]]), /answer kind/);
   assert.throws(() => buildExpectedCatalog([[{ ...drill, options: quiz.options }]]), /answer kind/);

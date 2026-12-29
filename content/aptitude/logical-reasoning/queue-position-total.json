@@ -11,5 +11,7 @@
     "22 people"
   ],
   "answer": 0,
-  "explanation": "Eighth from the front means seven people are ahead of Leena. Thirteenth from the back means twelve are behind her. Include Leena once: 7 + 1 + 12 = 20 people. Adding the two given positions without subtracting one would count Leena twice."
+  "explanation": "Eighth from the front means seven people are ahead of Leena. Thirteenth from the back means twelve are behind her. Include Leena once: 7 + 1 + 12 = 20 people. Adding the two given positions without subtracting one would count Leena twice.",
+  "level": "Easy",
+  "visibility": "practice"
 }

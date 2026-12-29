@@ -1,0 +1,17 @@
+{
+  "id": "readiness-queue-position",
+  "track": "Aptitude",
+  "topic": "Ordering",
+  "title": "Queue position",
+  "prompt": "Four people stand in a line. L is second, M immediately follows L, and N is ahead of L. Who is last?",
+  "options": [
+    "N",
+    "L",
+    "M",
+    "The fourth person, O"
+  ],
+  "answer": 3,
+  "explanation": "N, L and M occupy the first three positions in that order.",
+  "level": "Easy",
+  "visibility": "assessment"
+}

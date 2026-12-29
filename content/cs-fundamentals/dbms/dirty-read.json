@@ -11,5 +11,7 @@
     "An error indicating unsupported operation"
   ],
   "answer": 0,
-  "explanation": "Step by step: T1 writes balance=200 to row R but does not commit. T2 then runs an ordinary non-locking InnoDB SELECT on row R before T1 commits. MySQL READ UNCOMMITTED permits dirty reads, so T2's SELECT may see the uncommitted value 200 (dirty read). If T1 then rolls back, the 200 never existed in any committed state, so T2 observed data that was never durably written."
+  "explanation": "Step by step: T1 writes balance=200 to row R but does not commit. T2 then runs an ordinary non-locking InnoDB SELECT on row R before T1 commits. MySQL READ UNCOMMITTED permits dirty reads, so T2's SELECT may see the uncommitted value 200 (dirty read). If T1 then rolls back, the 200 never existed in any committed state, so T2 observed data that was never durably written.",
+  "level": "Medium",
+  "visibility": "practice"
 }

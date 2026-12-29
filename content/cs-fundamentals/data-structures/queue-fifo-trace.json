@@ -11,5 +11,7 @@
     "40"
   ],
   "answer": 0,
-  "explanation": "A FIFO (First-In, First-Out) queue removes elements in the same order they were added. After enqueue(10) and enqueue(20), the queue is [10, 20]. The first dequeue() removes 10, leaving [20]. Enqueueing 30 and 40 produces [20, 30, 40]. The second dequeue() removes 20, leaving [30, 40], so 30 is at the front. A LIFO stack would instead pop 20 first and 40 second."
+  "explanation": "A FIFO (First-In, First-Out) queue removes elements in the same order they were added. After enqueue(10) and enqueue(20), the queue is [10, 20]. The first dequeue() removes 10, leaving [20]. Enqueueing 30 and 40 produces [20, 30, 40]. The second dequeue() removes 20, leaving [30, 40], so 30 is at the front. A LIFO stack would instead pop 20 first and 40 second.",
+  "level": "Easy",
+  "visibility": "practice"
 }

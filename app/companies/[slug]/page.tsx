@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { guides } from "../guides";
+import { getAssessmentQuestion } from "@/lib/assessment-catalog";
 import Practice from "../Practice";
 import styles from "../companies.module.css";
 
@@ -30,7 +31,7 @@ export default async function Company({ params }: Props) {
       <a href={guide.url}>{guide.source} ↗</a>
     </section>
     <p>OpenFlow chose the topics and timings below. The questions are original practice material. Check your invitation for the actual selection process.</p>
-    <Practice key={slug} guide={guide} />
+    <Practice key={slug} guide={guide} questions={guide.questionIds.map(getAssessmentQuestion)} />
     <h2>03 · Rehearse an interview answer</h2>
     <p className="prompt">{guide.interview}</p>
     <p>Speak for two minutes, then check your answer against these points.</p>

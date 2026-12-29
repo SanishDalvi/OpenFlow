@@ -1,0 +1,17 @@
+{
+  "id": "readiness-open-ticket-percentage",
+  "track": "Aptitude",
+  "topic": "Percentages",
+  "title": "Open ticket percentage",
+  "prompt": "A team closed 36 of 48 tickets. What percentage is still open?",
+  "options": [
+    "25%",
+    "33%",
+    "75%",
+    "12%"
+  ],
+  "answer": 0,
+  "explanation": "12 remain open. Divide 12 by 48 and multiply by 100.",
+  "level": "Easy",
+  "visibility": "assessment"
+}

@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Countdown, useTabAttempt } from "@/components/TimedAttempt";
 import { useAccount } from "@/lib/account";
 import { orderedOptions } from "@/lib/option-order";
-import { byId, levels, topicOf } from "./pool";
+import { byId, levels, topicOf, topicTestSetVersion } from "./pool";
 import { change, grade, groupsFor, restore, start, type Difficulty, type Session } from "./engine";
 import styles from "./test.module.css";
 
@@ -43,7 +43,7 @@ function Builder({ begin }: { begin: (s: Session) => void }) {
       <label>Minutes<input type="number" required min={1} max={120} value={minutes}
         onChange={e => setMinutes(e.target.value)} /></label>
     </div>
-    <p>Difficulty is an estimate. Mixed includes unrated quizzes. Changing difficulty resets topic choices.</p>
+    <p>Difficulty is an estimate. Mixed includes all question levels. Changing difficulty resets topic choices.</p>
     <fieldset>
       <legend>Choose topics</legend>
       <p>Leave all unchecked for a random mix. Each selected topic gets at least one question. Choose {minimum}–{maximum} questions.</p>
@@ -88,7 +88,7 @@ function Report({ session, reset }: { session: Session; reset: () => void }) {
       <p>Your answer · {choice === null ? "Skipped" : q.options[choice]}</p>
       <strong>Correct answer · {q.options[q.answer]}</strong>
       <p>{q.explanation}</p>
-      {!q.id.startsWith("concept:") && <Link prefetch={false} href={"/practice/" + q.id}>Practise this question</Link>}
+      {q.visibility === "practice" && <Link prefetch={false} href={"/practice/" + q.id}>Practise this question</Link>}
     </details>)}
     <p><Link href="/study">Return to study tools</Link></p>
     <p>Building another test clears this report.</p>
@@ -174,7 +174,7 @@ function Test({ storageKey }: { storageKey: string }) {
 
 export default function TopicTests() {
   const { user, loading } = useAccount();
-  const key = "openflow.topic-test.v1:" + (user?.id ?? "guest");
+  const key = "openflow.topic-test.v" + topicTestSetVersion + ":" + (user?.id ?? "guest");
   return <main className={"wrap narrow " + styles.root}>
     {loading ? "Loading account…" : <Test key={key} storageKey={key} />}
   </main>;

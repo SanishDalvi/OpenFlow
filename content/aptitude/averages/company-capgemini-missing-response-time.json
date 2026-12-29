@@ -1,0 +1,17 @@
+{
+  "id": "company-capgemini-missing-response-time",
+  "track": "Aptitude",
+  "topic": "Averages",
+  "title": "Missing response time",
+  "prompt": "Five requests average 140 ms. Four took 100, 120, 130 and 150 ms. How long did the fifth take?",
+  "options": [
+    "160 ms",
+    "200 ms",
+    "220 ms",
+    "180 ms"
+  ],
+  "answer": 1,
+  "explanation": "The total is 700 ms. The first four account for 500 ms, leaving 200 ms.",
+  "level": "Easy",
+  "visibility": "assessment"
+}

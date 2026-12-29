@@ -11,5 +11,7 @@
     "81"
   ],
   "answer": 1,
-  "explanation": "Python only: 46 - 14 = 32. SQL only: 35 - 14 = 21. These groups do not overlap, so 32 + 21 = 53 applicants know exactly one skill. Counting only the 32 Python-only applicants misses the SQL-only group. Including the 14 who know both gives 67 applicants with at least one skill. Adding 46 + 35 = 81 counts each of those 14 twice."
+  "explanation": "Python only: 46 - 14 = 32. SQL only: 35 - 14 = 21. These groups do not overlap, so 32 + 21 = 53 applicants know exactly one skill. Counting only the 32 Python-only applicants misses the SQL-only group. Including the 14 who know both gives 67 applicants with at least one skill. Adding 46 + 35 = 81 counts each of those 14 twice.",
+  "level": "Medium",
+  "visibility": "practice"
 }

@@ -1,0 +1,17 @@
+{
+  "id": "company-tcs-shortlisted-applicants",
+  "track": "Aptitude",
+  "topic": "Logical reasoning",
+  "title": "Shortlisted applicants",
+  "prompt": "Every shortlisted applicant took a test. Some interns are shortlisted. Which conclusion is certain?",
+  "options": [
+    "Some interns took a test",
+    "Every intern took a test",
+    "All applicants are interns",
+    "No intern took a test"
+  ],
+  "answer": 0,
+  "explanation": "The shortlisted interns belong to the group that took the test.",
+  "level": "Easy",
+  "visibility": "assessment"
+}

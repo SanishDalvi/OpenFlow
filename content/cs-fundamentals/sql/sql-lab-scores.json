@@ -10,5 +10,6 @@
   "expectedColumns": ["lab", "average_score"],
   "expectedRows": [["D", 90.5], ["A", 85], ["C", 85]],
   "referenceSql": "SELECT lab, AVG(score) AS average_score\nFROM submissions\nGROUP BY lab\nHAVING COUNT(score) >= 2\nORDER BY average_score DESC, lab ASC;",
-  "explanation": "COUNT(score) and AVG(score) both ignore NULL. COUNT(*) would include lab B even though only one submission has a grade. A and C tie, so the lab name decides their order."
+  "explanation": "COUNT(score) and AVG(score) both ignore NULL. COUNT(*) would include lab B even though only one submission has a grade. A and C tie, so the lab name decides their order.",
+  "visibility": "practice"
 }

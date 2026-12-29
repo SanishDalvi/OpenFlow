@@ -11,5 +11,7 @@
     "412 Precondition Failed, and the browser discards the cached copy"
   ],
   "answer": 0,
-  "explanation": "If-None-Match carries the ETag from the cached entry, so the server can tell the browser already holds this version. When nothing changed it answers 304 Not Modified with no message body, which saves re-sending the page, and the browser renders the cached representation. A 200 with the full body only happens once the resource changes. Sending 304 with a body contradicts the status, and 412 applies to a failed precondition such as If-Match, not to revalidation."
+  "explanation": "If-None-Match carries the ETag from the cached entry, so the server can tell the browser already holds this version. When nothing changed it answers 304 Not Modified with no message body, which saves re-sending the page, and the browser renders the cached representation. A 200 with the full body only happens once the resource changes. Sending 304 with a body contradicts the status, and 412 applies to a failed precondition such as If-Match, not to revalidation.",
+  "level": "Medium",
+  "visibility": "practice"
 }

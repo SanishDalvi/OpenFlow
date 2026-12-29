@@ -11,5 +11,7 @@
     "It depends on the variable name"
   ],
   "answer": 1,
-  "explanation": "Dynamic dispatch selects the override using the runtime class of the object."
+  "explanation": "Dynamic dispatch selects the override using the runtime class of the object.",
+  "level": "Easy",
+  "visibility": "practice"
 }

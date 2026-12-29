@@ -1,0 +1,17 @@
+{
+  "id": "company-accenture-distinct-request-ids",
+  "track": "DSA",
+  "topic": "Arrays and search",
+  "title": "Distinct request IDs",
+  "prompt": "A service groups retries by request ID. IDs arrive as [7, 2, 7, 5, 2]. How many distinct requests were received?",
+  "options": [
+    "2",
+    "4",
+    "5",
+    "3"
+  ],
+  "answer": 3,
+  "explanation": "The unique IDs are 7, 2 and 5. A set retains each once.",
+  "level": "Easy",
+  "visibility": "assessment"
+}

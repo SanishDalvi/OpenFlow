@@ -11,5 +11,7 @@
     "45 km"
   ],
   "answer": 1,
-  "explanation": "The speed is in kilometres per hour, so first convert the time: 28 minutes ÷ 60 minutes per hour = 7/15 hour. Distance equals speed × time. Multiply 45 km/h by 7/15 hour to get 21 km. The hours cancel, leaving kilometres."
+  "explanation": "The speed is in kilometres per hour, so first convert the time: 28 minutes ÷ 60 minutes per hour = 7/15 hour. Distance equals speed × time. Multiply 45 km/h by 7/15 hour to get 21 km. The hours cancel, leaving kilometres.",
+  "level": "Easy",
+  "visibility": "practice"
 }

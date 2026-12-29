@@ -1,0 +1,17 @@
+{
+  "id": "readiness-binary-search-halving-count",
+  "track": "DSA",
+  "topic": "Search and arrays",
+  "title": "Binary search halving count",
+  "prompt": "A search halves its candidate range from 64 to 32 to 16 and continues until one remains. How many halvings?",
+  "options": [
+    "5",
+    "7",
+    "6",
+    "32"
+  ],
+  "answer": 2,
+  "explanation": "64 → 32 → 16 → 8 → 4 → 2 → 1 takes six steps.",
+  "level": "Easy",
+  "visibility": "assessment"
+}

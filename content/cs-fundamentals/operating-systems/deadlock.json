@@ -11,5 +11,7 @@
     "Circular wait"
   ],
   "answer": 3,
-  "explanation": "A cycle would require the lock order to increase around the cycle and return to its starting point. A strict order rules this out."
+  "explanation": "A cycle would require the lock order to increase around the cycle and return to its starting point. A strict order rules this out.",
+  "level": "Medium",
+  "visibility": "practice"
 }

@@ -11,5 +11,7 @@
     "54"
   ],
   "answer": 1,
-  "explanation": "Using the Euclidean algorithm, repeatedly divide the larger integer by the smaller and replace the pair with (divisor, remainder) until the remainder is 0: Step 1: 252 = 1 × 198 + 54. Step 2: 198 = 3 × 54 + 36. Step 3: 54 = 1 × 36 + 18. Step 4: 36 = 2 × 18 + 0. The last nonzero remainder is 18, so GCD(252, 198) = 18. Prime factorization confirms this: 252 = 2^2 × 3^2 × 7 and 198 = 2 × 3^2 × 11, and multiplying the lowest powers of common primes gives 2 × 3^2 = 18. Note that 9 is a common divisor but not the greatest, 36 does not divide 198, and 54 is only the first remainder."
+  "explanation": "Using the Euclidean algorithm, repeatedly divide the larger integer by the smaller and replace the pair with (divisor, remainder) until the remainder is 0: Step 1: 252 = 1 × 198 + 54. Step 2: 198 = 3 × 54 + 36. Step 3: 54 = 1 × 36 + 18. Step 4: 36 = 2 × 18 + 0. The last nonzero remainder is 18, so GCD(252, 198) = 18. Prime factorization confirms this: 252 = 2^2 × 3^2 × 7 and 198 = 2 × 3^2 × 11, and multiplying the lowest powers of common primes gives 2 × 3^2 = 18. Note that 9 is a common divisor but not the greatest, 36 does not divide 198, and 54 is only the first remainder.",
+  "level": "Easy",
+  "visibility": "practice"
 }

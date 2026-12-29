@@ -1,0 +1,17 @@
+{
+  "id": "concept-subarray",
+  "track": "DSA",
+  "topic": "Arrays and search",
+  "title": "Zero-sum subarrays",
+  "prompt": "How many nonempty contiguous subarrays of [1, −1, 1, −1] sum to zero?",
+  "options": [
+    "2",
+    "3",
+    "5",
+    "4"
+  ],
+  "answer": 3,
+  "explanation": "The three adjacent pairs and the whole array sum to zero. Equivalently the prefix values 0, 1, 0, 1, 0 give three pairs of zeros and one pair of ones.",
+  "level": "Hard",
+  "visibility": "assessment"
+}

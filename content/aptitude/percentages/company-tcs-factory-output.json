@@ -1,0 +1,17 @@
+{
+  "id": "company-tcs-factory-output",
+  "track": "Aptitude",
+  "topic": "Percentages",
+  "title": "Factory output",
+  "prompt": "A factory packs 480 boxes per shift. Output rises by 25% and then falls by 20%. How many boxes does it now pack?",
+  "options": [
+    "456",
+    "480",
+    "504",
+    "600"
+  ],
+  "answer": 1,
+  "explanation": "480 × 1.25 = 600. The reduction is 20% of 600, so 480 remain.",
+  "level": "Medium",
+  "visibility": "assessment"
+}

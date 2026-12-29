@@ -11,5 +11,7 @@
     "Abstraction, because the class cannot be instantiated directly"
   ],
   "answer": 0,
-  "explanation": "Encapsulation bundles data (the balance field) with the methods that operate on it while restricting direct external access to the internal state. By making balance private and exposing validated methods, the class protects invariants such as preventing negative balances. Inheritance involves deriving a subclass from a base class, polymorphism allows a single interface to dispatch to different implementations at runtime, and an abstract class (not shown here) is what prevents direct instantiation."
+  "explanation": "Encapsulation bundles data (the balance field) with the methods that operate on it while restricting direct external access to the internal state. By making balance private and exposing validated methods, the class protects invariants such as preventing negative balances. Inheritance involves deriving a subclass from a base class, polymorphism allows a single interface to dispatch to different implementations at runtime, and an abstract class (not shown here) is what prevents direct instantiation.",
+  "level": "Easy",
+  "visibility": "practice"
 }

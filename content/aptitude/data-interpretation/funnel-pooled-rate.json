@@ -11,5 +11,7 @@
     "28%"
   ],
   "answer": 0,
-  "explanation": "Pool the counts first: (12 + 16) ÷ (120 + 80) × 100 = 14%. Averaging the two campus rates gives 15% and weights the smaller campus too heavily."
+  "explanation": "Pool the counts first: (12 + 16) ÷ (120 + 80) × 100 = 14%. Averaging the two campus rates gives 15% and weights the smaller campus too heavily.",
+  "level": "Hard",
+  "visibility": "practice"
 }

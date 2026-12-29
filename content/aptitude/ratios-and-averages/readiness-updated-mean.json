@@ -1,0 +1,17 @@
+{
+  "id": "readiness-updated-mean",
+  "track": "Aptitude",
+  "topic": "Ratios and averages",
+  "title": "Updated mean",
+  "prompt": "Four scores average 16. A fifth score of 26 is added. What is the new average?",
+  "options": [
+    "18",
+    "20",
+    "21",
+    "19"
+  ],
+  "answer": 0,
+  "explanation": "The combined total is 4 × 16 + 26 = 90. Divide by five.",
+  "level": "Easy",
+  "visibility": "assessment"
+}

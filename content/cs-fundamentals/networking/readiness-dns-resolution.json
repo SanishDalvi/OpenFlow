@@ -1,0 +1,17 @@
+{
+  "id": "readiness-dns-resolution",
+  "track": "CS fundamentals",
+  "topic": "Networking",
+  "title": "DNS resolution",
+  "prompt": "Which service resolves a host name to an IP address?",
+  "options": [
+    "DNS",
+    "DHCP",
+    "SSH",
+    "SMTP"
+  ],
+  "answer": 0,
+  "explanation": "DNS address records map host names to IP addresses.",
+  "level": "Easy",
+  "visibility": "assessment"
+}

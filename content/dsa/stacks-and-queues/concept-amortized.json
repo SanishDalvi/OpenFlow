@@ -1,0 +1,17 @@
+{
+  "id": "concept-amortized",
+  "track": "DSA",
+  "topic": "Stacks and queues",
+  "title": "Amortized dequeue",
+  "prompt": "A queue pushes into stack A. Only when stack B is empty does it transfer all of A to B before removing an item. What are the worst single dequeue and amortized dequeue costs for n items, starting with an empty queue and counting all operations?",
+  "options": [
+    "O(1) and O(1)",
+    "O(n) and O(1)",
+    "O(n) and O(n)",
+    "O(log n) and O(1)"
+  ],
+  "answer": 1,
+  "explanation": "One transfer can move n items. Each item crosses stacks only once, so total work is linear over the sequence.",
+  "level": "Hard",
+  "visibility": "assessment"
+}

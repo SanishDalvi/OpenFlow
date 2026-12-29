@@ -1,0 +1,17 @@
+{
+  "id": "concept-lower",
+  "track": "DSA",
+  "topic": "Arrays and search",
+  "title": "Lower bound",
+  "prompt": "Find the first index with value at least 6 in [1, 4, 4, 7, 9] using zero-based indexing.",
+  "options": [
+    "1",
+    "2",
+    "3",
+    "4"
+  ],
+  "answer": 2,
+  "explanation": "Index 2 is below the target. Index 3 holds 7, the first qualifying value.",
+  "level": "Medium",
+  "visibility": "assessment"
+}

@@ -1,0 +1,17 @@
+{
+  "id": "company-accenture-forbidden-response",
+  "track": "CS fundamentals",
+  "topic": "Networks",
+  "title": "Forbidden response",
+  "prompt": "An authenticated user lacks the role required to view a report. Which HTTP status most directly expresses this refusal?",
+  "options": [
+    "200",
+    "401",
+    "403",
+    "500"
+  ],
+  "answer": 2,
+  "explanation": "403 Forbidden signals refusal despite the supplied credentials. A missing or invalid credential generally calls for 401.",
+  "level": "Easy",
+  "visibility": "assessment"
+}

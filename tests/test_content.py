@@ -63,13 +63,15 @@ class CatalogTest(unittest.TestCase):
                 with self.subTest(path=path):
                     record = json.loads(path.read_bytes(), object_pairs_hook=unique_keys)
                     self.assertEqual(path.stem, record["id"])
+                    if record.get("visibility", "practice") == "assessment":
+                        continue
                     self.assertNotIn(path.stem, records)
                     records[path.stem] = record
             ids = original[name] + sorted(set(records) - set(original[name]))
             self.assertEqual(load_bank(name), [records[key] for key in ids])
 
     def test_deterministic_output(self):
-        files = [ROOT / "generated" / f"{name}.json" for name in BANKS]
+        files = [ROOT / "generated" / f"{name}.json" for name in [*BANKS, "assessment"]]
         before = [path.read_bytes() for path in files]
         generate()
         self.assertEqual(before, [path.read_bytes() for path in files])
@@ -81,7 +83,8 @@ class CatalogTest(unittest.TestCase):
             (root / "scripts").mkdir()
             for script in ("build-catalog.mjs", "original-order.json"):
                 shutil.copy(ROOT / "scripts" / script, root / "scripts")
-            sample = next((root / "content/dsa").glob("*/*.json"))
+            sample = next(path for path in (root / "content/dsa").glob("*/*.json")
+                          if json.loads(path.read_bytes()).get("visibility") == "practice")
             record = json.loads(sample.read_bytes())
             added = ["zz-test-beta", "zz-test-alpha"]
             for key in added:
@@ -100,6 +103,8 @@ class CatalogTest(unittest.TestCase):
                 with self.subTest(id=q["id"]):
                     validate_id(q["id"], ids)
                     self.assertEqual(q["track"], track)
+                    self.assertEqual(q["visibility"], "practice")
+                    self.assertIn(q["level"], ["Easy", "Medium", "Hard"])
                     for field in ["title", "topic", "prompt", "explanation"]:
                         self.assertTrue(q[field].strip())
                     if name == "dsa":
@@ -129,6 +134,30 @@ class CatalogTest(unittest.TestCase):
                         self.assertTrue(all(option.strip() for option in q["options"]))
                         self.assertIs(type(q["answer"]), int)
                         self.assertIn(q["answer"], range(4))
+
+    def test_assessment_contract_and_source_parity(self):
+        practice = {q["id"] for name in BANKS for q in load_bank(name)}
+        expected = {}
+        seen = set(practice)
+        for path in CONTENT.glob("*/*/*.json"):
+            record = json.loads(path.read_bytes(), object_pairs_hook=unique_keys)
+            if record.get("visibility") != "assessment":
+                continue
+            validate_id(record["id"], seen)
+            self.assertEqual(path.stem, record["id"])
+            self.assertIn(record["track"], ["DSA", "Aptitude", "CS fundamentals"])
+            self.assertIn(record["level"], ["Easy", "Medium", "Hard"])
+            for field in ["title", "topic", "prompt", "explanation"]:
+                self.assertTrue(record[field].strip())
+            self.assertNotIn("code", record)
+            self.assertNotIn("referenceSql", record)
+            self.assertEqual(len({option.strip() for option in record["options"]}), 4)
+            self.assertTrue(all(option.strip() for option in record["options"]))
+            self.assertIs(type(record["answer"]), int)
+            self.assertIn(record["answer"], range(4))
+            expected[record["id"]] = record
+        self.assertTrue(expected)
+        self.assertEqual(load_bank("assessment"), [expected[key] for key in sorted(expected)])
 
     def test_sql_reference_results(self):
         exercises = {q["id"]: q for q in load_bank("cs") if "referenceSql" in q}
@@ -199,10 +228,17 @@ for args, expected in json.load(sys.stdin):
                     raw = subprocess.check_output(["git", "show", f"{base}:{old}"], cwd=ROOT)
                     self.assertEqual(current, json.loads(raw, object_pairs_hook=unique_keys))
                 else:
-                    previous = [Path(path).stem for path in paths
-                                if path.startswith(f"content/{folder}/") and path.endswith(".json")]
+                    previous = []
+                    old_assessment = []
+                    for path in paths:
+                        if not path.startswith(f"content/{folder}/") or not path.endswith(".json"):
+                            continue
+                        raw = subprocess.check_output(["git", "show", f"{base}:{path}"], cwd=ROOT)
+                        record = json.loads(raw, object_pairs_hook=unique_keys)
+                        (old_assessment if record.get("visibility") == "assessment" else previous).append(record["id"])
                     self.assertTrue(previous, f"Missing base catalog for {folder}")
                     check_retained(previous, [q["id"] for q in current])
+                    check_retained(old_assessment, [q["id"] for q in load_bank("assessment")])
 
     def test_readme_points_to_live_counts(self):
         text = (ROOT / "README.md").read_text(encoding="utf-8")

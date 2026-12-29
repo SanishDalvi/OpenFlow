@@ -1,0 +1,17 @@
+{
+  "id": "company-tcs-scanner-work-rates",
+  "track": "Aptitude",
+  "topic": "Time & work",
+  "title": "Scanner work rates",
+  "prompt": "A job takes one scanner 12 minutes and another 24 minutes. How long together at constant rates?",
+  "options": [
+    "6 minutes",
+    "9 minutes",
+    "18 minutes",
+    "8 minutes"
+  ],
+  "answer": 3,
+  "explanation": "Each minute they complete 1/12 + 1/24 = 1/8 of the job.",
+  "level": "Medium",
+  "visibility": "assessment"
+}

@@ -1,0 +1,17 @@
+{
+  "id": "readiness-deductive-conclusion",
+  "track": "Aptitude",
+  "topic": "Deduction",
+  "title": "Deductive conclusion",
+  "prompt": "Every tester is trained. Some interns are testers. What must follow?",
+  "options": [
+    "Every intern is trained",
+    "No intern is trained",
+    "All testers are interns",
+    "Some interns are trained"
+  ],
+  "answer": 3,
+  "explanation": "The interns who are testers necessarily belong to the trained group.",
+  "level": "Easy",
+  "visibility": "assessment"
+}

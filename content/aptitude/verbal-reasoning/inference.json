@@ -11,5 +11,7 @@
     "Every email recipient was shortlisted"
   ],
   "answer": 2,
-  "explanation": "The notice specifies what happens to shortlisted candidates. It does not specify that only shortlisted candidates receive emails."
+  "explanation": "The notice specifies what happens to shortlisted candidates. It does not specify that only shortlisted candidates receive emails.",
+  "level": "Easy",
+  "visibility": "practice"
 }

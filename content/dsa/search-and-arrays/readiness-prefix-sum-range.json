@@ -1,0 +1,17 @@
+{
+  "id": "readiness-prefix-sum-range",
+  "track": "DSA",
+  "topic": "Search and arrays",
+  "title": "Prefix sum range",
+  "prompt": "An array has prefix sums P = [0, 4, 10, 13, 21], where P[k] sums the first k entries. What is the sum of indices 1 through 3 inclusive, using zero-based indexing?",
+  "options": [
+    "17",
+    "13",
+    "21",
+    "9"
+  ],
+  "answer": 0,
+  "explanation": "Subtract the entry before the range using P[4] − P[1] = 21 − 4.",
+  "level": "Medium",
+  "visibility": "assessment"
+}

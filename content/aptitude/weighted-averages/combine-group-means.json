@@ -11,5 +11,7 @@
     "80"
   ],
   "answer": 0,
-  "explanation": "The batches contributed 12 × 70 = 840 and 8 × 85 = 680 marks. Divide their total, 1,520, by 20 to get 76. Averaging 70 and 85 directly would give the smaller batch too much weight."
+  "explanation": "The batches contributed 12 × 70 = 840 and 8 × 85 = 680 marks. Divide their total, 1,520, by 20 to get 76. Averaging 70 and 85 directly would give the smaller batch too much weight.",
+  "level": "Medium",
+  "visibility": "practice"
 }

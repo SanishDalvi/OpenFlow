@@ -11,6 +11,7 @@ const tracks = {
   "cs-fundamentals": ["cs", "CS fundamentals"],
 };
 const banks = { dsa: [], aptitude: [], cs: [] };
+const assessments = [];
 const seen = new Set();
 for (const file of readdirSync(source, { recursive: true, withFileTypes: true })) {
   if (file.isDirectory()) continue;
@@ -29,7 +30,22 @@ for (const file of readdirSync(source, { recursive: true, withFileTypes: true })
   }
   if (seen.has(id)) throw Error("Duplicate exercise ID: " + id);
   seen.add(id);
-  banks[tracks[folder][0]].push(exercise);
+  const visibility = exercise.visibility;
+  if (!["practice", "assessment"].includes(visibility)) throw Error("Invalid visibility: " + id);
+  if (!["Easy", "Medium", "Hard"].includes(exercise.level)) throw Error("Invalid level: " + id);
+  if (visibility === "assessment") {
+    if ("code" in exercise || "referenceSql" in exercise ||
+        !Array.isArray(exercise.options) || exercise.options.length !== 4 ||
+        exercise.options.some(option => typeof option !== "string" || !option.trim()) ||
+        new Set(exercise.options.map(option => option.trim())).size !== 4 ||
+        !Number.isInteger(exercise.answer) || exercise.answer < 0 || exercise.answer > 3 ||
+        ["title", "prompt", "explanation"].some(key => typeof exercise[key] !== "string" || !exercise[key].trim())) {
+      throw Error("Invalid assessment question: " + id);
+    }
+    assessments.push(exercise);
+  } else {
+    banks[tracks[folder][0]].push(exercise);
+  }
 }
 
 // Preserve the pre-migration sequence. New files need no shared ordering edits.
@@ -39,8 +55,13 @@ for (const [name, bank] of Object.entries(banks)) {
     || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
   if (bank.length < 3) throw Error("Insufficient exercises in " + name);
 }
+assessments.sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+for (const [name, ids] of Object.entries(original)) {
+  const current = new Set(banks[name].map(q => q.id));
+  if (ids.some(id => !current.has(id))) throw Error("Missing original practice ID in " + name);
+}
 mkdirSync(output, { recursive: true });
-for (const [name, bank] of Object.entries(banks)) {
+for (const [name, bank] of Object.entries({ ...banks, assessment: assessments })) {
   writeFileSync(join(output, name + ".json"), JSON.stringify(bank, null, 2) + "\n");
   console.log(name, bank.length);
 }

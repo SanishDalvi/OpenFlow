@@ -11,5 +11,7 @@
     "125"
   ],
   "answer": 2,
-  "explanation": "The first slot has five choices, the second four, and the third three. Multiply 5 × 4 × 3 = 60."
+  "explanation": "The first slot has five choices, the second four, and the third three. Multiply 5 × 4 × 3 = 60.",
+  "level": "Medium",
+  "visibility": "practice"
 }

@@ -11,5 +11,7 @@
     "₹1,280"
   ],
   "answer": 1,
-  "explanation": "₹960 represents 80% of the listed price. Divide 960 by 0.8 to get ₹1,200."
+  "explanation": "₹960 represents 80% of the listed price. Divide 960 by 0.8 to get ₹1,200.",
+  "level": "Medium",
+  "visibility": "practice"
 }

@@ -23,7 +23,11 @@ export function buildExpectedCatalog(banks) {
       if (drill ? ("options" in q || "answer" in q) : !Array.isArray(q.options) || q.options.length !== 4) {
         throw new Error("Invalid answer kind for " + q.id);
       }
-      rows.set(q.id, drill ? "drill" : "quiz");
+      const visibility = q.visibility ?? "practice";
+      if (!["practice", "assessment"].includes(visibility) || (visibility === "assessment" && drill)) {
+        throw new Error("Invalid visibility for " + q.id);
+      }
+      rows.set(q.id, visibility === "assessment" ? "assessment" : drill ? "drill" : "quiz");
     }
   }
   if (!rows.size) throw new Error("Empty generated catalogue");
@@ -83,7 +87,7 @@ async function main() {
     console.log("Production catalogue check not required for this build.");
     return;
   }
-  const banks = ["dsa", "aptitude", "cs"].map(name =>
+  const banks = ["dsa", "aptitude", "cs", "assessment"].map(name =>
     JSON.parse(readFileSync(new URL("../generated/" + name + ".json", import.meta.url), "utf8")));
   const expected = buildExpectedCatalog(banks);
   await verifyCatalogRelease(expected, process.env);

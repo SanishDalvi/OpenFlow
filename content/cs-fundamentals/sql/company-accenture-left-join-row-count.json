@@ -1,0 +1,17 @@
+{
+  "id": "company-accenture-left-join-row-count",
+  "track": "CS fundamentals",
+  "topic": "SQL",
+  "title": "Left join row count",
+  "prompt": "A customers table has two rows. The first customer has two matching orders, the second has none. How many rows does a LEFT JOIN from customers to orders return before aggregation?",
+  "options": [
+    "3",
+    "2",
+    "1",
+    "4"
+  ],
+  "answer": 0,
+  "explanation": "Two rows match the first customer, and one row preserves the second customer with NULL order fields.",
+  "level": "Medium",
+  "visibility": "assessment"
+}

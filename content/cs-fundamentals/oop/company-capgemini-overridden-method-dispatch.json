@@ -1,0 +1,17 @@
+{
+  "id": "company-capgemini-overridden-method-dispatch",
+  "track": "CS fundamentals",
+  "topic": "OOP",
+  "title": "Overridden method dispatch",
+  "prompt": "A Java variable of type Shape holds a Circle. Both define the same overridden public instance method area(). Which implementation runs?",
+  "options": [
+    "Circle",
+    "Shape",
+    "Both automatically",
+    "Neither"
+  ],
+  "answer": 0,
+  "explanation": "Runtime dispatch selects the override belonging to the actual Circle object.",
+  "level": "Easy",
+  "visibility": "assessment"
+}

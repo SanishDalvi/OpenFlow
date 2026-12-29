@@ -1,0 +1,17 @@
+{
+  "id": "concept-bfs",
+  "track": "DSA",
+  "topic": "Trees and graphs",
+  "title": "Shortest-path layers",
+  "prompt": "An undirected graph has edges AB, AC, BD, CD and DE. How many vertices are exactly two edges from A by shortest path?",
+  "options": [
+    "1",
+    "2",
+    "3",
+    "4"
+  ],
+  "answer": 0,
+  "explanation": "B and C are one edge away, D is two away via either route, and E is three away. Count D once.",
+  "level": "Medium",
+  "visibility": "assessment"
+}

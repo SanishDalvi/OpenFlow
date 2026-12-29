@@ -1,0 +1,17 @@
+{
+  "id": "readiness-reliable-transport",
+  "track": "CS fundamentals",
+  "topic": "Networking",
+  "title": "Reliable transport",
+  "prompt": "Which transport protocol provides a reliable, ordered byte stream?",
+  "options": [
+    "UDP",
+    "IP",
+    "ICMP",
+    "TCP"
+  ],
+  "answer": 3,
+  "explanation": "TCP sequences bytes and retransmits lost data.",
+  "level": "Easy",
+  "visibility": "assessment"
+}

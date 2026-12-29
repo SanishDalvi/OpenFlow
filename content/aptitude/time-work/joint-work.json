@@ -11,5 +11,7 @@
     "15 hours"
   ],
   "answer": 1,
-  "explanation": "Their rates sum to 1/12 + 1/18 = 5/36 job per hour. One job takes 36/5 hours, or 7 hours 12 minutes."
+  "explanation": "Their rates sum to 1/12 + 1/18 = 5/36 job per hour. One job takes 36/5 hours, or 7 hours 12 minutes.",
+  "level": "Medium",
+  "visibility": "practice"
 }

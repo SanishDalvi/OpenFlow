@@ -10,5 +10,6 @@
   "expectedColumns": ["id", "title"],
   "expectedRows": [[2, "Clay"], [3, "Glass"]],
   "referenceSql": "SELECT w.id, w.title\nFROM workshops AS w\nWHERE NOT EXISTS (\n  SELECT 1 FROM bookings AS b\n  WHERE b.workshop_id = w.id\n    AND b.status = 'confirmed'\n)\nORDER BY w.id;",
-  "explanation": "Clay has only a cancellation and Glass has no bookings. Print has a confirmation as well as a cancellation, so it stays out. NOT EXISTS checks each workshop independently. A NOT IN subquery that includes the NULL workshop ID would lose both expected rows."
+  "explanation": "Clay has only a cancellation and Glass has no bookings. Print has a confirmation as well as a cancellation, so it stays out. NOT EXISTS checks each workshop independently. A NOT IN subquery that includes the NULL workshop ID would lose both expected rows.",
+  "visibility": "practice"
 }

@@ -11,5 +11,7 @@
     "75%"
   ],
   "answer": 1,
-  "explanation": "Divide offers by interviews: 12 ÷ 48 × 100 = 25%. Using all 120 applicants would give the application-to-offer rate."
+  "explanation": "Divide offers by interviews: 12 ÷ 48 × 100 = 25%. Using all 120 applicants would give the application-to-offer rate.",
+  "level": "Easy",
+  "visibility": "practice"
 }

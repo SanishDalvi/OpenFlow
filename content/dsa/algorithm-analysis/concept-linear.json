@@ -1,0 +1,17 @@
+{
+  "id": "concept-linear",
+  "track": "DSA",
+  "topic": "Algorithm analysis",
+  "title": "Linear time bound",
+  "prompt": "A loop visits every element of an n-element array once and performs one addition per visit. What is its tight time bound?",
+  "options": [
+    "Θ(log n)",
+    "Θ(n)",
+    "Θ(n²)",
+    "Θ(1)"
+  ],
+  "answer": 1,
+  "explanation": "There are n constant-cost additions.",
+  "level": "Easy",
+  "visibility": "assessment"
+}

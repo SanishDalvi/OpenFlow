@@ -1,0 +1,17 @@
+{
+  "id": "company-infosys-first-qualifying-index",
+  "track": "DSA",
+  "topic": "Arrays and search",
+  "title": "First qualifying index",
+  "prompt": "A sorted array is [1, 3, 3, 3, 8]. Which zero-based index is the first position with value at least 3?",
+  "options": [
+    "1",
+    "2",
+    "3",
+    "4"
+  ],
+  "answer": 0,
+  "explanation": "Index 0 contains 1. Index 1 is the first match and is the lower bound.",
+  "level": "Easy",
+  "visibility": "assessment"
+}

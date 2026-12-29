@@ -1,0 +1,17 @@
+{
+  "id": "readiness-combined-mean",
+  "track": "Aptitude",
+  "topic": "Ratios and averages",
+  "title": "Combined mean",
+  "prompt": "Ten students average 60 marks and twenty others average 75. What is the combined mean?",
+  "options": [
+    "65",
+    "67.5",
+    "70",
+    "72.5"
+  ],
+  "answer": 2,
+  "explanation": "Weight each mean by group size. (600 + 1,500) ÷ 30 = 70.",
+  "level": "Medium",
+  "visibility": "assessment"
+}

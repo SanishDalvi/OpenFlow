@@ -11,5 +11,7 @@
     "12 days"
   ],
   "answer": 1,
-  "explanation": "Daily work fraction = 1/6 task per day. Time to complete 1 task = 1 / (1/6) = 6 days. (The reciprocal of the daily fraction gives the total days.)"
+  "explanation": "Daily work fraction = 1/6 task per day. Time to complete 1 task = 1 / (1/6) = 6 days. (The reciprocal of the daily fraction gives the total days.)",
+  "level": "Easy",
+  "visibility": "practice"
 }

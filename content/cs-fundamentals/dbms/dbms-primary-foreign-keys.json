@@ -11,5 +11,7 @@
     "(1, 102, 'CS102') after (1, 101, 'CS101') is already in Enrollments"
   ],
   "answer": 0,
-  "explanation": "Assuming standard SQL primary-key and foreign-key constraints are enforced, a PRIMARY KEY must be unique and non-null, and a FOREIGN KEY with NOT NULL must match an existing primary key in the referenced table (referential integrity). Row (1, 101, 'CS101') has a unique non-null enrollment_id (1) and a valid student_id (101) present in Students. Row (2, 999, 'CS101') violates referential integrity because 999 does not exist in Students; (3, NULL, 'CS101') violates the NOT NULL constraint on student_id; and inserting a second row with enrollment_id 1 violates primary-key uniqueness."
+  "explanation": "Assuming standard SQL primary-key and foreign-key constraints are enforced, a PRIMARY KEY must be unique and non-null, and a FOREIGN KEY with NOT NULL must match an existing primary key in the referenced table (referential integrity). Row (1, 101, 'CS101') has a unique non-null enrollment_id (1) and a valid student_id (101) present in Students. Row (2, 999, 'CS101') violates referential integrity because 999 does not exist in Students; (3, NULL, 'CS101') violates the NOT NULL constraint on student_id; and inserting a second row with enrollment_id 1 violates primary-key uniqueness.",
+  "level": "Easy",
+  "visibility": "practice"
 }

@@ -11,5 +11,7 @@
     "78"
   ],
   "answer": 1,
-  "explanation": "The four scores sum to 288. The three known scores sum to 214, leaving 74."
+  "explanation": "The four scores sum to 288. The three known scores sum to 214, leaving 74.",
+  "level": "Easy",
+  "visibility": "practice"
 }

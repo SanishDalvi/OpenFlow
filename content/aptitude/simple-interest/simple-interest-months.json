@@ -11,5 +11,7 @@
     "₹4,320"
   ],
   "answer": 2,
-  "explanation": "Convert 9 months to years: 9 / 12 = 0.75 years. Using SI = (P × R × T) / 100 = (8,000 × 6 × 0.75) / 100 = 36,000 / 100 = ₹360 (principal remains ₹8,000; ₹360 is the interest earned)."
+  "explanation": "Convert 9 months to years: 9 / 12 = 0.75 years. Using SI = (P × R × T) / 100 = (8,000 × 6 × 0.75) / 100 = 36,000 / 100 = ₹360 (principal remains ₹8,000; ₹360 is the interest earned).",
+  "level": "Medium",
+  "visibility": "practice"
 }
