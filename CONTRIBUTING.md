@@ -15,7 +15,7 @@ npm ci
 npm run dev
 ```
 
-Use Node.js 22 and Python 3. Visit `http://localhost:3000/dashboard`.
+Use Node.js 26 and Python 3. Visit `http://localhost:3000/dashboard`.
 
 ## Start another contribution
 
@@ -105,7 +105,7 @@ substituting a different commit.
 
 ```sh
 python -m unittest discover -s tests
-node --test tests/guest-progress.test.mjs
+node --test tests/*.test.mjs
 npm run typecheck
 npm run build
 npx playwright install chromium
@@ -113,7 +113,7 @@ npm run test:filters
 npx playwright test -c tests/account/playwright.config.ts
 ```
 
-Use `npm run typecheck` to run the TypeScript 7 CLI (`typescript7`). The separate `typescript` 5.x dependency remains installed for framework compatibility. Run both typecheck and the Next.js 16 production build; do not remove either compiler dependency without verifying compatibility.
+Use `npm run typecheck` to run the TypeScript 7 CLI (`typescript7`). The separate `typescript` dependency remains installed for framework compatibility. Run both typecheck and the Next.js 16 production build; do not remove either compiler dependency without verifying compatibility.
 
 The filter suite starts its own local server and uses Chromium in guest mode. It needs no account or Supabase credentials.
 

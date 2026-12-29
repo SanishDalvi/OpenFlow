@@ -40,20 +40,24 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version-file: .nvmrc
       - name: Start disposable Supabase database and apply migrations
         run: npx --yes "$SUPABASE_CLI" start
-      - name: Confirm every migration was applied
+      - name: Confirm exact migration versions were applied
         run: |
-          expected=$(find supabase/migrations -name '*.sql' | wc -l)
+          expected=$(find supabase/migrations -maxdepth 1 -name '*.sql' -printf '%f\n' | cut -d_ -f1 | LC_ALL=C sort)
           applied=$(docker exec supabase_db_openflow psql -U postgres -d postgres -XAtq -v ON_ERROR_STOP=1 \
-            -c 'select count(*) from supabase_migrations.schema_migrations')
-          echo "Applied $applied of $expected migrations"
-          test "$applied" -eq "$expected"
-      - name: Run row-level security tests
-        run: docker exec -i supabase_db_openflow psql -U postgres -d postgres -X -v ON_ERROR_STOP=1 < supabase/tests/owner_access.sql
-      - name: Verify catalogue release guard and private registry access
-        run: docker exec -i supabase_db_openflow psql -U postgres -d postgres -X -v ON_ERROR_STOP=1 < supabase/tests/catalog_release_check.sql
+            -c 'select version from supabase_migrations.schema_migrations' | LC_ALL=C sort)
+          diff -u <(printf '%s\n' "$expected") <(printf '%s\n' "$applied")
+          echo "Applied all repository migration versions"
+      - name: Synchronize current catalogue in disposable database
+        run: |
+          python3 scripts/build_practice_answer_catalog.py > "$RUNNER_TEMP/practice-answer-catalog.sql"
+          docker exec -i supabase_db_openflow psql -U postgres -d postgres -X -v ON_ERROR_STOP=1 < "$RUNNER_TEMP/practice-answer-catalog.sql"
+      - name: Run post-migration ownership, study, review and catalogue checks
+        env:
+          OPENFLOW_DISPOSABLE_DB: '1'
+        run: bash scripts/run-db-tests.sh docker exec -i supabase_db_openflow psql -U postgres -d postgres
       - name: Show database logs
         if: failure()
         run: docker logs --tail 200 supabase_db_openflow
@@ -79,7 +83,7 @@ jobs:
         run: python3 -I scripts/ensure_base_commit.py
       - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version-file: .nvmrc
           cache: npm
       - uses: actions/setup-python@v7
         with:
@@ -92,6 +96,8 @@ jobs:
         run: npm ci
       - id: guest
         run: node --test tests/guest-progress.test.mjs
+      - id: review_queue
+        run: node --test tests/review-queue.test.mjs
       - id: js_assessment
         run: npm run test:js-assessment
       - id: catalog_release
@@ -116,6 +122,7 @@ jobs:
             echo '| Catalog, solutions and reviewer tests | ${{ steps.content.outcome }} |'
             echo '| Dependencies | ${{ steps.dependencies.outcome }} |'
             echo '| Guest progress | ${{ steps.guest.outcome }} |'
+            echo '| Spaced repetition review queue | ${{ steps.review_queue.outcome }} |'
             echo '| JavaScript assessment runner | ${{ steps.js_assessment.outcome }} |'
             echo '| Production catalogue guard | ${{ steps.catalog_release.outcome }} |'
             echo '| TypeScript | ${{ steps.types.outcome }} |'

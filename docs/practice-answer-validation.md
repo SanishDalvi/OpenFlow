@@ -8,8 +8,8 @@ from `record_practice_quiz`), rather than relying on client-side filtering.
 
 ## Deploy
 
-Use the existing migrations in order. After
-`202612200001_practice_reviews.sql`, apply
+Use every migration in filename order, including
+`202612230001_daily_mission.sql` after the practice reviews migration. Apply
 `202612240001_practice_answer_validation.sql` to seed the existing catalogue
 in a private schema and enable the validation trigger. This is additive: no
 answer rows are changed or removed, and the owner-only RLS policy, grants
@@ -78,8 +78,9 @@ mutation are required in CI or contributor PRs.
 
 ## Verify and roll back
 
-The required database-access check also runs the catalogue release checks
-against the actual disposable Supabase migrations. The release-gate migration
+The required database-access check verifies the exact applied migration versions, synchronizes
+the current catalogue and runs ownership, achievement, study, daily mission, review
+and release-gate SQL tests against a disposable Supabase database. The release-gate migration
 only adds a read-only RPC; do not remove it while the production build guard
 is enabled.
 

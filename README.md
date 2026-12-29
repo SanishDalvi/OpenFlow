@@ -47,7 +47,7 @@ Guest answers are saved per exercise. If two tabs edit the same exercise, the la
 
 ## Run locally
 
-Use **Node.js 22** and npm. Guest mode works without Supabase.
+Use **Node.js 26** (the version in [.nvmrc](.nvmrc), CI and the production build) and npm. Guest mode works without Supabase.
 
 ```sh
 git clone https://github.com/ali0786mehdi/OpenFlow.git
@@ -61,9 +61,15 @@ Open [localhost:3000](http://localhost:3000) and try [Find a pair within the exa
 <details>
 <summary>Optional setup for email sign-in, Google and GitHub OAuth and synced progress</summary>
 
-1. Create or select a Supabase project for OpenFlow. Apply [the practice answers migration](supabase/migrations/202612090001_practice_answers.sql) with the SQL editor or the Supabase CLI. It enables row-level security and restricts each learner to their own rows. Then apply the [achievement migration](supabase/migrations/202612180001_achievement_evidence.sql) before deploying the account badge UI. [Storage design, checks and rollback](docs/account-achievements.md).
-   Apply the [private study items migration](supabase/migrations/202612180002_study_items.sql) after the achievement migration. The owner policy and revision trigger protect individual edits. Test against a disposable database with [the study checks](supabase/tests/study_items.sql). Roll back the web app first if needed and preserve the table to avoid losing saved notes.
-   Apply the [practice review migration](supabase/migrations/202612200001_practice_reviews.sql), then the [practice answer validation migration](supabase/migrations/202612240001_practice_answer_validation.sql). Before deploying new exercise content, synchronize the trusted answer catalogue as documented in [practice answer validation](docs/practice-answer-validation.md).
+1. Create or select a Supabase project for OpenFlow. On a **fresh** database, apply every SQL file in [supabase/migrations](supabase/migrations/) in ascending filename order using the SQL editor or the Supabase CLI:
+   - [Practice answers](supabase/migrations/202612090001_practice_answers.sql) — owner-only RLS.
+   - [Achievement evidence](supabase/migrations/202612180001_achievement_evidence.sql) — private badge history.
+   - [Study items](supabase/migrations/202612180002_study_items.sql) — private notes, roadmaps and optimistic concurrency.
+   - [Practice reviews](supabase/migrations/202612200001_practice_reviews.sql) — review scheduling.
+   - [Daily mission](supabase/migrations/202612230001_daily_mission.sql) — persisted daily sessions.
+   - [Practice answer validation](supabase/migrations/202612240001_practice_answer_validation.sql) — trusted ID/type checks.
+   - [Catalogue release check](supabase/migrations/20261228044224_practice_catalog_release_check.sql) — read-only production build gate.
+   Before deploying account-enabled production, synchronize the trusted catalogue from the exact release commit. Set `OPENFLOW_REQUIRE_CATALOG_SYNC=1` in the production environment only. Follow [practice answer validation](docs/practice-answer-validation.md) and the [migration runbook](docs/MAINTENANCE.md#database-migration-ledger) for existing databases; never replay already-applied migrations or use production credentials in tests.
 
 2. Enable the Email provider and configure an email sender for public sign-ups. Set the Auth Site URL to your OpenFlow origin. Allow the exact callback URL `https://YOUR-OPENFLOW-DOMAIN/account`. For local development, also allow `http://localhost:3000/account`. Email sign-in links must be opened in the browser that requested them.
 3. Copy [.env.example](.env.example) to `.env.local` and set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. Add the same values to the OpenFlow Vercel project and rebuild. Keep secret and service-role keys out of frontend settings.
@@ -96,15 +102,16 @@ OpenFlow uses Next.js 16, React 19 and TypeScript. Supabase provides optional au
 
 ### Check a contribution
 
-After `npm ci`, run these commands from the repository root with Python 3 and Node.js 22. The Playwright suite starts its own server in guest mode.
+After `npm ci`, run these commands from the repository root with Python 3 and Node.js 26. The Playwright suite starts its own server in guest mode.
 
 ```sh
 python -m unittest discover -s tests
-node --test tests/guest-progress.test.mjs
+node --test tests/*.test.mjs
 npm run typecheck
 npm run build
 npx playwright install chromium
 npm run test:filters
+npx playwright test -c tests/account/playwright.config.ts
 ```
 
 The [catalog tests](tests/test_content.py) check exercise IDs, reference examples, source parity and deterministic catalog order. If another content PR merges first, sync with `main` and run the checks again.

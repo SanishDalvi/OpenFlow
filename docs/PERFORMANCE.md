@@ -31,9 +31,9 @@ change application behaviour and adds no runtime dependency.
 | Cache | Disabled per run: fresh browser context plus CDP `Network.setCacheDisabled` |
 | Server | Local build served by `next start` on `http://127.0.0.1:3100`, guest mode, no Supabase variables |
 
-Note: the README asks for Node.js 22 and this machine runs Node.js 26.12.1. The build, typecheck
-and content tests pass on 26.12.1, but the numbers below were taken on that version. Re-run the
-commands on Node.js 22 before comparing them with CI.
+Note: these measurements were taken on Node.js 26.12.1 when CI still used Node.js 22.
+The current baseline runtime is Node.js 26. Re-run the commands with the current
+checkout, matching runtime and equivalent hardware before comparing performance.
 
 ## Commands
 
