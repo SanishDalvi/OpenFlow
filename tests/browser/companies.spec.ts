@@ -10,7 +10,7 @@ test("all company exercise references, sources and answer keys are valid", () =>
     expect(new Set(guide.exercises).size).toBe(6);
     for (const id of guide.exercises) expect(getExerciseById(id)).toBeDefined();
     expect(guide.questionIds).toHaveLength(4);
-    for (const [, options, answer, explanation] of guide.questions) {
+    for (const { options, answer, explanation } of guide.questionIds.map(getAssessmentQuestion)) {
       expect(new Set(options).size).toBe(4);
       expect(options[answer]).toBeTruthy();
       expect(explanation.length).toBeGreaterThan(20);
