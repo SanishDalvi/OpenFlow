@@ -44,13 +44,13 @@ You are now on `feature/next-topic`, based on the current upstream
 
 ## Add an exercise
 
-Create one JSON object in `content/<track>/<topic>/<id>.json`. For example, see [pair-budget](content/dsa/hash-maps/pair-budget.json). Follow a neighboring entry as a complete example. Use an original prompt, an unambiguous answer and a stable lowercase hyphenated ID of at most 160 characters. Avoid the reserved name `constructor` because the app stores answers in JavaScript objects. Other contributors and saved progress refer to that ID.
+Create one JSON object in `content/<track>/<topic>/<id>.json`. For example, see [pair-budget](content/dsa/hash-maps/pair-budget.json). Follow a neighboring entry as a complete example. Use an original prompt, an unambiguous answer and a stable lowercase hyphenated ID of at most 160 characters. Avoid the reserved name `constructor` because the app stores answers in JavaScript objects. Other contributors and saved progress refer to that ID. Every exercise needs a `level` (`Easy`, `Medium`, or `Hard`) and `visibility` (`practice` or `assessment`). Use `practice` for normal drills and quizzes. Only maintainer-reviewed timed-set changes should add `assessment` MCQs; they are excluded from practice, daily missions, coverage and achievements. Fixed sets reference ordered IDs, not inline questions. Bump the corresponding set/storage version if question order, options or answers change. Never change a published ID's visibility.
 
 | Bank | Required content |
 | --- | --- |
 | `content/dsa/` | Track, topic, difficulty (`level`), title, constraints in the prompt, hint, explanation, complexity and Python `solve` implementation. Add example pairs of `[argument_list, expected_return]`, including a boundary case. |
-| `content/aptitude/` | Aptitude track, topic, title, prompt, four distinct options, zero-based correct answer index, and a worked explanation. Show units and intermediate calculations when relevant. |
-| `content/cs-fundamentals/` | For quizzes, include the CS fundamentals track, topic, title, prompt, four distinct options, zero-based correct answer index and a technical explanation. State any language or database assumptions. |
+| `content/aptitude/` | Aptitude track, topic, title, level, prompt, four distinct options, zero-based correct answer index, and a worked explanation. Show units and intermediate calculations when relevant. |
+| `content/cs-fundamentals/` | For quizzes, include the CS fundamentals track, topic, title, level, prompt, four distinct options, zero-based correct answer index and a technical explanation. State any language or database assumptions. |
 
 For a [SQLite drill](content/cs-fundamentals/sql/sql-lab-scores.json), use topic `SQL` and include a title, prompt, level, explanation, `schema`, `sampleRows`, `expectedColumns`, `expectedRows` and `referenceSql`. Omit quiz options, answer index and Python code. Specify a deterministic sort order, including ties. Content tests run the setup and reference query in a fresh SQLite database and compare columns and ordered rows. The account catalogue sync registers these IDs as self-solved drills.
 

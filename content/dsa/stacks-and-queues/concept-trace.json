@@ -1,0 +1,17 @@
+{
+  "id": "concept-trace",
+  "track": "DSA",
+  "topic": "Stacks and queues",
+  "title": "Stack trace",
+  "prompt": "Push 5, push 2, pop, push 9, pop. What remains on top of the stack?",
+  "options": [
+    "9",
+    "2",
+    "5",
+    "Nothing"
+  ],
+  "answer": 2,
+  "explanation": "The two pops remove 2 and 9 in that order. The original 5 remains.",
+  "level": "Medium",
+  "visibility": "assessment"
+}

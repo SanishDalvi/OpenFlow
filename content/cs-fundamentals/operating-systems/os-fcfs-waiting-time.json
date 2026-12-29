@@ -11,5 +11,7 @@
     "9 ms"
   ],
   "answer": 0,
-  "explanation": "Under nonpreemptive FCFS with distinct arrivals 0 ms, 2 ms, and 4 ms, the execution order is P1, then P2, then P3. P1 starts at 0 ms and finishes at 6 ms, so its waiting time is 0 - 0 = 0 ms. P2 arrives at 2 ms and starts at 6 ms (finishing at 9 ms), so its waiting time is 6 - 2 = 4 ms. P3 arrives at 4 ms and starts at 9 ms (finishing at 12 ms), so its waiting time is 9 - 4 = 5 ms. The average waiting time is (0 + 4 + 5) / 3 = 3 ms. Averaging start times without subtracting arrivals gives 5 ms, averaging turnaround times (6, 7, 8 ms) gives 7 ms, and summing total waiting time without dividing by 3 gives 9 ms."
+  "explanation": "Under nonpreemptive FCFS with distinct arrivals 0 ms, 2 ms, and 4 ms, the execution order is P1, then P2, then P3. P1 starts at 0 ms and finishes at 6 ms, so its waiting time is 0 - 0 = 0 ms. P2 arrives at 2 ms and starts at 6 ms (finishing at 9 ms), so its waiting time is 6 - 2 = 4 ms. P3 arrives at 4 ms and starts at 9 ms (finishing at 12 ms), so its waiting time is 9 - 4 = 5 ms. The average waiting time is (0 + 4 + 5) / 3 = 3 ms. Averaging start times without subtracting arrivals gives 5 ms, averaging turnaround times (6, 7, 8 ms) gives 7 ms, and summing total waiting time without dividing by 3 gives 9 ms.",
+  "level": "Medium",
+  "visibility": "practice"
 }

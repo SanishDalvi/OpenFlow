@@ -11,5 +11,7 @@
     "15 December, 20:30"
   ],
   "answer": 0,
-  "explanation": "Add 5 hours to 23:30 New York time to reach UTC, giving 04:30 on 16 December. Singapore sits 8 hours ahead of UTC, so add 8 more hours: 12:30 on 16 December. The date rolls over in UTC before it reaches Singapore, so any option dated 15 December is wrong, and 20:30 comes from shifting the wrong way."
+  "explanation": "Add 5 hours to 23:30 New York time to reach UTC, giving 04:30 on 16 December. Singapore sits 8 hours ahead of UTC, so add 8 more hours: 12:30 on 16 December. The date rolls over in UTC before it reaches Singapore, so any option dated 15 December is wrong, and 20:30 comes from shifting the wrong way.",
+  "level": "Medium",
+  "visibility": "practice"
 }

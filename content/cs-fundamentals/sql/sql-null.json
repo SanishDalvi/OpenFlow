@@ -11,5 +11,7 @@
     "4"
   ],
   "answer": 1,
-  "explanation": "COUNT(column) counts non-NULL values. COUNT(*) would count all four rows."
+  "explanation": "COUNT(column) counts non-NULL values. COUNT(*) would count all four rows.",
+  "level": "Medium",
+  "visibility": "practice"
 }

@@ -11,5 +11,7 @@
     "₹2,420"
   ],
   "answer": 1,
-  "explanation": "The amount after 2 years is A = P(1 + r)^t = 2000(1 + 0.10)^2 = 2000 × 1.21 = ₹2,420. Compound interest is A − P = 2420 − 2000 = ₹420. (Simple interest would be ₹400, and the final amount with simple interest would be ₹2,400.)"
+  "explanation": "The amount after 2 years is A = P(1 + r)^t = 2000(1 + 0.10)^2 = 2000 × 1.21 = ₹2,420. Compound interest is A − P = 2420 − 2000 = ₹420. (Simple interest would be ₹400, and the final amount with simple interest would be ₹2,400.)",
+  "level": "Medium",
+  "visibility": "practice"
 }

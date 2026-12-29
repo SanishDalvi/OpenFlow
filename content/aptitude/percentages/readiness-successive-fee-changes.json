@@ -1,0 +1,17 @@
+{
+  "id": "readiness-successive-fee-changes",
+  "track": "Aptitude",
+  "topic": "Percentages",
+  "title": "Successive fee changes",
+  "prompt": "A fee of ₹800 increases by 10% and then drops by 10%. What is the final fee?",
+  "options": [
+    "₹800",
+    "₹780",
+    "₹792",
+    "₹808"
+  ],
+  "answer": 2,
+  "explanation": "800 × 1.1 × 0.9 = 792. The decrease uses the larger base.",
+  "level": "Medium",
+  "visibility": "assessment"
+}

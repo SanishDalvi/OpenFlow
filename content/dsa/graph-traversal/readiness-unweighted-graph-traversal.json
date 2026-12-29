@@ -1,0 +1,17 @@
+{
+  "id": "readiness-unweighted-graph-traversal",
+  "track": "DSA",
+  "topic": "Graph traversal",
+  "title": "Unweighted graph traversal",
+  "prompt": "Which traversal finds minimum edge counts from one source in an unweighted graph?",
+  "options": [
+    "Depth-first search",
+    "Inorder traversal",
+    "Postorder traversal",
+    "Breadth-first search"
+  ],
+  "answer": 3,
+  "explanation": "BFS discovers vertices in increasing distance layers.",
+  "level": "Easy",
+  "visibility": "assessment"
+}

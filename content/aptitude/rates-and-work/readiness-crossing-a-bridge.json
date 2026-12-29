@@ -1,0 +1,17 @@
+{
+  "id": "readiness-crossing-a-bridge",
+  "track": "Aptitude",
+  "topic": "Rates and work",
+  "title": "Crossing a bridge",
+  "prompt": "A 150 m train passes a pole in 10 seconds. At the same speed, how long to fully cross a 90 m bridge?",
+  "options": [
+    "6 seconds",
+    "10 seconds",
+    "16 seconds",
+    "24 seconds"
+  ],
+  "answer": 2,
+  "explanation": "Speed is 15 m/s. The front travels 150 + 90 metres, taking 16 seconds.",
+  "level": "Medium",
+  "visibility": "assessment"
+}

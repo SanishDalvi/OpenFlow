@@ -1,0 +1,17 @@
+{
+  "id": "concept-topo",
+  "track": "DSA",
+  "topic": "Trees and graphs",
+  "title": "Topological order count",
+  "prompt": "In a directed acyclic graph, A and B must both precede C, while D is independent. How many topological orders exist?",
+  "options": [
+    "4",
+    "6",
+    "8",
+    "12"
+  ],
+  "answer": 2,
+  "explanation": "A and B can swap before C, giving two orders. Insert D into any of four positions, giving eight.",
+  "level": "Hard",
+  "visibility": "assessment"
+}

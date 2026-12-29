@@ -22,7 +22,8 @@ end $$;
 set local role anon;
 do $$
 begin
-  if public.practice_catalog_release_ready('{"pair-budget":"drill","sql-null":"quiz"}') is distinct from true
+  if public.practice_catalog_release_ready('{"pair-budget":"drill","sql-null":"quiz","concept-index":"assessment"}') is distinct from true
+     or public.practice_catalog_release_ready('{"concept-index":"quiz"}') is distinct from false
      or public.practice_catalog_release_ready('{"pair-budget":"quiz"}') is distinct from false
      or public.practice_catalog_release_ready('{"openflow-ci-catalog-release-fixture":"quiz"}') is distinct from false
      or public.practice_catalog_release_ready('{"pair-budget":null}') is distinct from false

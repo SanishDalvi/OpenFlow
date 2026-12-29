@@ -1,0 +1,17 @@
+{
+  "id": "readiness-round-robin-scheduling",
+  "track": "CS fundamentals",
+  "topic": "Operating systems",
+  "title": "Round-robin scheduling",
+  "prompt": "Which scheduling algorithm cycles through ready processes using a time quantum?",
+  "options": [
+    "First come, first served",
+    "Round robin",
+    "Shortest job first",
+    "Non-preemptive priority"
+  ],
+  "answer": 1,
+  "explanation": "Each ready process gets a turn bounded by the quantum.",
+  "level": "Easy",
+  "visibility": "assessment"
+}

@@ -11,5 +11,7 @@
     "RIGHT JOIN"
   ],
   "answer": 2,
-  "explanation": "A left join retains each left-side row. Unmatched interview columns are returned as NULL."
+  "explanation": "A left join retains each left-side row. Unmatched interview columns are returned as NULL.",
+  "level": "Medium",
+  "visibility": "practice"
 }

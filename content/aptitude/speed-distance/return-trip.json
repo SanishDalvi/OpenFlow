@@ -11,5 +11,7 @@
     "50 km/h"
   ],
   "answer": 1,
-  "explanation": "Use total distance divided by total time. The trip covers 120 km in 2 + 1 hours, so the average is 40 km/h."
+  "explanation": "Use total distance divided by total time. The trip covers 120 km in 2 + 1 hours, so the average is 40 km/h.",
+  "level": "Medium",
+  "visibility": "practice"
 }

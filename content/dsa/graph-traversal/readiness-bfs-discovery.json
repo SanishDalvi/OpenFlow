@@ -1,0 +1,17 @@
+{
+  "id": "readiness-bfs-discovery",
+  "track": "DSA",
+  "topic": "Graph traversal",
+  "title": "BFS discovery",
+  "prompt": "In a BFS that marks vertices when enqueued, A connects to B and C. Both connect to D. Starting from A, how often is D enqueued?",
+  "options": [
+    "Zero times",
+    "Once",
+    "Twice",
+    "Four times"
+  ],
+  "answer": 1,
+  "explanation": "The first discovery marks D, so the second path cannot enqueue D again.",
+  "level": "Medium",
+  "visibility": "assessment"
+}

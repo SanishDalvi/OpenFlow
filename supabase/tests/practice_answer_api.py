@@ -60,7 +60,8 @@ def run():
 
     # The read-only release gate is called anonymously by the production build.
     path = "/rpc/practice_catalog_release_ready"
-    assert request("POST", path, body={"expected_catalog": {"pair-budget": "drill", "sql-null": "quiz"}}) == (200, True)
+    assert request("POST", path, body={"expected_catalog": {"pair-budget": "drill", "sql-null": "quiz", "concept-index": "assessment"}}) == (200, True)
+    assert request("POST", path, body={"expected_catalog": {"concept-index": "quiz"}}) == (200, False)
     assert request("POST", path, body={"expected_catalog": {"not-in-catalogue": "quiz"}}) == (200, False)
     assert request("POST", path, body={"expected_catalog": {"pair-budget": "quiz"}}) == (200, False)
     assert request("POST", path, body={"expected_catalog": {}}) == (200, False)
@@ -75,10 +76,13 @@ def run():
     expect_status(save(ME, me, "pair-budget", True), {201, 200})
     expect_status(save(ME, me, "sql-null", 1), {201, 200})
     for exercise_id, answer in [
-        ("not-in-catalogue", True), ("pair-budget", 1), ("sql-null", True),
+        ("concept-index", 0), ("concept-index", True), ("not-in-catalogue", True), ("pair-budget", 1), ("sql-null", True),
         ("sql-null", "1"), ("sql-null", 1.5), ("sql-null", 4),
     ]:
         expect_status(save(ME, me, exercise_id, answer), {400}, "23514")
+
+    expect_status(request("POST", "/practice_reviews", me,
+                          {"learner_id": ME, "exercise_id": "concept-index", "due_date": "2026-12-29", "streak": 0}), {400}, "23514")
 
     expect_status(request("PATCH", "/practice_answers?exercise_id=eq.pair-budget", me,
                           {"exercise_id": "not-in-catalogue"}), {400}, "23514")
@@ -86,6 +90,9 @@ def run():
                           {"answer": 0}), {400}, "23514")
     expect_status(request("POST", "/rpc/record_practice_quiz", me,
                           {"p_learner": ME, "p_exercise": "pair-budget", "p_choice": 0, "p_correct": False}),
+                  {400}, "23514")
+    expect_status(request("POST", "/rpc/record_practice_quiz", me,
+                          {"p_learner": ME, "p_exercise": "concept-index", "p_choice": 0, "p_correct": True}),
                   {400}, "23514")
     expect_status(request("POST", "/rpc/record_practice_quiz", me,
                           {"p_learner": ME, "p_exercise": "not-in-catalogue", "p_choice": 0, "p_correct": False}),

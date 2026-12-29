@@ -1,0 +1,17 @@
+{
+  "id": "company-infosys-maximum-window-sum",
+  "track": "DSA",
+  "topic": "Arrays and search",
+  "title": "Maximum window sum",
+  "prompt": "For [2, −1, 5, 3, 0], what is the maximum sum of three consecutive elements?",
+  "options": [
+    "6",
+    "7",
+    "8",
+    "10"
+  ],
+  "answer": 2,
+  "explanation": "The three windows sum to 6, 7 and 8. The last window is largest.",
+  "level": "Medium",
+  "visibility": "assessment"
+}

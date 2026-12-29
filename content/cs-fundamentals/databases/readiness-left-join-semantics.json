@@ -1,0 +1,17 @@
+{
+  "id": "readiness-left-join-semantics",
+  "track": "CS fundamentals",
+  "topic": "Databases",
+  "title": "Left join semantics",
+  "prompt": "Which join retains every row of the left table even without a matching right row?",
+  "options": [
+    "INNER JOIN",
+    "LEFT JOIN",
+    "CROSS JOIN",
+    "Self join with equality"
+  ],
+  "answer": 1,
+  "explanation": "A left outer join fills missing right-side values with NULL.",
+  "level": "Easy",
+  "visibility": "assessment"
+}

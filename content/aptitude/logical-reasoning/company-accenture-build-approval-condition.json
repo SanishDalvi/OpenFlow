@@ -1,0 +1,17 @@
+{
+  "id": "company-accenture-build-approval-condition",
+  "track": "Aptitude",
+  "topic": "Logical reasoning",
+  "title": "Build approval condition",
+  "prompt": "A build runs only when tests pass and a reviewer approves. Tests passed but approval is pending. What follows?",
+  "options": [
+    "It must run",
+    "It cannot run yet",
+    "It already failed",
+    "The tests must run again"
+  ],
+  "answer": 1,
+  "explanation": "Approval is a necessary condition and has not been met.",
+  "level": "Easy",
+  "visibility": "assessment"
+}

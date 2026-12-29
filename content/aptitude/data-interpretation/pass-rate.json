@@ -11,5 +11,7 @@
     "Insufficient data"
   ],
   "answer": 2,
-  "explanation": "48/80 and 54/90 both simplify to 3/5. Different pass counts can still give the same rate."
+  "explanation": "48/80 and 54/90 both simplify to 3/5. Different pass counts can still give the same rate.",
+  "level": "Easy",
+  "visibility": "practice"
 }

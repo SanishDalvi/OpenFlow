@@ -1,7 +1,7 @@
 # Trusted practice-answer validation
 
 The public, versioned JSON content bank is the source of exercise IDs and
-answer kinds. The web client treats DSA completions as JSON boolean `true`
+answer kinds and visibility. Assessment-only MCQs register as the distinct `assessment` kind, not `quiz`. The web client treats DSA completions as JSON boolean `true`
 and the four-option aptitude/CS quizzes as JSON integers 0–3. The database now
 enforces the same distinction on INSERT, UPDATE and upsert (including calls
 from `record_practice_quiz`), rather than relying on client-side filtering.
@@ -14,6 +14,12 @@ Use every migration in filename order, including
 in a private schema and enable the validation trigger. This is additive: no
 answer rows are changed or removed, and the owner-only RLS policy, grants
 and existing CHECK constraints remain unchanged.
+
+Apply `202612290001_assessment_catalog_visibility.sql` before syncing the unified
+bank. It extends the private registry and rejects assessment IDs in practice
+writes (including the quiz RPC). Existing practice IDs, saved answers and
+older production build checks continue to work. The new production release
+requires all assessment IDs to be synchronized as well.
 
 For every later content deployment, generate the registry update from the
 **trusted repository revision being deployed** (no manually edited lists):
@@ -45,7 +51,7 @@ drill completion or the quiz review's `p_correct` flag.
 After applying `20261228044224_practice_catalog_release_check.sql` to the
 deployment database, production builds check the complete generated catalogue
 against its live validation registry. The check passes only if every published
-ID has the matching answer kind. Extra historical IDs are intentionally allowed.
+practice and assessment ID has the matching registered kind. Extra historical IDs are intentionally allowed.
 The anonymous RPC returns a Boolean, has no write access, and does not expose
 learner data or permit direct access to the private catalogue. Keep
 `openflow_internal` and `openflow_release` outside the exposed API schemas.
@@ -63,7 +69,7 @@ OPENFLOW_REQUIRE_CATALOG_SYNC=1 npm run check:catalog-release
 
 For a new content release:
 
-1. Check out the exact trusted commit approved for production.
+1. Check out the exact trusted commit approved for production and apply any new reviewed schema migration to the target database first.
 2. Generate and review its additive registry SQL as described above.
 3. Apply that SQL to the appropriate database as an administrator.
 4. Run the read-only release check and deploy (or retry the blocked deployment).

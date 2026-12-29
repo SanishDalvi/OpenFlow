@@ -75,6 +75,7 @@ test("mobile builder, cross-topic minimum, refresh and answer review", async ({ 
   await button("Confirm submission").click();
   await expect(page.getByText("0 correct · 1 incorrect · 1 skipped")).toBeVisible();
   await expect(page.locator("main details")).toHaveCount(2);
+  await expect(page.getByRole("link", { name: "Practise this question" })).toHaveCount(0);
   await page.reload();
   await button("Build another test").click();
   await expect(button("Start timed test")).toBeEnabled();

@@ -7,7 +7,8 @@ import { useAccount } from "@/lib/account";
 import { getExerciseById, isDrill } from "@/lib/catalog";
 import { useProgress } from "@/lib/progress";
 import { newOptionSeed, orderedOptions, validOptionSeed } from "@/lib/option-order";
-import type { Guide } from "./guides";
+import { companySetVersion, type Guide } from "./guides";
+import type { AssessmentQuestion } from "@/lib/assessment-catalog";
 import styles from "./companies.module.css";
 
 const duration = 6 * 60_000;
@@ -18,23 +19,23 @@ function closeIfExpired(round: Round, now: number): Round {
   return { ...round, expired: true };
 }
 
-function restore(raw: string, guide: Guide, now: number): Round | null {
+function restore(raw: string, questions: AssessmentQuestion[], now: number): Round | null {
   try {
     const s = JSON.parse(raw);
     if (!s || !validOptionSeed(s.optionSeed) || !Number.isSafeInteger(s.end) || s.end <= 0 || s.end > now + duration ||
       typeof s.submitted !== "boolean" || (s.expired !== undefined && typeof s.expired !== "boolean") ||
       (s.submitted && s.expired) || !Array.isArray(s.picks) ||
-      s.picks.length !== guide.questions.length ||
+      s.picks.length !== questions.length ||
       !s.picks.every((v: unknown) => v === null ||
         (typeof v === "number" && Number.isInteger(v) && v >= 0 && v < 4))) return null;
     return closeIfExpired(s, now);
   } catch { return null; }
 }
 
-export default function Practice({ guide }: { guide: Guide }) {
+export default function Practice({ guide, questions }: { guide: Guide; questions: AssessmentQuestion[] }) {
   const { loading, user } = useAccount();
   const { answers, ready, warning, retryLoad } = useProgress();
-  const key = "openflow.company.v1:" + (user?.id ?? "guest") + ":" + guide.slug;
+  const key = "openflow.company.v" + companySetVersion + ":" + (user?.id ?? "guest") + ":" + guide.slug;
   const exercises = guide.exercises.flatMap(id => {
     const q = getExerciseById(id);
     if (!q) return [];
@@ -52,12 +53,12 @@ export default function Practice({ guide }: { guide: Guide }) {
     </li>)}</ol>
     <h2>02 · Six-minute practice round</h2>
     <p>Four questions. One point per correct answer. No penalty for skips. The clock keeps running through refreshes. This tab keeps the latest round separately from your practice scores.</p>
-    {!loading && <TimedRound key={key} storageKey={key} guide={guide} />}
+    {!loading && <TimedRound key={key} storageKey={key} questions={questions} />}
   </>;
 }
 
-function TimedRound({ storageKey, guide }: { storageKey: string; guide: Guide }) {
-  const readRound = useCallback((raw: string, now: number) => restore(raw, guide, now), [guide]);
+function TimedRound({ storageKey, questions }: { storageKey: string; questions: AssessmentQuestion[] }) {
+  const readRound = useCallback((raw: string, now: number) => restore(raw, questions, now), [questions]);
   const { attempt: round, setAttempt: setRound, warning: notice } = useTabAttempt(
     storageKey, readRound, "Invalid saved round. Start again.",
     "Tab storage unavailable. Keep this page open to retain answers.",
@@ -69,7 +70,7 @@ function TimedRound({ storageKey, guide }: { storageKey: string; guide: Guide })
 
   function begin() {
     const time = Date.now();
-    setRound({ end: time + duration, picks: guide.questions.map(() => null), submitted: false, optionSeed: newOptionSeed() });
+    setRound({ end: time + duration, picks: questions.map(() => null), submitted: false, optionSeed: newOptionSeed() });
   }
   function update(index?: number, choice?: number) {
     const time = Date.now();
@@ -81,21 +82,21 @@ function TimedRound({ storageKey, guide }: { storageKey: string; guide: Guide })
     });
   }
   const skipped = round?.picks.filter(p => p === null).length ?? 0;
-  const score = guide.questions.filter((item, i) => item[2] === round?.picks[i]).length;
+  const score = questions.filter((item, i) => item.answer === round?.picks[i]).length;
 
   return <section className={styles.panel} aria-label="Practice round">
     {notice && <p role="alert">{notice}</p>}
     {round === undefined ? <p>Loading round…</p> : !round ? <button onClick={begin}>Start practice round</button> : <>
-      {finished ? <p role="status"><strong>{round.submitted ? "Submitted" : "Time expired"} · {score} / {guide.questions.length} correct · {skipped} skipped</strong></p> :
+      {finished ? <p role="status"><strong>{round.submitted ? "Submitted" : "Time expired"} · {score} / {questions.length} correct · {skipped} skipped</strong></p> :
         <div className={styles.timer}><Countdown end={round.end} onExpire={expire} /> · {skipped} unanswered</div>}
-      {guide.questions.map(([prompt, options, answer, explanation], i) => {
+      {questions.map(({ id, prompt, options, answer, explanation }, i) => {
         const pick = round.picks[i];
-        return finished ? <article key={prompt}>
+        return finished ? <article key={id}>
           <h3>{i + 1}. {prompt}</h3>
           <small>{pick === null ? "Skipped" : pick === answer ? "Correct" : "Incorrect · " + options[pick]}</small>
           <strong>Answer · {options[answer]}</strong>
           <p>{explanation}</p>
-        </article> : <fieldset key={prompt}>
+        </article> : <fieldset key={id}>
           <legend>{i + 1}. {prompt}</legend>
           {orderedOptions(options, round.optionSeed, String(i)).map(({ text: label, index: j }) => <label key={j}>
             <input type="radio" name={"item-" + i} checked={pick === j} onChange={() => update(i, j)} />{label}

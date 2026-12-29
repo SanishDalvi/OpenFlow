@@ -1,0 +1,17 @@
+{
+  "id": "readiness-count-non-null-values",
+  "track": "CS fundamentals",
+  "topic": "Databases",
+  "title": "Count non-null values",
+  "prompt": "A SQL column contains 4, NULL, 4 and 7. What does COUNT(column) return?",
+  "options": [
+    "2",
+    "4",
+    "3",
+    "7"
+  ],
+  "answer": 2,
+  "explanation": "COUNT(column) excludes NULL but includes duplicate non-null values.",
+  "level": "Easy",
+  "visibility": "assessment"
+}

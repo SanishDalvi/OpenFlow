@@ -1,0 +1,17 @@
+{
+  "id": "readiness-machine-production-rate",
+  "track": "Aptitude",
+  "topic": "Rates and work",
+  "title": "Machine production rate",
+  "prompt": "Six identical machines produce 180 parts in five hours. How many parts can four produce in three hours at the same rate?",
+  "options": [
+    "72",
+    "90",
+    "108",
+    "120"
+  ],
+  "answer": 0,
+  "explanation": "Each machine makes six parts per hour. Twelve machine-hours produce 72.",
+  "level": "Medium",
+  "visibility": "assessment"
+}

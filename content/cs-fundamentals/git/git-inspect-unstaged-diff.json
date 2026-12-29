@@ -11,5 +11,7 @@
     "git log -p -n 1"
   ],
   "answer": 0,
-  "explanation": "With no extra flags, git diff compares the working tree against the staging area (index), so it displays only the unstaged edit made after git add app.py. By contrast, git diff --cached (or git diff --staged) compares the staging area against HEAD, showing what is already staged for the next commit. git status --short lists file states without line-by-line diffs, and git log -p -n 1 shows the most recent commit rather than working-tree changes."
+  "explanation": "With no extra flags, git diff compares the working tree against the staging area (index), so it displays only the unstaged edit made after git add app.py. By contrast, git diff --cached (or git diff --staged) compares the staging area against HEAD, showing what is already staged for the next commit. git status --short lists file states without line-by-line diffs, and git log -p -n 1 shows the most recent commit rather than working-tree changes.",
+  "level": "Medium",
+  "visibility": "practice"
 }

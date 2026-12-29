@@ -1,0 +1,17 @@
+{
+  "id": "readiness-binary-search-precondition",
+  "track": "DSA",
+  "topic": "Search and arrays",
+  "title": "Binary search precondition",
+  "prompt": "Which condition makes ordinary binary search valid on an array of numbers?",
+  "options": [
+    "All values are distinct",
+    "Values are sorted in a known order",
+    "The length is even",
+    "All values are positive"
+  ],
+  "answer": 1,
+  "explanation": "Ordering lets a comparison rule out one side. Duplicates are allowed.",
+  "level": "Easy",
+  "visibility": "assessment"
+}

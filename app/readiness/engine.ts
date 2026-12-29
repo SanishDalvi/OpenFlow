@@ -1,9 +1,9 @@
 import { newOptionSeed, validOptionSeed } from "../../lib/option-order";
 import { sections } from "./questions";
+import { getAssessmentQuestion } from "../../lib/assessment-catalog";
 
 export const questions = sections.flatMap(section => section.topics.flatMap(topic =>
-  topic.items.map(([prompt, options, answer, explanation]) =>
-    ({ section, topic, prompt, options, answer, explanation }))));
+  topic.items.map(id => ({ ...getAssessmentQuestion(id), section, topic }))));
 export const minutes = sections.reduce((sum, section) => sum + section.minutes, 0);
 const duration = minutes * 60_000;
 

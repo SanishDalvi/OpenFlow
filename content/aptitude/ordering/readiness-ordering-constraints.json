@@ -1,0 +1,17 @@
+{
+  "id": "readiness-ordering-constraints",
+  "track": "Aptitude",
+  "topic": "Ordering",
+  "title": "Ordering constraints",
+  "prompt": "P must finish before Q. R must finish after Q. Which order is possible?",
+  "options": [
+    "R P Q",
+    "Q P R",
+    "P Q R",
+    "P R Q"
+  ],
+  "answer": 2,
+  "explanation": "The constraints form the chain P before Q before R.",
+  "level": "Easy",
+  "visibility": "assessment"
+}

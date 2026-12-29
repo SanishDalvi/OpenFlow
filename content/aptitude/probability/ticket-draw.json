@@ -11,5 +11,7 @@
     "3/5"
   ],
   "answer": 2,
-  "explanation": "The first blue has probability 3/5. Then two of the four remaining tickets are blue. Multiply 3/5 by 2/4."
+  "explanation": "The first blue has probability 3/5. Then two of the four remaining tickets are blue. Multiply 3/5 by 2/4.",
+  "level": "Medium",
+  "visibility": "practice"
 }

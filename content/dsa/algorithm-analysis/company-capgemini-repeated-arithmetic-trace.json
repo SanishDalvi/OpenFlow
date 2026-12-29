@@ -1,0 +1,17 @@
+{
+  "id": "company-capgemini-repeated-arithmetic-trace",
+  "track": "DSA",
+  "topic": "Algorithm analysis",
+  "title": "Repeated arithmetic trace",
+  "prompt": "Set x = 2. Repeat x = 2 × x − 1 three times. What is x?",
+  "options": [
+    "5",
+    "7",
+    "9",
+    "15"
+  ],
+  "answer": 2,
+  "explanation": "The successive values are 3, 5 and 9.",
+  "level": "Easy",
+  "visibility": "assessment"
+}

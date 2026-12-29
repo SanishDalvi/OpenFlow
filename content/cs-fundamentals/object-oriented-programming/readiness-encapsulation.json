@@ -1,0 +1,17 @@
+{
+  "id": "readiness-encapsulation",
+  "track": "CS fundamentals",
+  "topic": "Object-oriented programming",
+  "title": "Encapsulation",
+  "prompt": "A class hides its balance and exposes deposit and withdraw methods to enforce rules. Which concept does this illustrate?",
+  "options": [
+    "Recursion",
+    "Encapsulation",
+    "Overloading",
+    "Memoization"
+  ],
+  "answer": 1,
+  "explanation": "The class controls access to its internal state through a public interface.",
+  "level": "Easy",
+  "visibility": "assessment"
+}

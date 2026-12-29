@@ -11,5 +11,7 @@
     "(Eng, 210), (HR, 130), (Sales, 120)"
   ],
   "answer": 0,
-  "explanation": "In standard SQL (assuming non-NULL values), WHERE filters individual rows before grouping, whereas HAVING filters aggregated groups after GROUP BY. Step 1 (WHERE amount >= 50): rows (1, 'Eng', 40) and (6, 'Sales', 30) are discarded. Step 2 (GROUP BY dept): remaining rows sum to Eng = 120 + 90 = 210, HR = 60 + 70 = 130, and Sales = 120. Step 3 (HAVING SUM(amount) >= 150): only Eng (210) meets the group threshold, while HR (130) and Sales (120) are excluded. Failing to apply WHERE yields (Eng, 250), (Sales, 150), while ignoring HAVING returns all three post-WHERE groups: (Eng, 210), (HR, 130), (Sales, 120)."
+  "explanation": "In standard SQL (assuming non-NULL values), WHERE filters individual rows before grouping, whereas HAVING filters aggregated groups after GROUP BY. Step 1 (WHERE amount >= 50): rows (1, 'Eng', 40) and (6, 'Sales', 30) are discarded. Step 2 (GROUP BY dept): remaining rows sum to Eng = 120 + 90 = 210, HR = 60 + 70 = 130, and Sales = 120. Step 3 (HAVING SUM(amount) >= 150): only Eng (210) meets the group threshold, while HR (130) and Sales (120) are excluded. Failing to apply WHERE yields (Eng, 250), (Sales, 150), while ignoring HAVING returns all three post-WHERE groups: (Eng, 210), (HR, 130), (Sales, 120).",
+  "level": "Medium",
+  "visibility": "practice"
 }

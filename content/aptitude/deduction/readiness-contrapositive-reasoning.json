@@ -1,0 +1,17 @@
+{
+  "id": "readiness-contrapositive-reasoning",
+  "track": "Aptitude",
+  "topic": "Deduction",
+  "title": "Contrapositive reasoning",
+  "prompt": "If the build passes, a report is generated. No report was generated. Assuming the rule always holds, what follows?",
+  "options": [
+    "The build passed",
+    "The build did not pass",
+    "The report was deleted",
+    "The build was cancelled"
+  ],
+  "answer": 1,
+  "explanation": "If passing guarantees a report, absence of a report rules out passing.",
+  "level": "Medium",
+  "visibility": "assessment"
+}

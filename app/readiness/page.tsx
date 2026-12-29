@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Countdown, useTabAttempt } from "@/components/TimedAttempt";
 import { useAccount } from "@/lib/account";
 import { orderedOptions } from "@/lib/option-order";
-import { sections } from "./questions";
+import { readinessSetVersion, sections } from "./questions";
 import { minutes, questions, report, restore, start, transition, type Action, type Attempt } from "./engine";
 import Roadmap from "../roadmap/Roadmap";
 import styles from "./readiness.module.css";
@@ -53,7 +53,7 @@ function Results({ attempt, restart }: { attempt: Attempt; restart: () => void }
 
 export default function Readiness() {
   const { user, loading } = useAccount();
-  const storageKey = "openflow.readiness.v1:" + (user?.id ?? "guest");
+  const storageKey = "openflow.readiness.v" + readinessSetVersion + ":" + (user?.id ?? "guest");
   return loading ? <main className="wrap narrow">Loading account…</main> :
     <Diagnostic key={storageKey} storageKey={storageKey} />;
 }

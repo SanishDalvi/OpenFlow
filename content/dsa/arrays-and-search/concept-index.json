@@ -1,0 +1,17 @@
+{
+  "id": "concept-index",
+  "track": "DSA",
+  "topic": "Arrays and search",
+  "title": "Array last index",
+  "prompt": "Which zero-based index holds the last element of a nonempty array of length n?",
+  "options": [
+    "n",
+    "n − 1",
+    "1",
+    "n + 1"
+  ],
+  "answer": 1,
+  "explanation": "The first position is 0, so n positions end at n − 1.",
+  "level": "Easy",
+  "visibility": "assessment"
+}

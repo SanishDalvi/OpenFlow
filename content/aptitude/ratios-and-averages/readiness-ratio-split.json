@@ -1,0 +1,17 @@
+{
+  "id": "readiness-ratio-split",
+  "track": "Aptitude",
+  "topic": "Ratios and averages",
+  "title": "Ratio split",
+  "prompt": "Split 84 seats in the ratio 3 to 4. How many seats are in the larger share?",
+  "options": [
+    "36",
+    "48",
+    "56",
+    "42"
+  ],
+  "answer": 1,
+  "explanation": "Each of seven parts has 12 seats. Four parts give 48.",
+  "level": "Easy",
+  "visibility": "assessment"
+}

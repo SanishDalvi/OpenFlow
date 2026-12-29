@@ -11,5 +11,7 @@
     "Renders the HTML page returned by the origin web server"
   ],
   "answer": 0,
-  "explanation": "Assuming a standard IP-based network with no pre-configured proxy overriding local resolution, DNS resolves the human-readable hostname example.com to an IP address. Only after obtaining an IP address can the browser open a transport connection (such as TCP or QUIC) and send the HTTP request. DNS itself is a name-resolution protocol (commonly using UDP, though it can also use TCP, DoT, or DoH—it is not limited to UDP) and does not handle TLS encryption, transport-layer byte streams, or HTML rendering."
+  "explanation": "Assuming a standard IP-based network with no pre-configured proxy overriding local resolution, DNS resolves the human-readable hostname example.com to an IP address. Only after obtaining an IP address can the browser open a transport connection (such as TCP or QUIC) and send the HTTP request. DNS itself is a name-resolution protocol (commonly using UDP, though it can also use TCP, DoT, or DoH—it is not limited to UDP) and does not handle TLS encryption, transport-layer byte streams, or HTML rendering.",
+  "level": "Easy",
+  "visibility": "practice"
 }

@@ -1,0 +1,17 @@
+{
+  "id": "company-capgemini-atomic-transfer",
+  "track": "CS fundamentals",
+  "topic": "DBMS",
+  "title": "Atomic transfer",
+  "prompt": "A transfer subtracts money from one account but fails before adding it to another. Which transaction property requires rolling back the partial change?",
+  "options": [
+    "Durability",
+    "Availability",
+    "Isolation",
+    "Atomicity"
+  ],
+  "answer": 3,
+  "explanation": "Atomicity treats both changes as one indivisible unit.",
+  "level": "Easy",
+  "visibility": "assessment"
+}

@@ -1,0 +1,17 @@
+{
+  "id": "concept-recurrence",
+  "track": "DSA",
+  "topic": "Algorithm analysis",
+  "title": "Recurrence evaluation",
+  "prompt": "For powers of two, T(n) = 2T(n/2) + n with T(1) = 1. What is T(8)?",
+  "options": [
+    "32",
+    "24",
+    "16",
+    "64"
+  ],
+  "answer": 0,
+  "explanation": "T(2) = 4, T(4) = 12 and T(8) = 2 × 12 + 8 = 32.",
+  "level": "Hard",
+  "visibility": "assessment"
+}

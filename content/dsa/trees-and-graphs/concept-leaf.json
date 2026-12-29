@@ -1,0 +1,17 @@
+{
+  "id": "concept-leaf",
+  "track": "DSA",
+  "topic": "Trees and graphs",
+  "title": "Tree leaf",
+  "prompt": "Which node is a leaf in a rooted tree?",
+  "options": [
+    "Any node with one parent",
+    "Only the root",
+    "Any node with two children",
+    "A node without children"
+  ],
+  "answer": 3,
+  "explanation": "A leaf has no children. A single-node tree has a root that is also a leaf.",
+  "level": "Easy",
+  "visibility": "assessment"
+}

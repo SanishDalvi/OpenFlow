@@ -11,5 +11,7 @@
     "Ali"
   ],
   "answer": 3,
-  "explanation": "The constraints give one complete order, from front to back: Dia, Ali, Bea, Chen."
+  "explanation": "The constraints give one complete order, from front to back: Dia, Ali, Bea, Chen.",
+  "level": "Medium",
+  "visibility": "practice"
 }

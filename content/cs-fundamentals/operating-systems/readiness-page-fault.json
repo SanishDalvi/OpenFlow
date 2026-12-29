@@ -1,0 +1,17 @@
+{
+  "id": "readiness-page-fault",
+  "track": "CS fundamentals",
+  "topic": "Operating systems",
+  "title": "Page fault",
+  "prompt": "A process requests a valid virtual page that is currently absent from RAM. What occurs?",
+  "options": [
+    "A cache hit",
+    "A deadlock",
+    "A page fault",
+    "A syntax error"
+  ],
+  "answer": 2,
+  "explanation": "A page fault transfers control to the OS to handle the missing mapping.",
+  "level": "Easy",
+  "visibility": "assessment"
+}

@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { guides } from "../../app/companies/guides";
+import { getAssessmentQuestion } from "../../lib/assessment-catalog";
 import { getExerciseById } from "../../lib/catalog";
 
 test("all company exercise references, sources and answer keys are valid", () => {
@@ -8,7 +9,7 @@ test("all company exercise references, sources and answer keys are valid", () =>
     expect(new URL(guide.url).protocol).toBe("https:");
     expect(new Set(guide.exercises).size).toBe(6);
     for (const id of guide.exercises) expect(getExerciseById(id)).toBeDefined();
-    expect(guide.questions).toHaveLength(4);
+    expect(guide.questionIds).toHaveLength(4);
     for (const [, options, answer, explanation] of guide.questions) {
       expect(new Set(options).size).toBe(4);
       expect(options[answer]).toBeTruthy();
@@ -45,7 +46,7 @@ test("round expires and stays locked after refresh", async ({ page }) => {
   await page.clock.install();
   await page.goto("/companies/accenture");
   await page.getByRole("button", { name: "Start practice round" }).click();
-  const options = guides.find(g => g.slug === "accenture")!.questions[0][1];
+  const options = getAssessmentQuestion(guides.find(g => g.slug === "accenture")!.questionIds[0]).options;
   await page.locator("fieldset").first().getByRole("radio", { name: options[0], exact: true }).check();
   await page.getByRole("button", { name: "Clear choice" }).click();
   const beforeExpiry = await page.evaluate(() => Date.now());

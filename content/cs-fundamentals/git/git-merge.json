@@ -11,5 +11,7 @@
     "git fetch"
   ],
   "answer": 2,
-  "explanation": "git revert records the inverse change in a new commit so collaborators can keep their existing history."
+  "explanation": "git revert records the inverse change in a new commit so collaborators can keep their existing history.",
+  "level": "Medium",
+  "visibility": "practice"
 }

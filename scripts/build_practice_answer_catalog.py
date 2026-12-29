@@ -34,6 +34,18 @@ def catalog_rows(content=CONTENT):
                 or exercise_id in rows
             ):
                 raise ValueError(f"Invalid or duplicate exercise ID: {path}")
+            visibility = record.get("visibility")
+            if visibility not in ("practice", "assessment") or record.get("level") not in ("Easy", "Medium", "Hard"):
+                raise ValueError(f"Invalid visibility: {path}")
+            if visibility == "assessment":
+                options = record.get("options")
+                if ("code" in record or "referenceSql" in record
+                        or not isinstance(options, list) or len(options) != 4
+                        or type(record.get("answer")) is not int or not 0 <= record["answer"] <= 3
+                        or record.get("level") not in ("Easy", "Medium", "Hard")):
+                    raise ValueError(f"Invalid assessment question: {path}")
+                rows[exercise_id] = "assessment"
+                continue
             if "referenceSql" in record:
                 if (folder != "cs-fundamentals" or "options" in record or "answer" in record
                         or "code" in record or not isinstance(record["referenceSql"], str)

@@ -11,5 +11,7 @@
     "6"
   ],
   "answer": 2,
-  "explanation": "Write the integer as 7k + 3. Twice the integer plus 4 is 14k + 10, which leaves remainder 3."
+  "explanation": "Write the integer as 7k + 3. Twice the integer plus 4 is 14k + 10, which leaves remainder 3.",
+  "level": "Medium",
+  "visibility": "practice"
 }

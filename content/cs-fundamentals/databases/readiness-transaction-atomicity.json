@@ -1,0 +1,17 @@
+{
+  "id": "readiness-transaction-atomicity",
+  "track": "CS fundamentals",
+  "topic": "Databases",
+  "title": "Transaction atomicity",
+  "prompt": "Which transaction property requires all changes to commit together or none to take effect?",
+  "options": [
+    "Atomicity",
+    "Isolation",
+    "Durability",
+    "Availability"
+  ],
+  "answer": 0,
+  "explanation": "Atomicity makes the transaction a single unit of work.",
+  "level": "Easy",
+  "visibility": "assessment"
+}

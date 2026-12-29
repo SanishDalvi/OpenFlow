@@ -11,5 +11,7 @@
     "45 notebooks"
   ],
   "answer": 2,
-  "explanation": "Read the April and May sales figures: 120 and 150 notebooks. Subtract the earlier count from the later count: 150 − 120 = 30 notebooks. The number 15 compares May with June instead. The number 25 comes from the percentage increase (30 ÷ 120 × 100 = 25%), not from the number of notebooks sold. The number 45 incorrectly adds both month-to-month changes (30 + 15)."
+  "explanation": "Read the April and May sales figures: 120 and 150 notebooks. Subtract the earlier count from the later count: 150 − 120 = 30 notebooks. The number 15 compares May with June instead. The number 25 comes from the percentage increase (30 ÷ 120 × 100 = 25%), not from the number of notebooks sold. The number 45 incorrectly adds both month-to-month changes (30 + 15).",
+  "level": "Easy",
+  "visibility": "practice"
 }

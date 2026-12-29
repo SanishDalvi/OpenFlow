@@ -1,0 +1,17 @@
+{
+  "id": "readiness-original-bag-price",
+  "track": "Aptitude",
+  "topic": "Percentages",
+  "title": "Original bag price",
+  "prompt": "After a 20% discount a bag costs ₹960. What was its original price?",
+  "options": [
+    "₹1,152",
+    "₹1,100",
+    "₹1,280",
+    "₹1,200"
+  ],
+  "answer": 3,
+  "explanation": "The sale price represents 80% of the original. 960 ÷ 0.8 = 1,200.",
+  "level": "Medium",
+  "visibility": "assessment"
+}

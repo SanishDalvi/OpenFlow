@@ -11,5 +11,7 @@
     "Each write uses exactly one packet"
   ],
   "answer": 2,
-  "explanation": "TCP provides an ordered byte stream. Applications must define framing, such as a length prefix, to recover message boundaries."
+  "explanation": "TCP provides an ordered byte stream. Applications must define framing, such as a length prefix, to recover message boundaries.",
+  "level": "Easy",
+  "visibility": "practice"
 }

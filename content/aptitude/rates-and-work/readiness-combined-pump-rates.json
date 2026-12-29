@@ -1,0 +1,17 @@
+{
+  "id": "readiness-combined-pump-rates",
+  "track": "Aptitude",
+  "topic": "Rates and work",
+  "title": "Combined pump rates",
+  "prompt": "Two pumps fill a tank in 6 and 12 hours individually. At constant rates, how long do they take together?",
+  "options": [
+    "3 hours",
+    "4 hours",
+    "9 hours",
+    "5 hours"
+  ],
+  "answer": 1,
+  "explanation": "Their combined hourly rate is 1/6 + 1/12 = 1/4 of a tank.",
+  "level": "Medium",
+  "visibility": "assessment"
+}

@@ -1,0 +1,17 @@
+{
+  "id": "readiness-cyclist-speed",
+  "track": "Aptitude",
+  "topic": "Rates and work",
+  "title": "Cyclist speed",
+  "prompt": "A cyclist covers 18 km in 45 minutes. What is the average speed in km/h?",
+  "options": [
+    "13.5",
+    "18",
+    "22.5",
+    "24"
+  ],
+  "answer": 3,
+  "explanation": "45 minutes is 0.75 hours. 18 ÷ 0.75 = 24.",
+  "level": "Easy",
+  "visibility": "assessment"
+}

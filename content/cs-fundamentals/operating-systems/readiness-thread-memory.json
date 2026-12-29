@@ -1,0 +1,17 @@
+{
+  "id": "readiness-thread-memory",
+  "track": "CS fundamentals",
+  "topic": "Operating systems",
+  "title": "Thread memory",
+  "prompt": "Which resource is normally shared by threads in the same process?",
+  "options": [
+    "Stack frames",
+    "Program counter",
+    "Register state",
+    "Heap memory"
+  ],
+  "answer": 3,
+  "explanation": "Threads share the process address space but have separate execution state.",
+  "level": "Easy",
+  "visibility": "assessment"
+}

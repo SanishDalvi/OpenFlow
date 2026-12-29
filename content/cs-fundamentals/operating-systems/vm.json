@@ -11,5 +11,7 @@
     "The disk executes the load"
   ],
   "answer": 1,
-  "explanation": "The hardware raises a page fault. The OS can load the missing page, update the mapping and restart the instruction."
+  "explanation": "The hardware raises a page fault. The OS can load the missing page, update the mapping and restart the instruction.",
+  "level": "Easy",
+  "visibility": "practice"
 }

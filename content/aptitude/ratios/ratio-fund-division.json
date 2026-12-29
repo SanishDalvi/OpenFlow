@@ -11,5 +11,7 @@
     "8,000"
   ],
   "answer": 2,
-  "explanation": "Total ratio parts = 3 + 5 = 8. Each part = $12,000 / 8 = $1,500. The larger share is 5 parts = 5 × $1,500 = $7,500."
+  "explanation": "Total ratio parts = 3 + 5 = 8. Each part = $12,000 / 8 = $1,500. The larger share is 5 parts = 5 × $1,500 = $7,500.",
+  "level": "Easy",
+  "visibility": "practice"
 }

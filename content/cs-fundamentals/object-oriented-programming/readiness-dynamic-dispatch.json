@@ -1,0 +1,17 @@
+{
+  "id": "readiness-dynamic-dispatch",
+  "track": "CS fundamentals",
+  "topic": "Object-oriented programming",
+  "title": "Dynamic dispatch",
+  "prompt": "In Java, a parent reference points to a child instance. Which implementation of an overridden public instance method runs?",
+  "options": [
+    "Always the parent method",
+    "Both automatically",
+    "The child method",
+    "Neither"
+  ],
+  "answer": 2,
+  "explanation": "Dynamic dispatch chooses the override using the runtime class of the object.",
+  "level": "Easy",
+  "visibility": "assessment"
+}

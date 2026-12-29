@@ -1,0 +1,17 @@
+{
+  "id": "concept-fifo",
+  "track": "DSA",
+  "topic": "Stacks and queues",
+  "title": "FIFO order",
+  "prompt": "Enqueue 8, 3 and 6 into an empty FIFO queue. Which value leaves first?",
+  "options": [
+    "8",
+    "3",
+    "6",
+    "The smallest value"
+  ],
+  "answer": 0,
+  "explanation": "A FIFO queue removes the earliest arrival, which is 8.",
+  "level": "Easy",
+  "visibility": "assessment"
+}

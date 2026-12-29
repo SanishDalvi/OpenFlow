@@ -11,5 +11,7 @@
     "15%"
   ],
   "answer": 1,
-  "explanation": "Annual interest is 750/3 = ₹250. Divide 250 by 5,000 to get 0.05, or 5%."
+  "explanation": "Annual interest is 750/3 = ₹250. Divide 250 by 5,000 to get 0.05, or 5%.",
+  "level": "Easy",
+  "visibility": "practice"
 }

@@ -11,5 +11,7 @@
     "D"
   ],
   "answer": 1,
-  "explanation": "After A, B, C, the oldest access is A. The second access to A refreshes it, so the order from least to most recently used becomes B, C, A. Loading D evicts B."
+  "explanation": "After A, B, C, the oldest access is A. The second access to A refreshes it, so the order from least to most recently used becomes B, C, A. Loading D evicts B.",
+  "level": "Hard",
+  "visibility": "practice"
 }

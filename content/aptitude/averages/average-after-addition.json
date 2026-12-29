@@ -11,5 +11,7 @@
     "32.5 km per day"
   ],
   "answer": 1,
-  "explanation": "Over the first four days she rode 4 days × 24 km per day = 96 km. Adding the fifth ride brings the total to 96 km + 34 km = 130 km. Dividing by all five days gives 130 km ÷ 5 days = 26 km per day."
+  "explanation": "Over the first four days she rode 4 days × 24 km per day = 96 km. Adding the fifth ride brings the total to 96 km + 34 km = 130 km. Dividing by all five days gives 130 km ÷ 5 days = 26 km per day.",
+  "level": "Easy",
+  "visibility": "practice"
 }

@@ -1,0 +1,17 @@
+{
+  "id": "company-infosys-minimum-merge-cost",
+  "track": "DSA",
+  "topic": "Algorithm analysis",
+  "title": "Minimum merge cost",
+  "prompt": "Merging two files costs their combined size. What is the lowest total merge cost for sizes 2, 3 and 8?",
+  "options": [
+    "13",
+    "18",
+    "21",
+    "23"
+  ],
+  "answer": 1,
+  "explanation": "Merge 2 and 3 for 5, then 5 and 8 for 13. The total is 18.",
+  "level": "Medium",
+  "visibility": "assessment"
+}

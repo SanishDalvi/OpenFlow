@@ -11,5 +11,7 @@
     "70, 60, 50, 40, 30, 20"
   ],
   "answer": 0,
-  "explanation": "An inorder traversal visits the left subtree, then the node, then the right subtree. From the root 50 it goes left into 30, then left again to 20, which gives 20, 30, 40. It then visits the root 50 and drops into the right subtree, taking 60 before 70. The preorder order would start at 50 and the postorder order would end at 50."
+  "explanation": "An inorder traversal visits the left subtree, then the node, then the right subtree. From the root 50 it goes left into 30, then left again to 20, which gives 20, 30, 40. It then visits the root 50 and drops into the right subtree, taking 60 before 70. The preorder order would start at 50 and the postorder order would end at 50.",
+  "level": "Medium",
+  "visibility": "practice"
 }

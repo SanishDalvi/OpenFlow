@@ -1,0 +1,17 @@
+{
+  "id": "readiness-disjoint-sets",
+  "track": "Aptitude",
+  "topic": "Deduction",
+  "title": "Disjoint sets",
+  "prompt": "No blue card is numbered. Every pass is numbered. Which statement must be true?",
+  "options": [
+    "No pass is blue",
+    "All numbered cards are passes",
+    "All blue cards are passes",
+    "Some passes are blue"
+  ],
+  "answer": 0,
+  "explanation": "A blue pass would have to be both numbered and unnumbered.",
+  "level": "Medium",
+  "visibility": "assessment"
+}

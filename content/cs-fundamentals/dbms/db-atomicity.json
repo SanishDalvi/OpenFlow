@@ -11,5 +11,7 @@
     "Consistency"
   ],
   "answer": 2,
-  "explanation": "Atomicity makes the transaction an indivisible unit. Its changes commit together or are rolled back together."
+  "explanation": "Atomicity makes the transaction an indivisible unit. Its changes commit together or are rolled back together.",
+  "level": "Easy",
+  "visibility": "practice"
 }
