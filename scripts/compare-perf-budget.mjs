@@ -136,6 +136,28 @@ function validateReport(report) {
       Number.isSafeInteger(result.runs) && result.runs > 0,
       `Invalid run count for ${result.route}`,
     );
+    assert(
+      Number.isInteger(result.status) &&
+        result.status >= 200 &&
+        result.status < 300,
+      `Unsuccessful HTTP status for ${result.route}`,
+    );
+
+    assert(
+      Array.isArray(result.samples) &&
+        result.samples.length === result.runs,
+      `Invalid samples for ${result.route}`,
+    );
+
+    for (const sample of result.samples) {
+      assert(
+        object(sample) &&
+          Number.isInteger(sample.status) &&
+          sample.status >= 200 &&
+          sample.status < 300,
+        `Unsuccessful HTTP status in samples for ${result.route}`,
+      );
+    }
   }
 
   for (const route of REQUIRED_ROUTES) {

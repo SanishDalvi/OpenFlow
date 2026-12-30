@@ -187,6 +187,61 @@ npm run perf:budget -- \
   --report=docs/performance/after.json
 ```
 
+
+#### Reproducible synthetic regression example
+
+The repository includes two reports for demonstrating the
+comparison:
+
+- `docs/performance/baseline.json` — actual measurements from
+  a fresh local production build.
+- `docs/performance/example-after.json` — a synthetic
+  regression fixture derived from the baseline, not a real
+  second measurement.
+
+The synthetic fixture deliberately sets the dashboard median
+JavaScript transfer to one byte above its budget.
+
+Check the measured baseline:
+
+```sh
+npm run perf:budget -- \
+  --report=docs/performance/baseline.json
+```
+
+Expected result:
+
+```text
+/dashboard | JS bytes | 292144 | 321359 | PASS
+All performance budgets passed.
+```
+
+Now compare the synthetic regression:
+
+```sh
+npm run perf:budget -- \
+  --report=docs/performance/example-after.json
+```
+
+Expected dashboard result:
+
+```text
+/dashboard | JS bytes | 321360 | 321359 | FAIL
+Performance budget exceeded.
+```
+
+The synthetic comparison exits with status 1, while the
+original baseline comparison exits with status 0.
+
+The synthetic report changes the recorded summary median
+without reproducing new browser measurements. It is intended
+only to demonstrate the comparison command's failure behavior,
+not to represent real observed browser performance.
+
+For a real before/after comparison, generate a new report
+from a fresh production build using the same measurement mode.
+
+
 Keep the original baseline available when investigating a change.
 
 ### Lab versus real-user measurements
