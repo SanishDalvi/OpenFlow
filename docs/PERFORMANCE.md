@@ -82,6 +82,127 @@ LCP and CLS (PerformanceObserver, page not scrolled or clicked), FCP and TTFB. L
 its own lab LCP/CLS, total byte weight and the same throttling profile it uses for its score.
 Raw values for every run are in the JSON files under `docs/performance/`.
 
+## Versioned performance budgets
+
+The project uses a dependency-free comparison CLI to detect
+unexpected increases in transferred JavaScript and request counts.
+
+The baseline report and budget configuration are stored in:
+
+- `docs/performance/baseline.json`
+- `docs/performance/budgets.json`
+
+The initial budgets were derived from a fresh local production
+build using five measurements per route.
+
+### Reproduce the comparison
+
+Build and run the production server:
+
+```sh
+npm ci
+npx playwright install chromium
+npm run build
+npm run start -- --hostname 127.0.0.1 --port 3100
+```
+
+In another terminal:
+
+```sh
+npm run perf:baseline -- \
+  --base=http://127.0.0.1:3100 \
+  --runs=5 \
+  --out=docs/performance/baseline.json
+
+npm run perf:budget
+```
+
+Run deterministic comparison tests:
+
+```sh
+node --test tests/perf-budget.test.mjs
+```
+
+### Initial measured baseline
+
+Unthrottled desktop mode, 1280 × 800 viewport, disabled cache,
+five runs per route.
+
+| Route | Median JS (KiB) | Median requests |
+| --- | ---: | ---: |
+| `/dashboard` | 285.3 | 34 |
+| `/mock` | 271.6 | 31 |
+| `/practice/pair-budget` | 283.0 | 33 |
+
+Exact transferred-byte counts are preserved in baseline.json.
+
+### Budget tolerance
+
+The initial thresholds are derived from the baseline:
+
+- JavaScript bytes: ceil(measured median × 1.10)
+- Requests: ceil(measured median + 3)
+
+This deliberately provides 10% JS headroom and three additional
+requests per route. These are reviewable starting allowances,
+not statistically established confidence intervals.
+
+Do not automatically increase the thresholds to make a failing
+comparison pass. Investigate the changed resources first.
+
+### Comparison behavior
+
+For every required route, the CLI checks:
+
+- `median.jsBytes`
+- `median.requests`
+
+It prints actual values, configured budgets and PASS/FAIL.
+
+The command exits nonzero if a metric exceeds its budget, the
+report is malformed, routes are missing or duplicated, or the
+measurement configurations are incompatible.
+
+The comparison does not gate on LCP, CLS, FCP, TTFB or elapsed time,
+because timing measurements are more sensitive to environmental
+variation.
+
+### Before/after comparison
+
+The saved baseline can be checked with:
+
+```sh
+npm run perf:budget
+```
+
+A subsequent same-mode measurement can be captured separately:
+
+```sh
+npm run perf:baseline -- \
+  --base=http://127.0.0.1:3100 \
+  --runs=5 \
+  --out=docs/performance/after.json
+
+npm run perf:budget -- \
+  --report=docs/performance/after.json
+```
+
+Keep the original baseline available when investigating a change.
+
+### Lab versus real-user measurements
+
+These numbers describe a local production build running in a
+controlled Chromium environment. They are not real-user
+performance data.
+
+Real-world results depend on device capability, geographic
+latency, caching, networks, authentication and third-party
+requests.
+
+The budget comparison is a repeatable regression signal,
+not a replacement for field monitoring or user-experience analysis.
+
+
 ## Results
 
 ### Script, desktop, 1280 × 800, cache disabled, median of 3 runs

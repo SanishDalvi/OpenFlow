@@ -100,6 +100,9 @@ jobs:
         run: node --test tests/review-queue.test.mjs
       - id: js_assessment
         run: npm run test:js-assessment
+      - id: perf_budget
+        name: Validate performance budget comparison tests
+        run: node --test tests/perf-budget.test.mjs
       - id: catalog_release
         run: node --test tests/catalog-release-check.test.mjs
       - id: types
@@ -124,6 +127,7 @@ jobs:
             echo '| Guest progress | ${{ steps.guest.outcome }} |'
             echo '| Spaced repetition review queue | ${{ steps.review_queue.outcome }} |'
             echo '| JavaScript assessment runner | ${{ steps.js_assessment.outcome }} |'
+            echo '| Performance budget comparison tests | ${{ steps.perf_budget.outcome }} |'
             echo '| Production catalogue guard | ${{ steps.catalog_release.outcome }} |'
             echo '| TypeScript | ${{ steps.types.outcome }} |'
             echo '| Production build | ${{ steps.build.outcome }} |'
