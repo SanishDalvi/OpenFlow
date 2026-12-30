@@ -11,5 +11,7 @@
     "12 ms"
   ],
   "answer": 2,
-  "explanation": "Timeline: P1 0-3, P2 3-6, P3 6-9, P1 9-11 (partial), P2 11-14, P2 14-16 (partial). P1 completes at 11 ms, unlike 5 ms under FCFS."
+  "explanation": "Timeline: P1 0-3, P2 3-6, P3 6-9, P1 9-11 (partial), P2 11-14, P2 14-16 (partial). P1 completes at 11 ms, unlike 5 ms under FCFS.",
+  "level": "Medium",
+  "visibility": "practice"
 }
