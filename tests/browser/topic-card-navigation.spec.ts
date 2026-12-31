@@ -40,9 +40,16 @@ for (const width of [360, 1280]) {
       await expect(nav.getByRole("link", { name: `${track.track} library` })).toHaveAttribute("href", `/dashboard?track=${encodeURIComponent(track.track)}`);
       expect((await back.boundingBox())!.height).toBeGreaterThanOrEqual(44);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
-      await back.click();
+      await back.focus();
+      await expect(back).toBeFocused();
+      await page.keyboard.press("Enter");
       await expect(page).toHaveURL(new RegExp(`/tracks/${track.slug}#${topicAnchor(topic)}$`));
-      await expect(page.locator(`#${topicAnchor(topic)}`)).toBeInViewport();
+      const returnedTopic = page.locator(`#${topicAnchor(topic)}`);
+      await expect(returnedTopic).toBeInViewport();
+      await expect(returnedTopic).toBeFocused();
+      await expect(returnedTopic).toHaveCSS("outline-width", "3px");
+      await page.keyboard.press("Tab");
+      await expect(returnedTopic.getByRole("link").first()).toBeFocused();
     });
   }
 }

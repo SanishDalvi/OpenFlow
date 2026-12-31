@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getTrackTopics, learningTracks } from "@/lib/learning-tracks";
 import { TrackHero } from "@/components/tracks/TrackHero";
 import { TopicCard } from "@/components/tracks/TopicCard";
+import { TopicHashFocus } from "@/components/tracks/TopicHashFocus";
 import styles from "@/components/tracks/TopicCard.module.css";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -34,6 +35,7 @@ export default async function TrackPage({ params }: Props) {
         <div className={styles.grid}>
           {topics.map(topic => <TopicCard key={topic.title} topic={topic} />)}
         </div>
+        <TopicHashFocus />
       </section>
     </main>
   );

@@ -13,7 +13,7 @@ export function TopicCard({ topic }: { topic: { title: string; questions: Questi
   const count = topic.questions.length;
 
   return (
-    <article id={anchor} aria-labelledby={`${anchor}-title`} className={styles.card}>
+    <article id={anchor} tabIndex={-1} aria-labelledby={`${anchor}-title`} className={styles.card}>
       <div className={styles.header}>
         <span className={styles.icon}>
           <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
