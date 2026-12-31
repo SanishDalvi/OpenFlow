@@ -260,13 +260,46 @@ test("rejects missing individual sample metrics", () => {
 });
 
 test("rejects non-integer individual sample metrics", () => {
-  const { report, budgets } = fixtures();
+  for (const field of ["jsBytes", "requests"]) {
+    const { report, budgets } = fixtures();
+    report.results[0].samples[1][field] = 2.5;
 
-  report.results[0].samples[1].jsBytes = 100.5;
-  report.results[1].samples[2].requests = 2.5;
+    const result = run(report, budgets);
+
+    assert.equal(result.status, 1);
+    assert.match(
+      result.stderr,
+      new RegExp(`Invalid sample\\.${field} for /dashboard`),
+    );
+  }
+});
+
+test("reports the field and route for an invalid request median", () => {
+  const { report, budgets } = fixtures();
+  report.results[0].median.requests = -1;
 
   const result = run(report, budgets);
 
   assert.equal(result.status, 1);
-  assert.match(result.stderr, /Invalid sample.jsBytes/);
+  assert.match(
+    result.stderr,
+    /Invalid median\.requests for \/dashboard/,
+  );
+});
+
+test("accepts half-integer request medians from even run counts", () => {
+  const { report, budgets } = fixtures();
+  const route = report.results[0];
+
+  route.runs = 4;
+  route.samples = Array.from({ length: 4 }, (_, index) => ({
+    status: 200,
+    jsBytes: 100000,
+    requests: index < 2 ? 30 : 31,
+  }));
+  route.median.requests = 30.5;
+
+  const result = run(report, budgets);
+
+  assert.equal(result.status, 0, result.stderr);
 });

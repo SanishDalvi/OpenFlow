@@ -127,10 +127,10 @@ function validateReport(report) {
       `Invalid median.jsBytes for ${result.route}`,
     );
     assert(
-      Number.isFinite(result.median.requests) &&
-        result.median.requests >= 0 &&
-        Number.isSafeInteger(result.median.requests * 2) &&
-      `Invalid median.requests for ${result.route}`,
+        Number.isFinite(result.median.requests) &&
+            result.median.requests >= 0 &&
+            Number.isSafeInteger(result.median.requests * 2),
+        `Invalid median.requests for ${result.route}`,
     );
     assert(
       Number.isSafeInteger(result.runs) && result.runs > 0,
