@@ -248,3 +248,90 @@ test("mobile list navigation remains usable after keyboard track selection", asy
   await practice.click();
   await expect(page).toHaveURL(new URL(href!, page.url()).href);
 });
+
+test("modified tab navigation keys remain available to the browser", async ({
+  page,
+}) => {
+  await page.goto("/knowledge-graph");
+  await expect(page.getByTestId("branded-loader")).toHaveCount(0);
+
+  const dsa = page.getByRole("tab", { name: "DSA", exact: true });
+  await dsa.focus();
+
+  for (const modifier of ["altKey", "ctrlKey", "metaKey"] as const) {
+    for (const key of ["ArrowLeft", "ArrowRight", "Home", "End"]) {
+      const prevented = await dsa.evaluate(
+        (element, options) => {
+          const event = new KeyboardEvent("keydown", {
+            key: options.key,
+            [options.modifier]: true,
+            bubbles: true,
+            cancelable: true,
+          });
+
+          element.dispatchEvent(event);
+          return event.defaultPrevented;
+        },
+        { key, modifier },
+      );
+
+      expect(prevented).toBe(false);
+      await expect(dsa).toBeFocused();
+      await expectActiveTrack(page, "DSA");
+    }
+  }
+});
+
+test("switching tracks during a drag does not pan the new graph on hover", async ({
+  page,
+}) => {
+  await page.goto("/knowledge-graph");
+  await expect(page.getByTestId("branded-loader")).toHaveCount(0);
+
+  const graph = page.getByRole("img", {
+    name: "DSA knowledge dependency graph",
+  });
+  await expect(graph).toBeVisible();
+
+  const bounds = await graph.boundingBox();
+  if (!bounds) throw new Error("Graph has no bounding box");
+
+  const transform = graph.locator(":scope > g");
+  const beforeDrag = await transform.getAttribute("transform");
+
+  // Begin a real pointer drag in the canvas's empty top-left margin.
+  await page.mouse.move(bounds.x + 4, bounds.y + 4);
+  await page.mouse.down();
+
+  try {
+    await page.mouse.move(bounds.x + 24, bounds.y + 24);
+    await expect(transform).not.toHaveAttribute("transform", beforeDrag!);
+
+    // Switch tracks while the pointer is still held down.
+    const dsa = page.getByRole("tab", { name: "DSA", exact: true });
+    await dsa.focus();
+    await dsa.press("ArrowRight");
+    await expectActiveTrack(page, "Aptitude");
+
+    // Release outside the replacement canvas.
+    await page.mouse.move(0, 0);
+    await page.mouse.up();
+
+    const nextGraph = page.getByRole("img", {
+      name: "Aptitude knowledge dependency graph",
+    });
+    const nextTransform = nextGraph.locator(":scope > g");
+    await expect(nextGraph).toBeVisible();
+
+    const stationary = await nextTransform.getAttribute("transform");
+    const nextBounds = await nextGraph.boundingBox();
+    if (!nextBounds) throw new Error("Replacement graph has no bounding box");
+
+    await page.mouse.move(nextBounds.x + 30, nextBounds.y + 30);
+    await page.mouse.move(nextBounds.x + 60, nextBounds.y + 50);
+
+    await expect(nextTransform).toHaveAttribute("transform", stationary!);
+  } finally {
+    await page.mouse.up();
+  }
+});

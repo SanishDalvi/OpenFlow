@@ -129,6 +129,7 @@ export default function KnowledgeGraph() {
   }, [allGraph.nodes, query]);
 
   function resetView() {
+    dragRef.current = null;
     setZoom(1);
     setPan({ x: 0, y: 0 });
   }
@@ -143,6 +144,9 @@ export default function KnowledgeGraph() {
     event: React.KeyboardEvent<HTMLButtonElement>,
     index: number,
   ) {
+
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+
     let nextIndex: number;
 
     switch (event.key) {
