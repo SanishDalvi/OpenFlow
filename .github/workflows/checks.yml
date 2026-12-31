@@ -1,12 +1,14 @@
 name: Checks
 on:
   push:
+    # Feature branches are verified through their pull requests.
+    branches: [main]
   pull_request:
     # Label changes are handled by wocs-scoring.yml. Do not emit skipped
     # required jobs that could replace a failed result on the same commit.
     types: [opened, reopened, synchronize, edited, ready_for_review]
 concurrency:
-  # Keep pushes independent, including every production branch validation.
+  # Keep every main-branch push independent of pull request validation.
   group: openflow-checks-${{ github.event.pull_request.number || github.run_id }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 permissions:
