@@ -2,7 +2,13 @@ name: Checks
 on:
   push:
   pull_request:
-    types: [opened, reopened, synchronize, edited, ready_for_review, labeled, unlabeled]
+    # Label changes are handled by wocs-scoring.yml. Do not emit skipped
+    # required jobs that could replace a failed result on the same commit.
+    types: [opened, reopened, synchronize, edited, ready_for_review]
+concurrency:
+  # Keep pushes independent, including every production branch validation.
+  group: openflow-checks-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 permissions:
   contents: read
 jobs:
@@ -29,9 +35,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
   database-access:
-    # Like verify, runs on every event so a label-only run cannot skip it.
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     env:
       SUPABASE_CLI: supabase@3.6.0
     steps:
@@ -41,33 +46,53 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
-      - name: Start disposable Supabase database and apply migrations
-        run: npx --yes "$SUPABASE_CLI" start
+      - name: Start isolated disposable Supabase database and apply migrations
+        run: |
+          set -o pipefail
+          for attempt in 1 2; do
+            project_id="openflow-ci-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-${attempt}"
+            python3 -I scripts/prepare_ci_supabase.py "$project_id"
+            printf 'SUPABASE_PROJECT_ID=%s\nSUPABASE_DB_CONTAINER=supabase_db_%s\n' "$project_id" "$project_id" >> "$GITHUB_ENV"
+            log="$RUNNER_TEMP/supabase-start-$attempt.log"
+            if npx --yes "$SUPABASE_CLI" start 2>&1 | tee "$log"; then
+              exit 0
+            fi
+            if [[ "$attempt" == 2 ]] || ! grep -Eiq 'rate exceeded|toomanyrequests|too many requests|address already in use|port is already allocated' "$log"; then
+              exit 1
+            fi
+            echo "Transient registry or port conflict; retry once with a fresh isolated instance"
+            npx --yes "$SUPABASE_CLI" stop --project-id "$project_id" --no-backup
+            sleep 10
+          done
+          exit 1
       - name: Confirm exact migration versions were applied
         run: |
           expected=$(find supabase/migrations -maxdepth 1 -name '*.sql' -printf '%f\n' | cut -d_ -f1 | LC_ALL=C sort)
-          applied=$(docker exec supabase_db_openflow psql -U postgres -d postgres -XAtq -v ON_ERROR_STOP=1 \
+          applied=$(docker exec "$SUPABASE_DB_CONTAINER" psql -U postgres -d postgres -XAtq -v ON_ERROR_STOP=1 \
             -c 'select version from supabase_migrations.schema_migrations' | LC_ALL=C sort)
           diff -u <(printf '%s\n' "$expected") <(printf '%s\n' "$applied")
           echo "Applied all repository migration versions"
       - name: Synchronize current catalogue in disposable database
         run: |
           python3 scripts/build_practice_answer_catalog.py > "$RUNNER_TEMP/practice-answer-catalog.sql"
-          docker exec -i supabase_db_openflow psql -U postgres -d postgres -X -v ON_ERROR_STOP=1 < "$RUNNER_TEMP/practice-answer-catalog.sql"
+          docker exec -i "$SUPABASE_DB_CONTAINER" psql -U postgres -d postgres -X -v ON_ERROR_STOP=1 < "$RUNNER_TEMP/practice-answer-catalog.sql"
       - name: Run post-migration ownership, study, review and catalogue checks
         env:
           OPENFLOW_DISPOSABLE_DB: '1'
-        run: bash scripts/run-db-tests.sh docker exec -i supabase_db_openflow psql -U postgres -d postgres
+        run: bash scripts/run-db-tests.sh docker exec -i "$SUPABASE_DB_CONTAINER" psql -U postgres -d postgres
       - name: Show database logs
         if: failure()
-        run: docker logs --tail 200 supabase_db_openflow
+        run: |
+          if [[ -n "${SUPABASE_DB_CONTAINER:-}" ]]; then
+            docker logs --tail 200 "$SUPABASE_DB_CONTAINER" || true
+          fi
       - name: Remove disposable database
         if: always()
-        run: npx --yes "$SUPABASE_CLI" stop --no-backup
+        run: |
+          if [[ -n "${SUPABASE_PROJECT_ID:-}" ]]; then
+            npx --yes "$SUPABASE_CLI" stop --project-id "$SUPABASE_PROJECT_ID" --no-backup
+          fi
   verify:
-    # Runs on every event, including label-only ones: skipping it on
-    # labeled/unlabeled events could let a skipped job satisfy or obscure
-    # a previously failed required verification check.
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
