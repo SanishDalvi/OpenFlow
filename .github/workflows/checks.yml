@@ -2,7 +2,13 @@ name: Checks
 on:
   push:
   pull_request:
-    types: [opened, reopened, synchronize, edited, ready_for_review, labeled, unlabeled]
+    # Label changes are handled by wocs-scoring.yml. Do not emit skipped
+    # required jobs that could replace a failed result on the same commit.
+    types: [opened, reopened, synchronize, edited, ready_for_review]
+concurrency:
+  # Keep pushes independent, including every production branch validation.
+  group: openflow-checks-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 permissions:
   contents: read
 jobs:
@@ -29,7 +35,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
   database-access:
-    # Like verify, runs on every event so a label-only run cannot skip it.
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -65,9 +70,6 @@ jobs:
         if: always()
         run: npx --yes "$SUPABASE_CLI" stop --no-backup
   verify:
-    # Runs on every event, including label-only ones: skipping it on
-    # labeled/unlabeled events could let a skipped job satisfy or obscure
-    # a previously failed required verification check.
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
