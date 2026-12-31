@@ -39,7 +39,7 @@ test("notes move only on save, survive a new session and reject stale edits", as
   await page.goto("/account?signed-in");
   await page.evaluate(({ id, legacy }) => localStorage.setItem("openflow.mistakes.v1:learner-1:" + id, JSON.stringify(legacy)), { id, legacy });
   await page.goto("/mistakes?signed-in");
-  await expect(page.getByText(/Browser-only note/)).toBeVisible();
+  await expect(page.getByText("Browser-only note. Edit and save to move it to your account.", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Edit note" }).click();
   await page.locator("textarea").fill("Account correction");
   await page.getByRole("button", { name: "Save mistake" }).click();

@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "description": "OpenFlow local production desktop performance budgets",
+  "source": {
+    "generatedAt": "2026-12-30T22:10:49.561Z",
+    "runsPerRoute": 5,
+    "jsHeadroomPercent": 10,
+    "requestHeadroom": 3
+  },
+  "mode": {
+    "throttle": {
+      "cpuSlowdown": 1,
+      "network": "unthrottled"
+    },
+    "viewport": {
+      "width": 1280,
+      "height": 800,
+      "deviceScaleFactor": 1
+    },
+    "cache": "disabled through CDP Network.setCacheDisabled, fresh browser context per run"
+  },
+  "routes": {
+    "/dashboard": {
+      "jsBytes": 321359,
+      "requests": 37
+    },
+    "/mock": {
+      "jsBytes": 305876,
+      "requests": 34
+    },
+    "/practice/pair-budget": {
+      "jsBytes": 318823,
+      "requests": 36
+    }
+  }
+}
