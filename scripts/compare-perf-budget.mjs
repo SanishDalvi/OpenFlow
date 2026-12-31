@@ -1,4 +1,3 @@
-
 import { readFile } from "node:fs/promises";
 import { isDeepStrictEqual } from "node:util";
 
@@ -129,7 +128,8 @@ function validateReport(report) {
     );
     assert(
       Number.isFinite(result.median.requests) &&
-        result.median.requests >= 0,
+        result.median.requests >= 0 &&
+        Number.isSafeInteger(result.median.requests * 2) &&
       `Invalid median.requests for ${result.route}`,
     );
     assert(
@@ -150,13 +150,23 @@ function validateReport(report) {
     );
 
     for (const sample of result.samples) {
-      assert(
+    assert(
         object(sample) &&
-          Number.isInteger(sample.status) &&
-          sample.status >= 200 &&
-          sample.status < 300,
+        Number.isInteger(sample.status) &&
+        sample.status >= 200 &&
+        sample.status < 300,
         `Unsuccessful HTTP status in samples for ${result.route}`,
-      );
+    );
+
+    assert(
+        nonnegativeInteger(sample.jsBytes),
+        `Invalid sample.jsBytes for ${result.route}`,
+    );
+
+    assert(
+        nonnegativeInteger(sample.requests),
+        `Invalid sample.requests for ${result.route}`,
+    );
     }
   }
 

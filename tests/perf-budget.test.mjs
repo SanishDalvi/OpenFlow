@@ -220,3 +220,53 @@ test("rejects missing sample status", () => {
     /Unsuccessful HTTP status in samples/,
   );
 });
+
+test("rejects negative JavaScript bytes in an individual sample", () => {
+  const { report, budgets } = fixtures();
+
+  report.results[0].samples[2].jsBytes = -1;
+
+  const result = run(report, budgets);
+
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /Invalid sample.jsBytes/);
+});
+
+test("rejects negative request counts in an individual sample", () => {
+  const { report, budgets } = fixtures();
+
+  report.results[1].samples[3].requests = -1;
+
+  const result = run(report, budgets);
+
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /Invalid sample.requests/);
+});
+
+test("rejects missing individual sample metrics", () => {
+  for (const field of ["jsBytes", "requests"]) {
+    const { report, budgets } = fixtures();
+
+    delete report.results[0].samples[1][field];
+
+    const result = run(report, budgets);
+
+    assert.equal(result.status, 1);
+    assert.match(
+      result.stderr,
+      new RegExp(`Invalid sample\\.${field}`),
+    );
+  }
+});
+
+test("rejects non-integer individual sample metrics", () => {
+  const { report, budgets } = fixtures();
+
+  report.results[0].samples[1].jsBytes = 100.5;
+  report.results[1].samples[2].requests = 2.5;
+
+  const result = run(report, budgets);
+
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /Invalid sample.jsBytes/);
+});
