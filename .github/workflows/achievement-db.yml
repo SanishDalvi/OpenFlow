@@ -1,6 +1,7 @@
 name: Achievement and study database checks
 on:
   push:
+    branches: [main]
     paths:
       - 'supabase/migrations/**'
       - 'supabase/tests/**'
