@@ -1,0 +1,693 @@
+{
+  "generatedAt": "2026-12-30T22:10:49.561Z",
+  "base": "http://127.0.0.1:3100",
+  "node": "v25.8.2",
+  "throttle": {
+    "cpuSlowdown": 1,
+    "network": "unthrottled"
+  },
+  "viewport": {
+    "width": 1280,
+    "height": 800,
+    "deviceScaleFactor": 1
+  },
+  "cache": "disabled through CDP Network.setCacheDisabled, fresh browser context per run",
+  "note": "Lab measurements from one machine; not real-user data.",
+  "results": [
+    {
+      "route": "/dashboard",
+      "url": "http://127.0.0.1:3100/dashboard",
+      "runs": 5,
+      "status": 200,
+      "median": {
+        "requests": 34,
+        "transferredBytes": 332431,
+        "jsRequests": 15,
+        "jsBytes": 292144,
+        "lcp": 104,
+        "cls": 0.0145,
+        "fcp": 104,
+        "ttfb": 14.2
+      },
+      "ranges": {
+        "jsBytes": [
+          253830,
+          292144
+        ],
+        "lcp": [
+          0,
+          128
+        ],
+        "cls": [
+          0,
+          0.0239
+        ]
+      },
+      "largestScripts": [
+        {
+          "url": "/_next/static/chunks/1w998bag4a2ul.js",
+          "bytes": 72705
+        },
+        {
+          "url": "/_next/static/chunks/1wl75wbbijjkj.js",
+          "bytes": 65914
+        },
+        {
+          "url": "/_next/static/chunks/2ocliyw3y2m_-.js",
+          "bytes": 47942
+        },
+        {
+          "url": "/_next/static/chunks/3--wi57h16pf-.js",
+          "bytes": 36071
+        },
+        {
+          "url": "/_next/static/chunks/2mq-pu4_mzyzw.js",
+          "bytes": 8081
+        }
+      ],
+      "lcpElement": "",
+      "samples": [
+        {
+          "status": 200,
+          "requests": 13,
+          "transferredBytes": 268044,
+          "jsRequests": 10,
+          "jsBytes": 253830,
+          "largestScripts": [
+            {
+              "url": "/_next/static/chunks/1w998bag4a2ul.js",
+              "bytes": 72705
+            },
+            {
+              "url": "/_next/static/chunks/1wl75wbbijjkj.js",
+              "bytes": 65914
+            },
+            {
+              "url": "/_next/static/chunks/2ocliyw3y2m_-.js",
+              "bytes": 47942
+            },
+            {
+              "url": "/_next/static/chunks/3--wi57h16pf-.js",
+              "bytes": 36071
+            },
+            {
+              "url": "/_next/static/chunks/2mq-pu4_mzyzw.js",
+              "bytes": 8081
+            }
+          ],
+          "lcp": 0,
+          "lcpElement": "",
+          "cls": 0,
+          "fcp": 0,
+          "ttfb": 141.19999998807907
+        },
+        {
+          "status": 200,
+          "requests": 34,
+          "transferredBytes": 332431,
+          "jsRequests": 15,
+          "jsBytes": 292144,
+          "largestScripts": [
+            {
+              "url": "/_next/static/chunks/1w998bag4a2ul.js",
+              "bytes": 72705
+            },
+            {
+              "url": "/_next/static/chunks/1wl75wbbijjkj.js",
+              "bytes": 65914
+            },
+            {
+              "url": "/_next/static/chunks/2ocliyw3y2m_-.js",
+              "bytes": 47942
+            },
+            {
+              "url": "/_next/static/chunks/3--wi57h16pf-.js",
+              "bytes": 36071
+            },
+            {
+              "url": "/_next/static/chunks/232lervb-cmzz.js",
+              "bytes": 15977
+            }
+          ],
+          "lcp": 128,
+          "lcpElement": "h1",
+          "cls": 0.02393885247707367,
+          "fcp": 128,
+          "ttfb": 20.600000008940697
+        },
+        {
+          "status": 200,
+          "requests": 34,
+          "transferredBytes": 332431,
+          "jsRequests": 15,
+          "jsBytes": 292144,
+          "largestScripts": [
+            {
+              "url": "/_next/static/chunks/1w998bag4a2ul.js",
+              "bytes": 72705
+            },
+            {
+              "url": "/_next/static/chunks/1wl75wbbijjkj.js",
+              "bytes": 65914
+            },
+            {
+              "url": "/_next/static/chunks/2ocliyw3y2m_-.js",
+              "bytes": 47942
+            },
+            {
+              "url": "/_next/static/chunks/3--wi57h16pf-.js",
+              "bytes": 36071
+            },
+            {
+              "url": "/_next/static/chunks/232lervb-cmzz.js",
+              "bytes": 15977
+            }
+          ],
+          "lcp": 104,
+          "lcpElement": "h1",
+          "cls": 0.014530927109718322,
+          "fcp": 104,
+          "ttfb": 14.200000002980232
+        },
+        {
+          "status": 200,
+          "requests": 34,
+          "transferredBytes": 332431,
+          "jsRequests": 15,
+          "jsBytes": 292144,
+          "largestScripts": [
+            {
+              "url": "/_next/static/chunks/1w998bag4a2ul.js",
+              "bytes": 72705
+            },
+            {
+              "url": "/_next/static/chunks/1wl75wbbijjkj.js",
+              "bytes": 65914
+            },
+            {
+              "url": "/_next/static/chunks/2ocliyw3y2m_-.js",
+              "bytes": 47942
+            },
+            {
+              "url": "/_next/static/chunks/3--wi57h16pf-.js",
+              "bytes": 36071
+            },
+            {
+              "url": "/_next/static/chunks/232lervb-cmzz.js",
+              "bytes": 15977
+            }
+          ],
+          "lcp": 104,
+          "lcpElement": "h1",
+          "cls": 0.014530927109718322,
+          "fcp": 104,
+          "ttfb": 11.299999997019768
+        },
+        {
+          "status": 200,
+          "requests": 34,
+          "transferredBytes": 332431,
+          "jsRequests": 15,
+          "jsBytes": 292144,
+          "largestScripts": [
+            {
+              "url": "/_next/static/chunks/1w998bag4a2ul.js",
+              "bytes": 72705
+            },
+            {
+              "url": "/_next/static/chunks/1wl75wbbijjkj.js",
+              "bytes": 65914
+            },
+            {
+              "url": "/_next/static/chunks/2ocliyw3y2m_-.js",
+              "bytes": 47942
+            },
+            {
+              "url": "/_next/static/chunks/3--wi57h16pf-.js",
+              "bytes": 36071
+            },
+            {
+              "url": "/_next/static/chunks/232lervb-cmzz.js",
+              "bytes": 15977
+            }
+          ],
+          "lcp": 84,
+          "lcpElement": "h1",
+          "cls": 0.014530927109718322,
+          "fcp": 84,
+          "ttfb": 11.400000005960464
+        }
+      ]
+    },
+    {
+      "route": "/mock",
+      "url": "http://127.0.0.1:3100/mock",
+      "runs": 5,
+      "status": 200,
+      "median": {
+        "requests": 31,
+        "transferredBytes": 311850,
+        "jsRequests": 13,
+        "jsBytes": 278069,
+        "lcp": 56,
+        "cls": 0.0003,
+        "fcp": 56,
+        "ttfb": 4.1
+      },
+      "ranges": {
+        "jsBytes": [
+          278069,
+          278069
+        ],
+        "lcp": [
+          52,
+          72
+        ],
+        "cls": [
+          0.0003,
+          0.0003
+        ]
+      },
+      "largestScripts": [
+        {
+          "url": "/_next/static/chunks/1w998bag4a2ul.js",
+          "bytes": 72705
+        },
+        {
+          "url": "/_next/static/chunks/1wl75wbbijjkj.js",
+          "bytes": 65914
+        },
+        {
+          "url": "/_next/static/chunks/2ocliyw3y2m_-.js",
+          "bytes": 47942
+        },
+        {
+          "url": "/_next/static/chunks/3--wi57h16pf-.js",
+          "bytes": 36071
+        },
+        {
+          "url": "/_next/static/chunks/232lervb-cmzz.js",
+          "bytes": 15977
+        }
+      ],
+      "lcpElement": "h1",
+      "samples": [
+        {
+          "status": 200,
+          "requests": 31,
+          "transferredBytes": 311851,
+          "jsRequests": 13,
+          "jsBytes": 278069,
+          "largestScripts": [
+            {
+              "url": "/_next/static/chunks/1w998bag4a2ul.js",
+              "bytes": 72705
+            },
+            {
+              "url": "/_next/static/chunks/1wl75wbbijjkj.js",
+              "bytes": 65914
+            },
+            {
+              "url": "/_next/static/chunks/2ocliyw3y2m_-.js",
+              "bytes": 47942
+            },
+            {
+              "url": "/_next/static/chunks/3--wi57h16pf-.js",
+              "bytes": 36071
+            },
+            {
+              "url": "/_next/static/chunks/232lervb-cmzz.js",
+              "bytes": 15977
+            }
+          ],
+          "lcp": 72,
+          "lcpElement": "h1",
+          "cls": 0.0002501646041870117,
+          "fcp": 72,
+          "ttfb": 6.0999999940395355
+        },
+        {
+          "status": 200,
+          "requests": 31,
+          "transferredBytes": 311851,
+          "jsRequests": 13,
+          "jsBytes": 278069,
+          "largestScripts": [
+            {
+              "url": "/_next/static/chunks/1w998bag4a2ul.js",
+              "bytes": 72705
+            },
+            {
+              "url": "/_next/static/chunks/1wl75wbbijjkj.js",
+              "bytes": 65914
+            },
+            {
+              "url": "/_next/static/chunks/2ocliyw3y2m_-.js",
+              "bytes": 47942
+            },
+            {
+              "url": "/_next/static/chunks/3--wi57h16pf-.js",
+              "bytes": 36071
+            },
+            {
+              "url": "/_next/static/chunks/232lervb-cmzz.js",
+              "bytes": 15977
+            }
+          ],
+          "lcp": 52,
+          "lcpElement": "h1",
+          "cls": 0.0002501646041870117,
+          "fcp": 52,
+          "ttfb": 4
+        },
+        {
+          "status": 200,
+          "requests": 31,
+          "transferredBytes": 311850,
+          "jsRequests": 13,
+          "jsBytes": 278069,
+          "largestScripts": [
+            {
+              "url": "/_next/static/chunks/1w998bag4a2ul.js",
+              "bytes": 72705
+            },
+            {
+              "url": "/_next/static/chunks/1wl75wbbijjkj.js",
+              "bytes": 65914
+            },
+            {
+              "url": "/_next/static/chunks/2ocliyw3y2m_-.js",
+              "bytes": 47942
+            },
+            {
+              "url": "/_next/static/chunks/3--wi57h16pf-.js",
+              "bytes": 36071
+            },
+            {
+              "url": "/_next/static/chunks/232lervb-cmzz.js",
+              "bytes": 15977
+            }
+          ],
+          "lcp": 52,
+          "lcpElement": "h1",
+          "cls": 0.0002501646041870117,
+          "fcp": 52,
+          "ttfb": 4.0999999940395355
+        },
+        {
+          "status": 200,
+          "requests": 31,
+          "transferredBytes": 311849,
+          "jsRequests": 13,
+          "jsBytes": 278069,
+          "largestScripts": [
+            {
+              "url": "/_next/static/chunks/1w998bag4a2ul.js",
+              "bytes": 72705
+            },
+            {
+              "url": "/_next/static/chunks/1wl75wbbijjkj.js",
+              "bytes": 65914
+            },
+            {
+              "url": "/_next/static/chunks/2ocliyw3y2m_-.js",
+              "bytes": 47942
+            },
+            {
+              "url": "/_next/static/chunks/3--wi57h16pf-.js",
+              "bytes": 36071
+            },
+            {
+              "url": "/_next/static/chunks/232lervb-cmzz.js",
+              "bytes": 15977
+            }
+          ],
+          "lcp": 56,
+          "lcpElement": "h1",
+          "cls": 0.0002501646041870117,
+          "fcp": 56,
+          "ttfb": 3.2999999970197678
+        },
+        {
+          "status": 200,
+          "requests": 31,
+          "transferredBytes": 311850,
+          "jsRequests": 13,
+          "jsBytes": 278069,
+          "largestScripts": [
+            {
+              "url": "/_next/static/chunks/1w998bag4a2ul.js",
+              "bytes": 72705
+            },
+            {
+              "url": "/_next/static/chunks/1wl75wbbijjkj.js",
+              "bytes": 65914
+            },
+            {
+              "url": "/_next/static/chunks/2ocliyw3y2m_-.js",
+              "bytes": 47942
+            },
+            {
+              "url": "/_next/static/chunks/3--wi57h16pf-.js",
+              "bytes": 36071
+            },
+            {
+              "url": "/_next/static/chunks/232lervb-cmzz.js",
+              "bytes": 15977
+            }
+          ],
+          "lcp": 56,
+          "lcpElement": "h1",
+          "cls": 0.0002501646041870117,
+          "fcp": 56,
+          "ttfb": 5.299999997019768
+        }
+      ]
+    },
+    {
+      "route": "/practice/pair-budget",
+      "url": "http://127.0.0.1:3100/practice/pair-budget",
+      "runs": 5,
+      "status": 200,
+      "median": {
+        "requests": 33,
+        "transferredBytes": 325887,
+        "jsRequests": 14,
+        "jsBytes": 289839,
+        "lcp": 88,
+        "cls": 0.0003,
+        "fcp": 88,
+        "ttfb": 5
+      },
+      "ranges": {
+        "jsBytes": [
+          289839,
+          289839
+        ],
+        "lcp": [
+          88,
+          136
+        ],
+        "cls": [
+          0.0003,
+          0.0003
+        ]
+      },
+      "largestScripts": [
+        {
+          "url": "/_next/static/chunks/1w998bag4a2ul.js",
+          "bytes": 72705
+        },
+        {
+          "url": "/_next/static/chunks/1wl75wbbijjkj.js",
+          "bytes": 65914
+        },
+        {
+          "url": "/_next/static/chunks/2ocliyw3y2m_-.js",
+          "bytes": 47942
+        },
+        {
+          "url": "/_next/static/chunks/3--wi57h16pf-.js",
+          "bytes": 36071
+        },
+        {
+          "url": "/_next/static/chunks/232lervb-cmzz.js",
+          "bytes": 15977
+        }
+      ],
+      "lcpElement": "h1",
+      "samples": [
+        {
+          "status": 200,
+          "requests": 33,
+          "transferredBytes": 325887,
+          "jsRequests": 14,
+          "jsBytes": 289839,
+          "largestScripts": [
+            {
+              "url": "/_next/static/chunks/1w998bag4a2ul.js",
+              "bytes": 72705
+            },
+            {
+              "url": "/_next/static/chunks/1wl75wbbijjkj.js",
+              "bytes": 65914
+            },
+            {
+              "url": "/_next/static/chunks/2ocliyw3y2m_-.js",
+              "bytes": 47942
+            },
+            {
+              "url": "/_next/static/chunks/3--wi57h16pf-.js",
+              "bytes": 36071
+            },
+            {
+              "url": "/_next/static/chunks/232lervb-cmzz.js",
+              "bytes": 15977
+            }
+          ],
+          "lcp": 136,
+          "lcpElement": "h1",
+          "cls": 0.0002501646041870117,
+          "fcp": 136,
+          "ttfb": 17.200000002980232
+        },
+        {
+          "status": 200,
+          "requests": 33,
+          "transferredBytes": 325887,
+          "jsRequests": 14,
+          "jsBytes": 289839,
+          "largestScripts": [
+            {
+              "url": "/_next/static/chunks/1w998bag4a2ul.js",
+              "bytes": 72705
+            },
+            {
+              "url": "/_next/static/chunks/1wl75wbbijjkj.js",
+              "bytes": 65914
+            },
+            {
+              "url": "/_next/static/chunks/2ocliyw3y2m_-.js",
+              "bytes": 47942
+            },
+            {
+              "url": "/_next/static/chunks/3--wi57h16pf-.js",
+              "bytes": 36071
+            },
+            {
+              "url": "/_next/static/chunks/232lervb-cmzz.js",
+              "bytes": 15977
+            }
+          ],
+          "lcp": 104,
+          "lcpElement": "h1",
+          "cls": 0.0002501646041870117,
+          "fcp": 104,
+          "ttfb": 4.899999991059303
+        },
+        {
+          "status": 200,
+          "requests": 33,
+          "transferredBytes": 325888,
+          "jsRequests": 14,
+          "jsBytes": 289839,
+          "largestScripts": [
+            {
+              "url": "/_next/static/chunks/1w998bag4a2ul.js",
+              "bytes": 72705
+            },
+            {
+              "url": "/_next/static/chunks/1wl75wbbijjkj.js",
+              "bytes": 65914
+            },
+            {
+              "url": "/_next/static/chunks/2ocliyw3y2m_-.js",
+              "bytes": 47942
+            },
+            {
+              "url": "/_next/static/chunks/3--wi57h16pf-.js",
+              "bytes": 36071
+            },
+            {
+              "url": "/_next/static/chunks/232lervb-cmzz.js",
+              "bytes": 15977
+            }
+          ],
+          "lcp": 88,
+          "lcpElement": "h1",
+          "cls": 0.0002501646041870117,
+          "fcp": 88,
+          "ttfb": 5.0999999940395355
+        },
+        {
+          "status": 200,
+          "requests": 33,
+          "transferredBytes": 325889,
+          "jsRequests": 14,
+          "jsBytes": 289839,
+          "largestScripts": [
+            {
+              "url": "/_next/static/chunks/1w998bag4a2ul.js",
+              "bytes": 72705
+            },
+            {
+              "url": "/_next/static/chunks/1wl75wbbijjkj.js",
+              "bytes": 65914
+            },
+            {
+              "url": "/_next/static/chunks/2ocliyw3y2m_-.js",
+              "bytes": 47942
+            },
+            {
+              "url": "/_next/static/chunks/3--wi57h16pf-.js",
+              "bytes": 36071
+            },
+            {
+              "url": "/_next/static/chunks/232lervb-cmzz.js",
+              "bytes": 15977
+            }
+          ],
+          "lcp": 88,
+          "lcpElement": "h1",
+          "cls": 0.0002501646041870117,
+          "fcp": 88,
+          "ttfb": 5
+        },
+        {
+          "status": 200,
+          "requests": 33,
+          "transferredBytes": 325887,
+          "jsRequests": 14,
+          "jsBytes": 289839,
+          "largestScripts": [
+            {
+              "url": "/_next/static/chunks/1w998bag4a2ul.js",
+              "bytes": 72705
+            },
+            {
+              "url": "/_next/static/chunks/1wl75wbbijjkj.js",
+              "bytes": 65914
+            },
+            {
+              "url": "/_next/static/chunks/2ocliyw3y2m_-.js",
+              "bytes": 47942
+            },
+            {
+              "url": "/_next/static/chunks/3--wi57h16pf-.js",
+              "bytes": 36071
+            },
+            {
+              "url": "/_next/static/chunks/232lervb-cmzz.js",
+              "bytes": 15977
+            }
+          ],
+          "lcp": 88,
+          "lcpElement": "h1",
+          "cls": 0.0002501646041870117,
+          "fcp": 88,
+          "ttfb": 4.5
+        }
+      ]
+    }
+  ]
+}
