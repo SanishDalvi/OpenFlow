@@ -147,6 +147,7 @@ p {
 }
 .prompt {
   font-size: 1.18rem;
+  white-space: pre-wrap;
 }
 button,
 .primary,
