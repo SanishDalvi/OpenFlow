@@ -20,7 +20,8 @@
     "test:js-assessment": "node --test tests/js-assessment.test.mjs",
     "bench:catalog": "node scripts/catalog-lookup-benchmark.mjs",
     "audit:prefetch": "node scripts/prefetch-audit.mjs",
-    "perf:baseline": "node scripts/perf-baseline.mjs"
+    "perf:baseline": "node scripts/perf-baseline.mjs",
+    "perf:budget": "node scripts/compare-perf-budget.mjs"
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "^5.3.2",
